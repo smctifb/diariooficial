@@ -1,0 +1,4 @@
+.php-version
+phpunit.xml
+experiments/
+vendor/

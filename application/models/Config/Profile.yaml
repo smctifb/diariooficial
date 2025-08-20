@@ -1,0 +1,68 @@
+Profile:
+  fields:
+    id:
+      name: Id
+      type: integer
+      grid: false
+      detail: false
+      form: false
+    name:
+      name: Nome
+      type: string
+      placeholder: Digite o Nome
+      grid: true
+      detail: true
+      form: false
+      required: true
+      minlength: 4
+      maxlength: 50
+      search: true
+      obsform: Informe o nome para o Perfil de Acesso
+    level:
+      name: Nível
+      type: select
+      placeholder: Selecione o nível
+      grid: true
+      detail: true
+      form: false
+      required: true
+      options: Entity\Administrator=>Administrador, Entity\Entity=>Entidade, Entity\AdministrativeUnit=>Unidade Administrativa, Entity\Department=>Departamento, Entity\Establishment=>Estabelecimento, Entity\Beneficiary=>Beneficiário
+      search: true  
+      renderGrid: '<span style="width: 100% !important" class="text-left">{{level|getLevelProfile}}</span>' 
+    status:
+      name: Status
+      type: select
+      placeholder: Selecione o Status
+      grid: true
+      detail: true
+      form: false
+      listFunction: getStatus
+      required: true
+      options: A=>Ativo,I=>Inativo
+      search: true
+      renderGrid: '<span style="width: 100% !important" class="text-left">{{status|getStatusRenderHtml}}</span>' 
+    createdAt:
+      name: Cadastro
+      type: date
+      grid: false
+      form: false
+      auto: true
+      saveFunction: getActualDate
+      listFunction: convertDateSQLToDateBR
+    updatedAt:
+      name: Alterado
+      type: date
+      grid: false
+      form: false
+      auto: true
+      updateFunction: getActualDate
+      listFunction: convertDateSQLToDateBR
+  controlClass: GenericCtrl
+  listFile: listDefault
+  formFile: formProfile
+  showAddButton: false
+  showEditButton: true
+  showDeleteButton: true
+  showDetailButton: true
+  resultByPage: 50
+  orderBy: x.name ASC

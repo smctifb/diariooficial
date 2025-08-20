@@ -1,0 +1,86 @@
+Dependent:
+  fields:
+    id:
+      name: Id
+      type: integer
+      grid: false
+      detail: false
+      form: false
+    name:
+      name: Nome Completo
+      type: string
+      placeholder: Nome completo 
+      obsform: Informe o nome e sobrenome conforme documento
+      grid: false
+      detail: true
+      form: true
+      required: true
+      minlength: 4
+      maxlength: 120
+      formGroup: Dados Gerais
+      saveFunction: toUpperCase
+      updateFunction: toUpperCase
+    document:
+      name: CPF
+      type: string
+      placeholder: Digite o CPF
+      grid: true
+      detail: true
+      form: true
+      required: true
+      minlength: 14
+      maxlength: 14
+      mask: 000.000.000-00
+      saveFunction: removeSeparators
+      updateFunction: removeSeparators
+      listFunction: formatCpfCnpj
+      search: true
+      cpf: true
+      additionalValidationMethod: uniqueCpfCnpj
+      formGroup: Dados Gerais
+      renderGrid: '<span><div class="d-flex align-items-center"><div><div class="text-dark-75 font-weight-bolder font-size-md mb-0">{{name}}</div><a class="text-muted font-weight-bold font-size-sm text-hover-primary">{{cpf|formatCpfCnpj}}</a></div></div></span>'
+    relationship:
+      name: Parentesco
+      type: select
+      options: Filho menor,Filho maior com deficiência,Pai/Mãe com dependência econômica
+    birthDate:
+      name: Nascimento
+      type: date
+      grid: false
+      form: false
+      auto: true
+      detail: true
+      saveFunction: convertDateBRToDateSQL
+      listFunction: convertDateSQLToDateBR
+    createdAt:
+      name: Cadastro
+      type: date
+      grid: false
+      form: false
+      auto: true
+      detail: true
+      saveFunction: getActualDate
+      listFunction: convertDateSQLToDateBR
+    updatedAt:
+      name: Alterado
+      type: date
+      grid: false
+      form: false
+      auto: true
+      detail: true
+      updateFunction: getActualDate
+      listFunction: convertDateSQLToDateBR
+  uploads:
+    folder: form_data
+  controlClass: GenericCtrl
+  listFile: listDefault
+  formFile: formDefault
+  showAddButton: false
+  showEditButton: true
+  showDeleteButton: false
+  showDetailButton: true
+  resultByPage: 50
+  orderBy: x.name ASC
+  descriptionLogDetail: 'Consulta dos detalhes do cadastro: {{name}}'
+  descriptionLogSave: 'Inclusão de cadastro: {{name}}'
+  descriptionLogEdit: 'Edição de dados de cadastro: {{name}}'

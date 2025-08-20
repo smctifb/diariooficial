@@ -1,0 +1,100 @@
+Areas:
+  Organizacional:
+    icon: fa-layer-group
+    subItens:
+      Department:
+        name: Departamentos / Setores
+        description: Área de gestão de departamentos
+        icon: fad fa-university
+#        groupingIn: register
+        mode: List
+        actions: Consult, Update, Insert, Delete
+  Diário Oficial:
+    icon: fa-chart-line
+    subItens:
+      DocType:
+        name: Tipos de Documentos
+        description: Área de gestão de tipos de documentos
+        icon: fad fa-hand-holding-usd
+        groupingIn: single
+        mode: List
+        actions: Consult, Update, Insert, Delete
+      DocSubType:
+        name: Subcategorias
+        description: Área de gestão de subcategorias de documentos
+        icon: fad fa-hand-holding-usd
+        groupingIn: single
+        mode: List
+        actions: Consult, Update, Insert, Delete
+      Document:
+        name: Documentos
+        description: Área de gestão de documentos
+        icon: fad fa-balance-scale-left
+        groupingIn: single
+        mode: List
+        actions: Consult, Update, Insert, AddToEdition, Delete
+      Edition:
+        name: Edições
+        description: Área de gestão de edições
+        icon: fas fa-percent
+        groupingIn: single
+        mode: List
+        actions: Consult, Update, Insert, Publish, Delete
+  Logs:
+    icon: fad fa-file-invoice
+    subItens:
+      RelAccessLog:
+        name: Logs de acesso
+        description: Relatório de Logs de acesso ao sistema
+        icon: fad fa-file
+        mode: Report
+        actions: Generate   
+  Publicações:
+    icon: fad fa-file-invoice
+    subItens:
+      RelCourtOrder:
+        name: Relatório de publicações
+        description: Relatório de publicações
+        icon: fad fa-file
+        mode: Report
+        actions: Generate              
+  Sistema:
+    icon: fa-cog
+    subItens:
+      Profile:
+        name: Perfis de Acesso
+        description: Área de controle de perfis de acesso
+        icon: fa-lock
+        mode: List
+        actions: Consult, Update, Insert
+        showIf: session@level=Administrator
+      User:
+        name: Usuários 
+        description: Área de Usuários / Acessos
+        icon: fa-user-shield
+        mode: List
+        actions: Consult, Update, Insert, Delete
+        showIf: session@level=Administrator
+      Person:
+        name: Operadores
+        description: Área de controle de operadores do sistema
+        icon: fa-user-circle
+        mode: List
+        actions: Consult, Update, Insert, Delete
+        showIf: session@level=Administrator  
+      Entity:
+        name: Entidades
+        description: Área de controle de entidades
+        icon: fa-user-circle
+        mode: List
+        actions: Consult, Update, Insert, Delete
+        showIf: session@level=Administrator  
+  Notifications:
+    icon: fad fa-bell
+    subItens:
+      Notification:
+        name: Notificações
+        description: Área de listagem de notificações
+        icon: fad fa-bell
+        mode: List
+        actions: Consult

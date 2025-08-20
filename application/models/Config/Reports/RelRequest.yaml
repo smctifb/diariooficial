@@ -1,0 +1,89 @@
+RelRequest:
+  fields:
+    priceAgreementId:
+      name: Ata de Registro de Preços
+      type: subselect
+      obsform: Selecione a Ata de Registro de Preços
+      grid: false
+      detail: true
+      form: true
+      required: true
+      relation: PriceAgreement
+      relationField: id
+      labelField: name
+      search: false
+    publicAgencyId:
+      name: Órgão publico
+      type: remoteSelect
+      placeholder: Selecione um órgão público
+      obsform: Selecione o órgão público
+      form: true
+      fillOnStart: false
+      relation: PublicAgency
+      relationField: id
+      returnFields: name
+      labelField: name
+      required: false
+      accessLevel: Administrator|Consortium
+      observations:
+        form:  Selecione um órgão público
+      remoteSelectConfig:
+        form: 
+          action: "get_public_agency_by_request"
+          additionalFields:
+            - type: "element" 
+              name: "priceAgreementId"
+              required: true
+              label: "Ata"
+              value: ""
+            - type: "constant"
+              name: "origin"
+              value: "form"  
+
+    status:
+      name: Status
+      type: select
+      obsform: Selecione o status da solicitação
+      form: true
+      required: false
+      options: pending => Pendente, confirmed => Confirmado, committed => Empenhado, canceled => Cancelado, finished => Finalizado, public_agency_name => Nome Órgão Público, created_at => Data da solicitação 
+    type:
+      name: Tipo
+      type: select
+      obsform: Selecione o tipo da solicitação
+      form: true
+      required: false
+      options: accession => Adesão, ride => Carona  
+    dtRequest:
+      name: Período da solicitação
+      type: date
+      form: true
+      obsform: Informe o período em que a solicitação foi realizada
+    orderBy:
+      name: Ordenar por
+      type: select
+      obsform: Selecione a ordem para geração do relatório. 
+      form: true
+      required: true
+      accessLevel: Administrator|Consortium
+      defaultValue: e.name
+      options: public_agency_name=>Nome Órgão Publico, created_at=>Data da solicitação
+    _format:
+      name: Formato de Saída
+      type: select
+      obsform: "Selecione o formato de saída do arquivo." 
+      form: true
+      required: true
+      defaultValue: PDF
+      options: PDF=>Arquivo PDF,CSV=>Arquivo CSV  
+    _modeView:
+      name: Modo de Visualização
+      type: select
+      obsform: "Selecione a formato de visualização." 
+      form: true
+      required: true
+      defaultValue: PDF
+      options: compact=>Resumido, expanded=>Expandido
+  title: Relatório Geral de Solicitações
+  orientation: L
+  initForm: initRelRequest

@@ -1,0 +1,32 @@
+RelIntentionItem:
+  fields:
+    intentionRegisterPriceId:
+      name: Intenção de Registro de Preços
+      type: subselect
+      obsform: Selecione a Intenção de Registro de Preços
+      grid: false
+      detail: true
+      form: true
+      required: true
+      relation: IntentionRegisterPrice
+      relationField: id
+      labelField: name
+      search: false
+    orderBy:
+      name: Ordenar por
+      type: select
+      obsform: Selecione a ordem para geração do relatório. 
+      form: true
+      required: true
+      defaultValue: e.name
+      options: itemId=>Código, itemName=>Nome, totalQuantity=> Total
+    _format:
+      name: Formato de Saída
+      type: select
+      obsform: "Selecione o formato de saída do arquivo." 
+      form: true
+      required: true
+      defaultValue: PDF
+      options: PDF=>Arquivo PDF,CSV=>Arquivo CSV  
+  title: Relatório de Manifestação de Interesse Agrupado por Item
+  orientation: L

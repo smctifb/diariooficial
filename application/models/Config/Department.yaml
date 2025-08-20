@@ -1,0 +1,60 @@
+Department:
+  fields:
+    id:
+      name: Id
+      type: integer
+      grid: false
+      detail: false
+      form: false
+      search: false
+    name:
+      name: Nome
+      type: string
+      placeholder: Informe o nome do departamento/orgão
+      grid: true
+      detail: false
+      form: true
+      required: true
+      minlength: 2
+      maxlength: 50
+      search: true
+      strong: true
+      saveFunction: toUpperCase
+      updateFunction: toUpperCase
+      renderGrid: '<strong>{{name}}</strong>'
+    description:
+      name: Descrição
+      type: string
+      placeholder: Informe a descrição do departamento/orgão
+      grid: false
+      detail: true
+      form: true
+      required: true
+      minlength: 4
+      maxlength: 120
+    createdAt:
+      name: Cadastro
+      type: date
+      grid: false
+      form: false
+      auto: true
+      saveFunction: getActualDate
+      listFunction: convertDateSQLToDateBR
+    updatedAt:
+      name: Alterado
+      type: date
+      grid: false
+      form: false
+      auto: true
+      updateFunction: getActualDate
+      listFunction: convertDateSQLToDateBR
+  controlClass: GenericCtrl
+  listFile: listDefault
+  formFile: formDefault
+  viewDetalhe: detailDefault
+  showAddButton: true
+  showEditButton: true
+  showDeleteButton: true
+  showDetailButton: true
+  resultByPage: 50
+  orderBy: x.name ASC

@@ -1,0 +1,278 @@
+h1, h2, h3, h4, h5, h6, p {
+    font-family: productsans;
+    font-weight: normal;
+    margin: 0;
+    padding: 0;
+    color:#54666c;
+}
+
+.h-official-letter td {
+    min-height: 40px;
+}
+
+.grid-filters{
+    font-family: productsans;
+    font-weight: normal;
+    color:#54666c;
+    width:50%;
+    float:right;
+    text-align:right;
+}
+
+.grid-user{
+    width:48%;
+    float:left;
+    font-size:4mm;
+    text-align: r;
+}
+
+
+.header-title-of-letter {
+    height: 60px !important;
+    line-height: 100px; /* Isso ajudará a centralizar verticalmente */
+    color: #18485d !important;
+    font-weight: 600 !important;
+    text-align: center;
+}
+
+.header-title-of-letter > h2 {
+    color: #18485d !important;
+    margin: 0; /* Remover margem para garantir que o texto fique centralizado */
+    display: inline-block; /* Manter o texto dentro da linha */
+    vertical-align: middle;
+}
+
+.c-blue{
+    color:#18485d !important;
+}
+
+.report thead th {
+    padding: 6px 5px;
+    background: #18485d;
+    border-right: 1px solid #f1fefc;
+    color: #ffffff;
+    text-align: center;
+    font-weight: 800;
+  /*  font-size: 6.5mm;*/
+    font-size: 14px;
+    text-transform: uppercase;
+}
+
+.report-sub thead th{
+    background: #375d6d !important;
+}
+
+.report tbody tr td {
+    border-collapse: collapse;
+    border: 1px solid #18485d;
+    padding: 5px;
+    text-align: center;
+    font-weight: normal;
+    font-size: 4.5mm;
+    color:#5e707d;
+}
+
+.report, .report th, .report td {
+    border-collapse: collapse;
+    border: 1px solid #18485d;
+}
+
+.zebra-striped-odd {
+    background-color: #f4f5f7; /* Cor clara para as linhas ímpares */
+}
+
+.zebra-striped-even {
+    background-color: #ffffff; /* Cor um pouco mais escura para as linhas pares */
+}
+
+.report th {
+    background-color: #ffffff; /* Cor de fundo do cabeçalho */
+    color: #ffffff; /* Cor da fonte do cabeçalho */
+    font-size: 14px; /* Tamanho da fonte do cabeçalho */
+}
+
+.report td {
+    color: #3e474e; /* Cor da fonte das células */
+    font-size: 12px; /* Tamanho da fonte das células */
+}
+
+.text-blue {
+    color: #18485d; /* Cor para texto que deve ser verde */
+}
+
+.text-green {
+    color: #28a745; /* Cor para texto que deve ser verde */
+}
+
+.text-red {
+    color: #dc3545; /* Cor para texto que deve ser vermelho */
+}
+
+.text-gray{
+    color:#5e707d;
+}
+
+.text-yellow{
+    color:#e7b220;
+}
+
+.text-blue-light{
+    color:#0099c7;
+}
+
+.text-orange{
+    color:#f56736;
+}
+
+
+.office-letter-total tbody tr td {
+    padding: 8px;
+    border: none;
+    color: #ffffff;
+    background-color:  #18485d !important;
+    font-weight: 300;
+    text-align: right;
+    font-size: 12px;
+}
+
+.report tbody td.total {
+    color: #18485d;
+    font-weight:600;
+    text-align:right;
+    border-right:none;
+    font-size: 4mm;
+}
+
+
+.reportH3 {
+    margin-bottom: 5px;
+   /* color: #009aca;*/
+    font-weight: 600;
+    font-size: 4.0mm;
+}
+
+
+.text-14 {
+    font-size: 14px;
+}
+
+.text-12 {
+    font-size: 12px;
+}
+
+.text-10 {
+    font-size: 10px;
+}
+
+.text-green{
+    color: #19a48b !important;
+}
+
+.text-red{
+    color: #f64e60 !important;
+}
+
+.no-bold {
+    font-weight: normal !important;;
+}
+
+.first-child {
+    border-top:10px solid #ededed
+}
+.report-total {
+    width: 100%;
+    margin-bottom: 50px;
+    /*table-layout: fixed;*/
+    border-collapse: collapse;
+    border-spacing: 0;
+}
+.report-total tbody tr td {
+    padding: 10px;
+    border: none;
+    background-color: #009aca;
+    color: #fff;
+    font-weight: 300;
+    text-align: right;
+    font-size: 12px;
+}
+
+.text-white{
+    color:white !important;
+    font-weight: bold !important;
+    font-weight: 700;
+    font-size: 12px;
+    text-transform: uppercase;
+   
+}
+
+.options-grid{
+    background: #009aca;
+    border-right: 1px solid #f1fefc;
+    border: 1px solid #009aca;
+    color: fff !important;
+    text-align: center;
+    font-weight: 700;
+    height: 20px;
+    text-transform: uppercase;
+}
+
+
+.footer {
+    text-align: center;
+    color:#54666c;
+}
+
+.footer span {
+    font-size: 10px;
+}
+
+
+.signature {
+    background-color: transparent;
+    position: absolute; 
+    bottom: 30px; 
+    right: 4px; 
+    transform: rotate(-90deg); 
+    rotate: -90; 
+    border: 1px solid #54666c; 
+    width: 548; 
+    height: 34px;
+    padding: 4px;
+    background-color: #f4f5f7;
+   
+}
+
+.sig-p{
+    text-transform: uppercase;
+    font-family: 'Lucida Console', Monaco, monospace !important;
+    font-size: 10px;
+    color: #72848a !important
+}
+
+.sig-p-link{
+    margin-top: 4px !important;
+    text-transform: uppercase;
+    font-family: 'Lucida Console', Monaco, monospace !important;
+    font-size: 8px;
+    color: #72848a !important
+}
+
+.sig-description > b { 
+    font-family: 'Lucida Console', Monaco, monospace !important;
+    font-weight: 800;
+}
+
+
+.signature > img{
+    float: left;
+    display: block;
+    position: absolute; 
+}
+
+.img-signature{
+  width: 40px;
+  height: 40px;
+  position: absolute;
+  bottom: 30px; 
+  right: 4px; 
+}

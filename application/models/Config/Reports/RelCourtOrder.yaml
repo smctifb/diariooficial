@@ -1,0 +1,71 @@
+RelCourtOrder:
+  fields:
+    chronologicalDate:
+      name: Data Cronológica
+      type: date
+      form: true
+      obsform: Informa a data cronológica
+    court:
+      name: Tribunal
+      type: subselect
+      placeholder: Selecione o tribunal/instância
+      obsform: Selecione o tribunal/instância ao qual este registro está vinculado
+      form: true
+      relation: Court
+      relationField: id
+      labelField: name
+      search: true
+    paymentDate:
+      name: Data de Pagamento
+      type: date
+      form: true
+      obsform: Informa a data de pagamento
+    filingYear:
+      name: Ano de Ajuizamento
+      type: string
+      mask: 9999
+      form: true
+      obsform: Informe o ano de ajuizamento no formato AAAA
+    preferentialPayment:
+      name: Pagamento Preferencial
+      type: select
+      obsform: Selecione a preferência de pagamento
+      form: true
+      options: S=>Sim,N=>Não,P=>Parcelado 
+    status:
+      name: Status
+      type: select
+      form: true
+      options: Em Aberto,Em Processamento,Quitado,Cancelado
+    nature:
+      name: Natureza
+      type: select
+      obsform: Informe a natureza da ação
+      form: true
+      options: A=>Alimentar,C=>Comum
+    _order:
+      name: Ordem
+      type: select
+      obsform: "Selecione a ordem dos registros." 
+      form: true
+      required: true
+      defaultValue: co.chronologicalDate
+      options: co.chronologicalDate=>Data Cronológica, co.protocolDate=>Data de Protocolo, co.amount=>Valor (R$)
+    _format:
+      name: Formato de Saída
+      type: select
+      obsform: "Selecione o formato de saída do arquivo." 
+      form: true
+      required: true
+      defaultValue: PDF
+      options: PDF=>Arquivo PDF,XLS=>Arquivo XLS
+    showResume:
+      name: Exibir Resumo
+      type: select
+      obsform: "Selecione se o resumo de valores deve ser exibido." 
+      form: true
+      required: true
+      defaultValue: S
+      options: S=>Sim,N=>Não
+  title: Relatório de precatórios
+  orientation: L

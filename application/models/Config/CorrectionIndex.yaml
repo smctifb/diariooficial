@@ -1,0 +1,64 @@
+CorrectionIndex:
+  fields:
+    id:
+      name: Id
+      type: integer
+      grid: false
+      detail: false
+      form: false
+      search: false
+    month:
+      name: Mês
+      type: select
+      obsform: Selecione o mês
+      grid: true
+      detail: true
+      form: true
+      required: true
+      search: true
+      options: Janeiro,Fevereiro,Março,Abril,Maio,Junho,Julho,Agosto,Setembro,Outubro,Novembro,Dezembro
+    year:
+      name: Ano
+      type: string
+      mask: 9999
+      grid: true
+      form: true
+      detail: true
+      required: true
+      sizeGrid: col-md-3
+      obsform: Informe o ano no formato AAAA
+    value:
+      name: Valor
+      type: string
+      detail: true
+      grid: true
+      form: true
+      required: true
+      obsform: Informe o valor do índice para o mês e ano informados
+      renderGrid: '<span><div class="text-dark-60 font-weight-bolder font-size-sm mb-0 text-limit text-limit-2 text-uppercase text-limit text-limit-2 text-uppercase">{{value|formatMoney7}}</div></span>'
+      listFunction: formatMoney7
+      formFunction: formatMoney7
+      saveFunction: formatFloat
+      updateFunction: formatFloat
+      sizeGrid: col-md-3
+    createdAt:
+      name: Cadastro
+      type: date
+      grid: false
+      form: false
+      auto: true
+      saveFunction: getActualDate
+      listFunction: convertDateSQLToDateBR
+      formGroup: Sistema
+  controlClass: GenericCtrl
+  listFile: listDefault
+  formFile: formDefault
+  showAddButton: true
+  showEditButton: true
+  showDeleteButton: true
+  showDetailButton: true
+  resultByPage: 50
+  orderBy: x.year DESC,x.id DESC
+  descriptionLogDetail: 'Consulta dos detalhes do Índice de Correção: {{month}}/{{year}}'
+  descriptionLogSave: 'Inclusão de Índice de Correção: {{month}}/{{year}}'
+  descriptionLogEdit: 'Edição de dados do Índice de Correção: {{month}}/{{year}}'

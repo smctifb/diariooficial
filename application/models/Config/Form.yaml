@@ -1,0 +1,93 @@
+Form:
+  fields:
+    id:
+      name: Id
+      type: integer
+      grid: false
+      detail: false
+      form: false
+      search: false
+    title:
+      name: Título
+      type: string
+      placeholder: Informe o título do formulário 
+      grid: true
+      detail: false
+      form: true
+      required: true
+      minlength: 2
+      maxlength: 50
+      search: true
+      saveFunction: toUpperCase
+      updateFunction: toUpperCase
+      renderGrid: '<strong>{{title}}</strong>'
+    description:
+      name: Descrição
+      type: string
+      placeholder: Informe a descrição/finalidade do formulário
+      grid: false
+      detail: true
+      form: true
+      required: true
+      minlength: 4
+      maxlength: 120
+    department:
+      name: Departamento
+      type: subselect
+      placeholder: Selecione o Departamento
+      obsform: Selecione o departamento ao qual este formulário está vinculado
+      grid: false
+      detail: true
+      form: true
+      required: true
+      relation: Department
+      relationField: id
+      labelField: name
+      search: true
+    createdAt:
+      name: Cadastro
+      type: date
+      grid: false
+      form: false
+      auto: true
+      saveFunction: getActualDate
+      listFunction: convertDateSQLToDateBR
+      formGroup: Sistema
+    updatedAt:
+      name: Alterado
+      type: date
+      grid: false
+      form: false
+      auto: true
+      updateFunction: getActualDate
+      listFunction: convertDateSQLToDateBR
+      formGroup: Sistema
+    link:
+      name: Link
+      type: string
+      placeholder: Informe o link do formulário
+      grid: false
+      detail: true
+      form: true
+      required: true
+      minlength: 4
+  additionalSingleActions:
+    - name: Cadastros
+      type: link
+      value: export-form-data/
+      icon: fad fa-clipboard-list-check
+      color: primary 
+      linkAttributes:
+        - urlField: "form_id"
+          valueField: "id"
+          type: "singleElement"
+          target: _blank
+  controlClass: GenericCtrl
+  listFile: listDefault
+  formFile: formDefault
+  showAddButton: true
+  showEditButton: true
+  showDeleteButton: true
+  showDetailButton: true
+  resultByPage: 50
+  orderBy: x.title ASC

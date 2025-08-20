@@ -1,0 +1,248 @@
+FormData:
+  fields:
+    id:
+      name: Id
+      type: integer
+      grid: false
+      detail: false
+      form: false
+    name:
+      name: Nome Completo
+      type: string
+      placeholder: Nome completo 
+      obsform: Informe o nome e sobrenome conforme documento
+      grid: false
+      detail: true
+      form: true
+      required: true
+      minlength: 4
+      maxlength: 120
+      search: true
+      formGroup: Dados Gerais
+      saveFunction: toUpperCase
+      updateFunction: toUpperCase
+      #renderGrid: '<strong>{{name}}</strong>'
+    document:
+      name: Nome/CPF
+      type: string
+      placeholder: Digite o CPF
+      grid: true
+      detail: true
+      form: true
+      required: true
+      minlength: 14
+      maxlength: 14
+      mask: 000.000.000-00
+      saveFunction: removeSeparators
+      updateFunction: removeSeparators
+      listFunction: formatCpfCnpj
+      search: true
+      cpf: true
+      formGroup: Dados Gerais
+      renderGrid: '<span><div class="d-flex align-items-center"><div><div class="text-dark-75 font-weight-bolder font-size-md mb-0">{{name}}</div><a class="text-muted font-weight-bold font-size-sm text-hover-primary">{{document|formatCpfCnpj}}</a></div></div></span>'
+    rg:
+      name: Número RG
+      type: string
+      placeholder: Número RG
+      grid: false
+      detail: true
+      form: true
+      required: true
+      search: true
+      formGroup: Dados Gerais
+    rgDate:
+      name: Data de Emissão (RG)
+      type: date
+      placeholder: Data de Emissão (RG)
+      grid: false
+      detail: true
+      form: true
+      required: true
+      search: true
+      formGroup: Dados Gerais
+    ctps:
+      name: Número da Carteira de Trabalho (CTPS)
+      type: string
+      placeholder: Carteira de Trabalho (CTPS)
+      grid: true
+      detail: true
+      form: true
+      required: true
+      search: true
+      formGroup: Dados Gerais
+    ctpsDate:
+      name: Data de Emissão CTPS
+      type: date
+      grid: false
+      detail: true
+      listFunction: convertDateSQLToDateBR
+      formGroup: Dados Gerais
+    maritalStatus:
+      name: Estado Civil
+      type: string
+      grid: false
+      detail: true
+      form: false
+      required: false
+      formGroup: Dados Gerais
+    race:
+      name: Raça
+      type: string
+      grid: false
+      detail: true
+      form: false
+      required: false
+      formGroup: Dados Gerais
+    birthDate:
+      name: Nascimento
+      type: date
+      grid: false
+      detail: true
+      formFunction: convertDateBRToDateSQL
+      listFunction: convertDateSQLToDateBR
+      formGroup: Dados Gerais
+    file:
+      name: Documento
+      type: file
+      grid: false
+      detail: true
+      formGroup: Dados Gerais
+    consortName:
+      name: Conjuge
+      type: string
+      grid: false
+      detail: true
+      formGroup: Conjugê
+    consortDocument:
+      name: CPF
+      type: string
+      grid: false
+      detail: true
+      listFunction: formatCpfCnpj
+      formGroup: Conjugê
+    consortBirthDate:
+      name: Nascimento
+      type: date
+      grid: false
+      detail: true
+      listFunction: convertDateSQLToDateBR
+      formGroup: Conjugê
+    consortFile:
+      name: Documento
+      type: file
+      grid: false
+      detail: true
+      formGroup: Conjugê
+    email:
+      name: Email
+      type: email
+      placeholder: Informe o e-mail
+      obsform: O e-mail do estudante será usado para eventuais contatos com o aluno
+      grid: false
+      detail: true
+      form: false
+      required: false
+      email: true
+      formGroup: Endereço/Contato
+    phone:
+      name: Telefone
+      type: phone
+      placeholder: Informe um número de telefone
+      grid: false
+      detail: true
+      form: false
+      required: false
+      formGroup: Endereço/Contato
+    city:
+      name: Cidade
+      type: string
+      placeholder: Informe a cidade
+      grid: false
+      detail: true
+      form: false
+      required: false
+      email: true
+      formGroup: Endereço/Contato
+    state:
+      name: Estado
+      type: string
+      placeholder: Selecione o estado
+      grid: false
+      detail: true
+      formGroup: Endereço/Contato
+    street:
+      name: Rua
+      type: string
+      placeholder: Informe o nome da Avenida, Rua, etc.
+      obsform: Avenida, rua, travessa etc...
+      grid: false
+      detail: true
+      form: false
+      maxlength: 120
+      formGroup: Endereço/Contato
+    number:
+      name: Número
+      type: string
+      number: true
+      placeholder: Informe o número
+      grid: false
+      detail: true
+      formGroup: Endereço/Contato
+    complement:
+      name: Complemento
+      type: string
+      placeholder: informe o complemento
+      grid: false
+      detail: true
+      formGroup: Endereço/Contato
+    neighborhood:
+      name: Bairro
+      type: string
+      placeholder: Informe o bairro
+      grid: false
+      maxlength: 35
+      formGroup: Endereço/Contato
+    postalCode:
+      name: CEP
+      type: string
+      cep: true
+      placeholder: Informe o CEP
+      grid: false
+      detail: true
+      form: false
+      formGroup: Endereço/Contato
+    status:
+      name: Status
+      type: select
+      grid: true
+      form: true
+      search: true
+      options: Ag. Validação, Validado, Cadastro com Pendência, A verificar   
+    numDependents:
+      name: Dependentes
+      type: number
+      grid: true 
+    createdAt:
+      name: Cadastro
+      type: date
+      grid: true
+      form: false
+      auto: true
+      detail: true
+      saveFunction: getActualDate
+      listFunction: convertDateSQLToDateBR
+      formGroup: Sistema
+  uploads:
+    folder: form_data
+  controlClass: GenericCtrl
+  listFile: listDefault
+  formFile: formDefault
+  showAddButton: false
+  showEditButton: true
+  showDeleteButton: false
+  showDetailButton: true
+  resultByPage: 50
+  orderBy: x.name ASC
+  descriptionLogDetail: 'Consulta dos detalhes do cadastro: {{name}}'
+  descriptionLogSave: 'Inclusão de cadastro: {{name}}'
+  descriptionLogEdit: 'Edição de dados de cadastro: {{name}}'

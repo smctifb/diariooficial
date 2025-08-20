@@ -1,0 +1,18 @@
+{
+    "require": {
+        "doctrine/orm": "^2.7",
+        "comtele/comtele_sdk": "^1.1",
+        "symfony/cache": "^5.3",
+        "mpdf/mpdf": "^8.0",
+        "amphp/websocket-server": "2.0.0",
+        "amphp/http-server-router": "1.0.2",
+        "amphp/http-server-static-content": "1.0.6",
+        "amphp/log": "1.1.0",
+        "amphp/websocket-client": "1.0.0",
+        "predis/predis": "1.1.9",
+        "phpmailer/phpmailer": "^6.5",
+        "cboden/ratchet": "^0.4.3",
+        "mpdf/qrcode": "^1.2",
+        "hashids/hashids": "^4.1"
+    }
+}

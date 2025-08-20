@@ -1,0 +1,31 @@
+RewriteEngine On
+RewriteCond %{HTTPS} !=off
+RewriteRule .* https://%{SERVER_NAME}%{REQUEST_URI} [R,L]
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php/$1 [L]
+
+<files ~ "^.*\.([Hh][Tt][Aa])">
+    order allow,deny
+    deny from all
+    satisfy all
+</files>
+
+Options -Indexes
+
+#Redireciona para a página exclusiva do erro
+#ErrorDocument 403 https://sigarp.com/403.html
+
+#Order Deny,Allow
+#Deny from all
+#Allow from 127.0.0.1
+
+<FilesMatch "\.(pdf|doc|docx|jpg|png|jpeg|gif|odt|ods)$">
+    Header set Access-Control-Allow-Origin "*"
+</FilesMatch>
+
+<Files /index.php>
+Order Allow,Deny
+Allow from all
+</Files>

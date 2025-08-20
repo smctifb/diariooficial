@@ -1,0 +1,35 @@
+ActionLog:
+  fields:
+    id:
+      name: Id
+      type: integer
+      grid: false
+      detail: false
+      form: false
+    ip:
+      name: IP
+      type: string
+      obsform: Informe o IP para acesso.
+      grid: true
+      detail: true
+      form: true
+      required: true
+      search: true
+      additionalValidationMethod: IPV4
+    date:
+      name: Cadastro
+      type: date
+      grid: true
+      form: false
+      auto: true
+      saveFunction: getActualDate
+      listFunction: convertDateSQLToDateBR
+      search: true
+  controlClass: GenericCtrl
+  listFile: listDefault
+  formFile: formDefault
+  showAddButton: true
+  showEditButton: true
+  showDeleteButton: true
+  resultByPage: 50
+  orderBy: x.id DESC

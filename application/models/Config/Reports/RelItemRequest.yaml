@@ -1,0 +1,83 @@
+RelItemRequest:
+  fields:
+    priceAgreementId:
+      name: Ata de Registro de Preços
+      type: subselect
+      obsform: Selecione a Ata de Registro de Preços
+      grid: false
+      detail: true
+      form: true
+      required: true
+      relation: PriceAgreement
+      relationField: id
+      labelField: name
+      search: false
+      #accessLevel: Administrator
+      remoteRelation: ItemPriceAgreement
+      updateRemoteField: itemPriceAgreementId
+      typeRemoteField: subselect
+      compareRemoteField: priceAgreement.id
+      valueFormField: id
+      labelFormField: item.name
+      #sessionVar: entityId
+    itemPriceAgreementId:
+      name: Itens
+      type: subselect
+      obsform: Selecione o item a ser filtrado
+      form: true
+      fillOnStart: false
+      relation: ItemPriceAgreement
+      relationField: id
+      labelField: item.name
+    supplierId:
+      name: Fornecedor
+      type: remoteSelect
+      placeholder: Selecione um fornecedor
+      obsform: Selecione o fornecedor
+      form: true
+      fillOnStart: false
+      relation: Supplier
+      relationField: id
+      returnFields: name
+      labelField: name
+      required: false
+      accessLevel: Administrator|Consortium
+      observations:
+        form:  Selecione um fornecedor
+      remoteSelectConfig:
+        form: 
+          action: "get_supplier_by_arp"
+          additionalFields:
+            - type: "element" 
+              name: "priceAgreementId"
+              required: true
+              label: "Ata"
+              value: ""
+            - type: "element" 
+              name: "itemPriceAgreementId"
+              required: false
+              label: "Item"
+              value: ""  
+            - type: "constant"
+              name: "origin"
+              value: "form" 
+
+    orderBy:
+      name: Ordenar por
+      type: select
+      obsform: Selecione a ordem para geração do relatório. 
+      form: true
+      required: true
+      defaultValue: e.name
+      options: cod_item=>Código do Item, name_item=>Nome do item, name_supplier=>Nome do Fornecedor
+    _format:
+      name: Formato de Saída
+      type: select
+      obsform: "Selecione o formato de saída do arquivo." 
+      form: true
+      required: true
+      defaultValue: PDF
+      options: PDF=>Arquivo PDF,CSV=>Arquivo CSV
+  title: Relatório de Itens Solicitados
+  orientation: L
+  #initForm: initRelBooking

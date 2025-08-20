@@ -1,0 +1,216 @@
+Person:
+  fields:
+    id:
+      name: Id
+      type: integer
+      grid: false
+      detail: false
+      form: false
+    name:
+      name: Nome e Sobrenome
+      type: string
+      placeholder: Nome completo 
+      obsform: Informe o nome e sobrenome conforme documento
+      grid: false
+      detail: true
+      form: true
+      required: true
+      minlength: 4
+      maxlength: 120
+      formGroup: Dados Gerais
+      saveFunction: toUpperCase
+      updateFunction: toUpperCase
+      #renderGrid: '<strong>{{name}}</strong>'
+    cpf:
+      name: CPF
+      type: string
+      placeholder: Digite o CPF
+      grid: true
+      detail: true
+      form: true
+      required: true
+      minlength: 14
+      maxlength: 14
+      mask: 000.000.000-00
+      saveFunction: removeSeparators
+      updateFunction: removeSeparators
+      listFunction: formatCpfCnpj
+      search: true
+      cpf: true
+      additionalValidationMethod: uniqueCpfCnpj
+      formGroup: Dados Gerais
+      renderGrid: '<span><div class="d-flex align-items-center"><div><div class="text-dark-75 font-weight-bolder font-size-md mb-0">{{name}}</div><a class="text-muted font-weight-bold font-size-xs text-hover-primary text-limit text-limit-1 text-limit text-limit-2">{{cpf|formatCpfCnpj}}</a></div></div></span>'
+    email:
+      name: Email
+      type: email
+      placeholder: Informe o e-mail
+      obsform: O e-mail do estudante será usado para eventuais contatos com o aluno
+      grid: false
+      detail: true
+      form: true
+      required: false
+      email: true
+      formGroup: Contato
+    phone:
+      name: Telefone
+      type: phone
+      placeholder: Informe um número de telefone
+      grid: false
+      detail: true
+      form: true
+      required: false
+      #mask: (99) 9999[9]-9999
+      saveFunction: removeSeparators
+      updateFunction: removeSeparators
+      listFunction: formatPhone
+      formGroup: Contato
+    email:
+      name: Email
+      type: email
+      placeholder: Informe o e-mail
+      grid: false
+      detail: true
+      form: true
+      required: false
+      email: true
+      formGroup: Contato
+    state:
+      name: Estado
+      type: select
+      placeholder: Selecione o estado
+      grid: false
+      detail: true
+      form: true
+      required: true
+      transientView: city.uf  
+      transientForm: city.uf   
+      listFunctionTransient: convertUFToState
+      options: AC => Acre, AL => Alagoas, AM => Amazonas, AP => Amapá, BA => Bahia, CE => Ceará, DF => Distrito Federal, ES => Espírito Santo, GO => Goiás, MA => Maranhão, MG => Minas Gerais, MS => Mato Grosso do Sul, MT => Mato Grosso, PA => Pará, PB => Paraíba, PE => Pernambuco, PI => Piauí, PR => Paraná, RJ => Rio de Janeiro, RN => Rio Grande do Norte, RO => Rondônia, RR => Roraima, RS => Rio Grande do Sul, SC => Santa Catarina, SE => Sergipe, SP => São Paulo, TO => Tocantins
+      formGroup: Endereço
+    city:
+      name: Cidade
+      type: remoteSelect
+      placeholder: Informe a cidade
+      obsform: Informe a cidade
+      grid: false
+      detail: true
+      form: true
+      required: true
+      relation: City
+      relationField: id
+      labelField: name
+      returnFields: name
+      formGroup: Endereço
+      observations:
+        search: Selecione a cidade
+      remoteSelectConfig:
+        search:
+          action: "get_relation_data"
+          additionalFields:
+            - type: "constant"
+              name: "origin"
+              value: "search" 
+        form: 
+          action: "get_relation_city"
+          additionalFields:
+            - type: "element"
+              name: "state"
+              required: true
+              label: "Estado"
+              value: ""
+            - type: "constant"
+              name: "origin"
+              value: "search" 
+    street:
+      name: Rua
+      type: string
+      placeholder: Informe o nome da Avenida, Rua, etc.
+      obsform: Avenida, rua, travessa etc...
+      grid: false
+      detail: true
+      form: true
+      required: false
+      maxlength: 120
+      formGroup: Endereço
+    number:
+      name: Número
+      type: string
+      number: true
+      placeholder: Informe o número
+      grid: false
+      detail: true
+      form: true
+      required: false
+      formGroup: Endereço
+    complement:
+      name: Complemento
+      type: string
+      placeholder: informe o complemento
+      grid: false
+      detail: true
+      form: true
+      required: false
+      formGroup: Endereço
+    neighborhood:
+      name: Bairro
+      type: string
+      placeholder: Informe o bairro
+      grid: false
+      detail: true
+      form: true
+      maxlength: 35
+      formGroup: Endereço
+    postalCode:
+      name: CEP
+      type: string
+      cep: true
+      placeholder: Informe o CEP
+      grid: false
+      detail: true
+      form: true
+      mask: 00.000-000
+      saveFunction: removeSeparators
+      updateFunction: removeSeparators
+      listFunction: formatPostalCode
+      formGroup: Endereço
+    createdAt:
+      name: Cadastro
+      type: date
+      grid: false
+      form: false
+      auto: true
+      detail: true
+      saveFunction: getActualDate
+      listFunction: convertDateSQLToDateBR
+      formGroup: Sistema
+    updatedAt:
+      name: Alterado
+      type: date
+      grid: false
+      form: false
+      auto: true
+      detail: true
+      updateFunction: getActualDate
+      listFunction: convertDateSQLToDateBR
+      formGroup: Sistema
+    users:
+      name: Usuários
+      type: hidden
+      grid: false
+      form: false
+      detail: true
+      sizeGridDerail: col-lg-12 col-sm-12
+      listFunction: getUsersDetailView  
+      formGroup: Sistema
+  controlClass: GenericCtrl
+  listFile: listDefault
+  formFile: formDefault
+  showAddButton: true
+  showEditButton: true
+  showDeleteButton: true
+  showDetailButton: true
+  resultByPage: 50
+  orderBy: x.name ASC
+  descriptionLogDetail: 'Consulta dos detalhes do Fornecedor: {{name}}'
+  descriptionLogSave: 'Inclusão de Fornecedor: {{name}}'
+  descriptionLogEdit: 'Edição de dados de Fornecedor: {{name}}'

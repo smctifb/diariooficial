@@ -1,0 +1,42 @@
+Position:
+  fields:
+    id:
+      name: Id
+      type: integer
+      grid: false
+      detail: false
+      form: false
+      search: false
+    name:
+      name: Nome
+      type: string
+      placeholder: Digite o Nome
+      grid: true
+      detail: false
+      form: true
+      required: true
+      minlength: 2
+      maxlength: 50
+      search: true
+      saveFunction: toUpperCase
+      updateFunction: toUpperCase
+      renderGrid: '<strong>{{name}}</strong>'
+    createdAt:
+      name: Cadastro
+      type: date
+      grid: true
+      form: false
+      auto: true
+      saveFunction: getActualDate
+      listFunction: convertDateSQLToDateBR
+  controlClass: GenericCtrl
+  listFile: listDefault
+  formFile: formDefault
+  viewDetalhe: detalhesDefault
+  showAddButton: true
+  showEditButton: true
+  showDeleteButton: true
+  showDetailButton: true
+  resultByPage: 50
+  exportResults: true
+  orderBy: x.name ASC

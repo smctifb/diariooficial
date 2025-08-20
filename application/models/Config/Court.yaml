@@ -1,0 +1,34 @@
+Court:
+  fields:
+    id:
+      name: Id
+      type: integer
+      grid: false
+      detail: false
+      form: false
+      search: false
+    name:
+      name: Nome do Tribunal
+      type: string
+      placeholder: Digite o nome do tribunal
+      grid: true
+      detail: false
+      form: true
+      required: true
+      minlength: 2
+      maxlength: 100
+      search: true
+      saveFunction: toUpperCase
+      updateFunction: toUpperCase
+      renderGrid: '<strong>{{name}}</strong>'
+  controlClass: GenericCtrl
+  listFile: listDefault
+  formFile: formDefault
+  viewDetail: detailDefault
+  showAddButton: true
+  showEditButton: true
+  showDeleteButton: true
+  showDetailButton: true
+  resultByPage: 50
+  exportResults: true
+  orderBy: x.name ASC

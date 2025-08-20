@@ -1,0 +1,198 @@
+<?php
+
+defined('BASEPATH') or exit('No direct script access allowed');
+require_once APPPATH . "controllers/dao/GenericCtrl.php";
+
+/**
+ * Classe para tratamento das requisições assíncronas sem validação de sessão
+ * 
+ * 
+ * @author Rauany Esperandim
+ * 
+ * 
+ */
+
+class RemoteUtilExternal extends CI_Controller {
+
+
+    /**
+     * Lista de métodos permitidos
+     *
+     * @var array
+     */
+    private $actions_array = array(
+        'getRelationCity',
+    );
+
+
+
+    /**
+     * Método de carregamento de dados das solicitações de remote select
+     *
+     * @return void
+     */
+    public function index() {
+        $_action = '';
+        $security = false;
+        // se a requisição não for por AJAX não é respondida
+        if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) == 'xmlhttprequest') {
+            //se a requisição vir de fora do sistema não é respondida
+            if (isset($_SERVER['HTTP_REFERER']) && strpos(strtolower($_SERVER['HTTP_REFERER']), strtolower(base_url())) === false) {
+                $security = true;
+                $_action = "base";
+                $return = array(
+                    "status" => false,
+                    "error" => array(
+                        "message" => "Requisição Não Permitida - BASE",
+                        "parameter_name" => "not_allowed",
+                        "type" => "access"
+                    )
+                );
+            } else {
+                if (filter_input(INPUT_POST, '_action') != null) {
+                    if (in_array(filter_input(INPUT_POST, '_action'), $this->actions_array)) {
+                       
+                        switch (filter_input(INPUT_POST, '_action')) {
+                            case 'getRelationData':
+                                $return = $this->getRelationData();
+                                break;
+                        
+                            case 'getRelationCity':
+                                $return = $this->getRelationCity();
+                                break;     
+
+                            default:
+                                $security = true;
+                                $_action = "switch";
+                                $return = array(
+                                    "status" => false,
+                                    "message" => "Option not found"
+                                );
+                                break;
+                        }
+                        
+                    } else {
+                        $security = true;
+                        $_action = "_action";
+                        $return = array(
+                            "status" => false,
+                            "message" => "Action not allowed"
+                        );
+                    }
+                } else {
+                    $security = true;
+                    $_action = "_action";
+                    $return = array(
+                        "status" => false,
+                        "message" => "Action not defined"
+                    );
+                }
+            }
+        } else {
+            $security = true;
+            $_action = "ajax";
+            $return = array(
+                "status" => false,
+                "error" => array(
+                    "message" => "Requisição Não Permitida",
+                    "parameter_name" => "not_allowed",
+                    "type" => "access"
+                )
+            );
+        }
+
+        echo json_encode($return);
+    }
+
+
+    /**
+     * Retorna os dados de acordo com dependência dos campos
+     *
+     * @return Array
+     */
+    private function getRelationData() {
+        try {
+            __loadCMS("PermissionCtrl");
+            $daoCtrl = new GenericCtrl(filter_input(INPUT_POST, 'relation'));
+            $fields = explode(",", filter_input(INPUT_POST, 'field'));
+            $objects = $daoCtrl->handleRelationData($fields, $_POST['q']['term']);
+            if (count($objects) > 0) {
+                $arrayReturn = array();
+                foreach ($objects as $obj) {
+                    $class = "Entity\\" . filter_input(INPUT_POST, 'relation');
+                    $instance = new $class();
+                    $reflectionClass = new \ReflectionClass($instance);
+                    $labels = explode(",", filter_input(INPUT_POST, 'returnFields'));
+                    $labels[] = 'id';
+                    $objectArray = array();
+                    foreach ($labels as $label) {
+                        $label = trim($label);
+                        $typeProperty = $reflectionClass->getProperty($label);
+                        $typeProperty->setAccessible(true);
+                        if ($typeProperty->getValue($obj) instanceof DateTime) {
+                            $objectArray = $objectArray + array($label => strtoupper($typeProperty->getValue($obj)->format('d/m/Y')));
+                        } else {
+                            $objectArray = $objectArray + array($label => strtoupper($typeProperty->getValue($obj)));
+                        }
+                    }
+                    array_push($arrayReturn, $objectArray);
+                }
+                $return = array(
+                    "status" => true,
+                    "itens" => $arrayReturn
+                );
+            } else {
+                $return = array(
+                    "status" => false
+                );
+            }
+        } catch (Exception $ex) {
+            echo $ex->getMessage();
+            $return = array(
+                "status" => false
+            );
+        }
+        return $return;
+    }
+
+
+    /**
+     * Retorna cidades a medida de acordo com um termo e se informado um estado
+     * 
+     * @return Array
+     */
+    private function getRelationCity() {
+        try {
+        
+            __loadCMS("CityCtrl");
+            $uf = filter_input(INPUT_POST, 'state');
+            $query = filter_input_array(INPUT_POST)['q']['term'];
+
+            $cityCtrl = new CityCtrl();
+            $cities = $cityCtrl->searchCity($query, $uf);
+
+            $arrayReturn = array();
+            if (count($cities) > 0) {
+              
+                foreach ($cities as $city) {
+                             
+                    $arrayReturn[] = array('name' => $city->getName(), 'id' => $city->getId());
+
+                }
+                $return = array(
+                    "status" => true,
+                    "itens" => $arrayReturn
+                );
+            } else {
+                $return = array(
+                    "status" => false
+                );
+            }
+        } catch (Exception $ex) {
+            $return = array(
+                "status" => false
+            );
+        }
+        return $return;
+    }
+}

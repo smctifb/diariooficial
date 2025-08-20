@@ -1,0 +1,75 @@
+ErrorLog:
+  fields:
+    id:
+      name: Id
+      type: integer
+      grid: false
+      detail: false
+      form: false
+    local:
+      name: Local
+      type: select
+      grid: true
+      detail: true
+      search: true
+      options: Card,Client,Establishment,Rescue,Transaction,Transfer
+    action:
+      name: Ação
+      type: string
+      grid: true
+      detail: true
+      search: true
+    ip:
+      name: IP
+      type: string
+      obsform: Informe o IP para acesso.
+      grid: true
+      detail: true
+      form: true
+      required: true
+      search: true
+      additionalValidationMethod: IPV4
+    host:
+      name: Host
+      type: string
+      detail: true
+      search: true
+    date:
+      name: Dara
+      type: date
+      grid: true
+      detail: true
+      form: false
+      auto: true
+      saveFunction: getActualDate
+      listFunction: convertDateSQLToDateBR
+      search: true
+    time:
+      name: Hora
+      type: string
+      grid: true
+      detail: true
+      listFunction: convertHourBR
+    type:
+      name: Tipo
+      type: string
+      detail: true
+      search: true
+    parameter:
+      name: Parâmetro
+      type: string
+      detail: true
+      search: true
+    message:
+      name: Mensagem
+      type: string
+      detail: true
+      search: true
+  controlClass: GenericCtrl
+  listFile: listDefault
+  formFile: formDefault
+  showAddButton: true
+  showEditButton: true
+  showDeleteButton: true
+  resultByPage: 50
+  orderBy: x.id DESC

@@ -1,0 +1,59 @@
+DocSubType:
+  fields:
+    id:
+      name: Id
+      type: integer
+      grid: false
+      detail: false
+      form: false
+    name:
+      name: Nome
+      type: string
+      obsform: Informe o nome deste tipo de documento.
+      grid: true
+      detail: true
+      search: true
+      form: true 
+      gridWidth: 350
+      renderGrid: '<b>{{name}}</b>'
+#    annuallyReset:
+#      name: Resetar Contador 
+#      type: checkbox
+#      form: true
+#      grid: true
+#      search: false
+#      listFunction: getBoolean
+#      formGroup: Dados do Usuário
+#      obsform: Marque essa opção para reiniciar a numeração dos documentos nas mudanças de ano.
+#      renderGrid: '<span style="width: 100% !important" class="text-left">{{annuallyReset|getBoolean}}</span>'
+    type:
+      name: Tipo de Documento
+      type: subselect
+      placeholder: Selecione o tipo de documento
+      obsform: Selecione o tipo de documento
+      grid: false
+      detail: true
+      form: true
+      required: true
+      relation: DocType
+      relationField: id
+      labelField: name
+      search: true
+      sizeGrid: col-md-6
+    createdAt:
+      name: Cadastro
+      type: date
+      grid: false
+      form: false
+      auto: true
+      saveFunction: getActualDateTime
+      listFunction: convertDatetimeSQLToDateTimeBR
+  controlClass: GenericCtrl
+  listFile: listDefault
+  formFile: formUser
+  showAddButton: true
+  showEditButton: true
+  showDeleteButton: true
+  showDetailButton: true
+  resultByPage: 50
+  orderBy: x.name

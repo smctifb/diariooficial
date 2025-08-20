@@ -1,0 +1,72 @@
+Notification:
+  fields:
+    id:
+      name: Id
+      type: integer
+      grid: false
+      detail: true
+      form: false
+    title:
+      name: Notificação
+      type: string
+      grid: true
+      detail: true
+      renderGrid: '<span style="width: 100% !important"><strong class="text-left">{{title}}</strong> <br> <small>{{message}}</small></span>'
+    message:
+      name: Mensagem
+      type: text
+      detail: true
+      grid: false
+    sendDate:
+      name: Enviado em
+      type: date
+      grid: true
+      listFunction: convertDateTimeSQLtoDateTimeBR
+    viewedDate:
+      name: Visualizado em
+      type: date
+      grid: true
+      listFunction: convertDateTimeSQLtoDateTimeBR  
+    viewed:
+      name: Vizualizada
+      type: checkbox
+      detail: true
+      grid: true
+      renderGrid: '<span class="text-left">{{viewed|getViewed}}</span>'
+    person:
+      name: person
+      type: hidden
+      grid: false
+      detail: true
+      form: false
+  additionalSingleActions:
+    - name: Item Notificação
+      type: link-notification
+      icon: fad fa-external-link-square 
+      color: info      
+  permissions:
+    permission01:
+      localField: person.id
+      sessionVar: id
+      level: Entity 
+    permission02:
+      localField: person.id
+      sessionVar: id
+      level: Institution
+    permission03:
+      localField: person.id
+      sessionVar: id
+      level: Responsible
+    permission04:
+      localField: person.id
+      sessionVar: id
+      level: Establishment
+  controlClass: GenericCtrl
+  listFile: listDefault
+  formFile: formDefault
+  showAddButton: false
+  showEditButton: false
+  showDeleteButton: false
+  showDetailButton: false
+  resultByPage: 20
+  orderBy: x.id DESC

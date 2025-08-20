@@ -1,0 +1,35 @@
+DocType:
+  fields:
+    id:
+      name: Id
+      type: integer
+      grid: false
+      detail: false
+      form: false
+    name:
+      name: Nome
+      type: string
+      obsform: Informe o nome deste tipo de documento.
+      grid: true
+      detail: true
+      search: true
+      form: true 
+      gridWidth: 350
+      renderGrid: '<b>{{name}}</b>'
+    createdAt:
+      name: Cadastro
+      type: date
+      grid: false
+      form: false
+      auto: true
+      saveFunction: getActualDateTime
+      listFunction: convertDatetimeSQLToDateTimeBR
+  controlClass: GenericCtrl
+  listFile: listDefault
+  formFile: formUser
+  showAddButton: true
+  showEditButton: true
+  showDeleteButton: true
+  showDetailButton: true
+  resultByPage: 50
+  orderBy: x.name

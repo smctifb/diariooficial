@@ -1,0 +1,105 @@
+User:
+  fields:
+    id:
+      name: Id
+      type: integer
+      grid: false
+      detail: false
+      form: false
+    person:
+      name: Usuário
+      type: string
+      obsform: Busca pelo nome do usuário
+      grid: true
+      detail: false
+      search: true
+      form: false  
+      gridWidth: 350
+      transient: true
+      transientView: person.name
+      renderGrid: '<span><div class="d-flex align-items-center"><div><div class="text-dark-75 font-weight-bolder font-size-sm mb-0">{{person.name|getRelationWithObject}}</div></div></div></span>'
+    email:
+      name: Email
+      type: email
+      placeholder: Informe o e-mail
+      obsform: Busca pelo e-mail do usuário
+      grid: false
+      detail: true
+      search: true
+      form: true
+      required: true
+      email: true
+      additionalValidationMethod: uniqueEmail
+      formGroup: Dados do Usuário
+    password:
+      name: Senha
+      type: password
+      obsform: Informe a senha de acesso.
+      grid: false
+      detail: true
+      form: true
+      required: true
+      minlength: 6
+      auto: false
+      ignoreOnUpdate: true
+      updateFunction: cript
+      saveFunction: cript
+      formFunction: deCript  
+      formGroup: Dados do Usuário
+#    canEdit:
+#      name: Editor
+#      type: checkbox
+#      form: true
+#      grid: true
+#      search: false
+#      listFunction: getBoolean
+#      formGroup: Dados do Usuário
+#      obsform: Marque essa opção para permitir que o usuário possa cadastrar e alterar documentos.
+#      renderGrid: '<span style="width: 100% !important" class="text-left">{{canEdit|getBoolean}}</span>'
+#    canPublish:
+#      name: Publicador
+#      type: checkbox
+#      form: true
+#      grid: true
+#      search: false
+#      listFunction: getBoolean
+#      formGroup: Dados do Usuário
+#      obsform: Marque essa opção para permitir que o usuário possa publicar edições.
+#      renderGrid: '<span style="width: 100% !important" class="text-left">{{canEdit|getBoolean}}</span>'
+    blocked:
+      name: Bloquear Acesso
+      type: checkbox
+      form: true
+      grid: true
+      search: false
+      listFunction: getBoolean
+      formGroup: Dados do Usuário
+      obsform: Marque essa opção para bloquear o acesso ao sistema!
+      renderGrid: '<span style="width: 100% !important" class="text-left">{{blocked|getBlocked}}</span>'
+    createdAt:
+      name: Cadastro
+      type: date
+      grid: false
+      form: false
+      auto: true
+      saveFunction: getActualDate
+      listFunction: convertDateSQLToDateBR
+      formGroup: Sistema
+    updatedAt:
+      name: Alterado
+      type: date
+      grid: false
+      form: false
+      auto: true
+      updateFunction: getActualDate
+      listFunction: convertDateSQLToDateBR
+      formGroup: Sistema
+  controlClass: GenericCtrl
+  listFile: listDefault
+  formFile: formUser
+  showAddButton: true
+  showEditButton: true
+  showDeleteButton: true
+  showDetailButton: true
+  resultByPage: 50
+  orderBy: x.createdAt DESC
