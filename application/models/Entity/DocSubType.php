@@ -33,12 +33,12 @@ class DocSubType implements \Model
     /**
      * @Column(type="integer", name="start_counter")
      */
-    private $startCounter;
+    private $startCounter = 0;
 
     /**
-     * @Column(type="boolean", name="mobile", options={"default" : false})
+     * @Column(type="boolean", name="annually_reset", options={"default" : false})
      */
-    private $annuallyReset;
+    private $annuallyReset = false;
 
     /**
      * @OneToOne(targetEntity="DocType", cascade={"persist", "merge"})

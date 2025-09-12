@@ -272,6 +272,22 @@ if(!function_exists('getExtenseMonth')) {
     }
 }
 
+if(!function_exists('getExtenseDay')) {
+    function getExtenseDay($day) {  
+        $d = "";
+        switch($day){
+            case "0" : $d = "Domingo"; break;
+            case "1" : $d = "Segunda-Feira"; break;
+            case "2" : $d = "Terça-Feira"; break;
+            case "3" : $d = "Quarta-Feira"; break;
+            case "4" : $d = "Quinta-Feira"; break;
+            case "5" : $d = "Sexta-Feira"; break;
+            case "6" : $d = "Sábado"; break;
+        }
+        return $d;
+    }
+}
+
 
 
 
@@ -1226,23 +1242,6 @@ if (!function_exists('isValidDate')) {
     }
 }
 
-if (!function_exists('formatCourtOrderStatus')) {
-    function formatCourtOrderStatus($status) {
-        $s = '';
-        switch ($status) {
-            case 'Em Aberto' : $s = "<span class=\"text-warning\">Em Aberto</span>";
-                break;
-            case 'Em Processamento' : $s = "<span class=\"text-primary\">Em Processamento</span>";
-                break;     
-            case 'Cancelado' : $s = "<span class=\"text-success\">Cancelado</span>";
-                break; 
-            case 'Quitado' : $s = "<span class=\"text-success\">Quitado</span>";
-                break; 
-        }
-        return $s;
-    }
-}
-
 
 if (!function_exists('convertDateTimeBRtoDateTimeSQL')) {
     function convertDateTimeBRtoDateTimeSQL($dateTime) {
@@ -1299,5 +1298,56 @@ if (!function_exists('formatCourtOrderNature')) {
                 break;     
         }
         return $s;
+    }
+}
+
+
+if (!function_exists('isWeekDay')) {
+    function isWeekDay() {
+        return (date('w') >= 1 && date('w') <= 5);
+    }
+}
+
+
+if (!function_exists('sequenceLetter')) {
+    function sequenceLetter($sequence) {
+        $letters = ["","A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","P","Q","R","S","T","U","V","W","X","Y","Z"];
+        return $letters[$sequence];
+    }
+}
+
+
+if (!function_exists('numberToRoman')) {
+    function numberToRoman($number) {
+        $map = array('M' => 1000, 'CM' => 900, 'D' => 500, 'CD' => 400, 'C' => 100, 'XC' => 90, 'L' => 50, 'XL' => 40, 'X' => 10, 'IX' => 9, 'V' => 5, 'IV' => 4, 'I' => 1);
+        $returnValue = '';
+        while ($number > 0) {
+            foreach ($map as $roman => $int) {
+                if($number >= $int) {
+                    $number -= $int;
+                    $returnValue .= $roman;
+                    break;
+                }
+            }
+        }
+        return $returnValue;
+    }
+}
+
+
+if (!function_exists('dateExtense')) {
+    function dateExtense($date, $showDay = true) {
+        return ($showDay ? getExtenseDay($date->format("w")) . ", " : "") . $date->format("d") . " de ". getExtenseMonth($date->format("m")) . " " . $date->format("Y");
+    }
+}
+
+
+if (!function_exists('generateRandomCode')) {
+    function generateRandomCode($type, $id) {
+        $letters = ["A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","P","Q","R","S","T","U","V","W","X","Y","Z"];
+        $id = addZeros($id, 5);
+        $letter01 = $letters[substr($id, -1)];
+        $letter02 = $letters[substr($id, -2, 1)];
+        return $type . addZeros(rand(0, 9999), 4) . $letters[rand(0, count($letters) -1)]. substr($id, 0, 3) . $letter02 . $letter01;        
     }
 }

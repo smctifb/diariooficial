@@ -172,7 +172,7 @@ class QrCode
 	/**
 	 * @var bool
 	 */
-	private $disableBorder = false;
+	private $disableBorder = true;
 
 	/**
 	 * @var string

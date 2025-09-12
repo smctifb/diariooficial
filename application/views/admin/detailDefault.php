@@ -195,6 +195,13 @@ if ($value instanceof $class) {
                     <!--end::Card-->
                 </div>
             </div>
+
+            <?php 
+                if ($CMSApp->getOptionValue("addDetailFile") != null) {
+                    echo "<script src=\"" . base_url('assets/js/'.$CMSApp->getOptionValue("addDetailFile")) . "\"></script>";
+                }
+            ?>
+
         <?php } else { ?>
             <div class="row">
                 <div class="col-lg-12">

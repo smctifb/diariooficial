@@ -21,7 +21,9 @@ class RemoteUtilExternal extends CI_Controller {
      * @var array
      */
     private $actions_array = array(
-        'getRelationCity',
+        'validatePublication',
+        'getRelationData',
+        'searchDocuments'
     );
 
 
@@ -57,9 +59,13 @@ class RemoteUtilExternal extends CI_Controller {
                                 $return = $this->getRelationData();
                                 break;
                         
-                            case 'getRelationCity':
-                                $return = $this->getRelationCity();
+                            case 'validatePublication':
+                                $return = $this->validatePublication();
                                 break;     
+
+                            case 'searchDocuments':
+                                $return = $this->searchDocuments();
+                            break;   
 
                             default:
                                 $security = true;
@@ -100,7 +106,6 @@ class RemoteUtilExternal extends CI_Controller {
                 )
             );
         }
-
         echo json_encode($return);
     }
 
@@ -156,43 +161,93 @@ class RemoteUtilExternal extends CI_Controller {
     }
 
 
+
     /**
      * Retorna cidades a medida de acordo com um termo e se informado um estado
      * 
      * @return Array
      */
-    private function getRelationCity() {
+    private function validatePublication() {
         try {
-        
-            __loadCMS("CityCtrl");
-            $uf = filter_input(INPUT_POST, 'state');
-            $query = filter_input_array(INPUT_POST)['q']['term'];
-
-            $cityCtrl = new CityCtrl();
-            $cities = $cityCtrl->searchCity($query, $uf);
-
-            $arrayReturn = array();
-            if (count($cities) > 0) {
-              
-                foreach ($cities as $city) {
-                             
-                    $arrayReturn[] = array('name' => $city->getName(), 'id' => $city->getId());
-
+            __loadCMS("EditionCtrl");
+            $editionCtrl = new EditionCtrl();
+            $code = filter_input(INPUT_POST, 'code');
+            if(!empty($code)){
+                $type = substr($code, 0, 1);
+                if($type == "D"){
+                    $document = $editionCtrl->getDocumentByCode($code);
+                    if($document instanceof \Entity\Document){
+                        $result = ["status"=> true, "type" => "DOCUMENT", "hash" => $document->getHash(), "message" => "Documento encontrado."];
+                    } else {
+                        $result = ["status"=> false, "message" => "Documento não encontrado."];
+                    }
+                } else {
+                    $result = ["status"=> false, "message" => "Código inválido."];
                 }
-                $return = array(
-                    "status" => true,
-                    "itens" => $arrayReturn
-                );
             } else {
-                $return = array(
-                    "status" => false
-                );
-            }
+                $result = ["status"=> false, "message" => "Código inválido."];
+            }           
         } catch (Exception $ex) {
-            $return = array(
-                "status" => false
-            );
+            $result = ["status" => false, "message" => $ex->getMessage()];
         }
-        return $return;
+        return $result;
+    }
+
+
+
+    /**
+     * Pesquisa documentos publicados
+     * 
+     * @return object
+     */
+    private function searchDocuments(){        
+        __loadCMS("EditionCtrl");
+        $array = [];
+        $editionCtrl = new EditionCtrl();
+        $result = $editionCtrl->searchDocuments(filter_input(INPUT_POST, 'department'), 
+                                                filter_input(INPUT_POST, 'type'), 
+                                                filter_input(INPUT_POST, 'title'),
+                                                filter_input(INPUT_POST, 'word'),
+                                                filter_input(INPUT_POST, 'dateIni'),
+                                                filter_input(INPUT_POST, 'dateEnd'),
+                                                filter_input(INPUT_POST, 'page'));
+        foreach($result as $d){
+            $array[] = [
+                            "department" => $d->getDepartment()->getName(),
+                            "type"  => $d->getType()->getName(),
+                            "title" => $d->getTitle(),
+                            "hash"  => $d->getHash(),
+                            "nextPage"  => (filter_input(INPUT_POST, 'page') + 1),
+                            "date"  => $d->getPublicationDate()->format("d/m/Y")
+            ];
+        }
+        return ["status" => true, "results" => $array];
+    }
+
+
+    /**
+     * Pesquisa documentos publicados
+     * 
+     * @return object
+     */
+    private function searchEditions(){        
+        __loadCMS("EditionCtrl");
+        $array = [];
+        $editionCtrl = new EditionCtrl();
+        $result = $editionCtrl->searchEditions(filter_input(INPUT_POST, 'mode'), 
+                                               filter_input(INPUT_POST, 'dateIni'),
+                                               filter_input(INPUT_POST, 'dateEnd'),
+                                               filter_input(INPUT_POST, 'page'));
+        foreach($result as $d){
+            $array[] = [
+                            "department" => $d->getDepartment()->getName(),
+                            "type"  => $d->getType()->getName(),
+                            "title" => $d->getTitle(),
+                            "hash"  => $d->getHash(),
+                            "nextPage" => (filter_input(INPUT_POST, 'page') + 1),
+                            "date"  => $d->getPublicationDate()->format("d/m/Y")
+            ];
+        }
+        return ["status" => true, "results" => $array];
     }
 }

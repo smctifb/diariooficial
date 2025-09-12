@@ -33,12 +33,15 @@ class Permission {
     private $profile;
 
 
-    public const PERMISSION_UPDATE = "Update";
-    public const PERMISSION_INSERT = "Insert";
-    public const PERMISSION_DELETE = "Delete";
-    public const PERMISSION_CONSULT = "Consult";
-    public const PERMISSION_GENERATE= "Generate";
+    public const PERMISSION_UPDATE   = "Update";
+    public const PERMISSION_INSERT   = "Insert";
+    public const PERMISSION_DELETE   = "Delete";
+    public const PERMISSION_CONSULT  = "Consult";
+    public const PERMISSION_GENERATE = "Generate";
+    public const PERMISSION_CANCEL   = "Cancel";
+    public const PERMISSION_PUBLISH  = "Publish";
 
+    
 
     function getId() {
         return $this->id;
@@ -77,6 +80,6 @@ class Permission {
     }
 
     public function setProfileId($profileId) {
-        $this->prfofileId = $profileId;
+        $this->profileId = $profileId;
     }
 }

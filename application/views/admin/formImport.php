@@ -193,7 +193,6 @@ if (isset($id)) {
                     color: #ffa800 !important;
                     font-style: italic;
                 }
-                
             </style>
             <script>
                 $(document).ready(function () {
@@ -259,7 +258,6 @@ if (isset($id)) {
                                     }else{
                                         createAlert('Oops..', response.message, 'error');
                                     }
-
                                     KTApp.unblockPage();
                                     success.text('Sucesso!').show(); // Mensagem de sucesso
                                     $('#btSalve').show();
@@ -285,8 +283,6 @@ if (isset($id)) {
                         form.validate().element($(this));
                     });
 
-                 
-                    
                     <?php echo $form->getActionsScript(); ?>
                 
                     <?php

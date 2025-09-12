@@ -35,7 +35,7 @@ Department:
     createdAt:
       name: Cadastro
       type: date
-      grid: false
+      grid: true
       form: false
       auto: true
       saveFunction: getActualDate

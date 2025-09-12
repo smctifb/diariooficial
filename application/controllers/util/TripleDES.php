@@ -5,13 +5,45 @@ require_once APPPATH . "controllers/util/Password.php";
 class TripleDES {
 
     private $encrypt_method = "AES-256-CBC";
-    private $secret_key = '9iu07dzd4os2la8ze6h525tg';
-    private $secret_iv = 'qk1ggwng5963dw67apzmpxcu';
+  //  private $secret_key = '9iu07dzd4os2la8ze6h525tg';
+  //  private $secret_iv = 'qk1ggwng5963dw67apzmpxcu';
+
+    private $secret_key = 'CBC9A50E0C953BCE2379D6E63A828180D2FCFF2F2870F99930E9DF9CCA84BB27';
+    private $secret_iv = '7CD5A551AC478EA413F26DEC77583D47';
 
 
 
     /**
-     * Criptografa uma string de acordo com as chaves especificadas
+     * Criptografa uma string de acordo com as chaves especificadas sem a criptografia da fase 02
+     * 
+     * @param string $data
+     * @return string
+     */
+    function encryptWithoutFaseTwo($data) {
+        $key = hash('sha256', $this->secret_key);
+        $iv = substr(hash('sha256', $this->secret_iv), 0, 16);
+        $output = openssl_encrypt($data, $this->encrypt_method, $key, 0, $iv);
+        return base64_encode($output);
+    }
+
+
+
+    /**
+     * Descriptografa uma string utilizando as as chaves especificadas sem a criptografia da fase 02
+     * 
+     * @param string $data
+     * @return string
+     */
+    function decryptWithoutFaseTwo($data) {
+        $key = hash('sha256', $this->secret_key);
+        $iv = substr(hash('sha256', $this->secret_iv), 0, 16);
+        return openssl_decrypt(base64_decode($data), $this->encrypt_method, $key, 0, $iv);
+    }
+
+
+
+    /**
+     * Criptografa uma string de acordo com as chaves especificadas com a criptografia da fase 02
      * 
      * @param string $data
      * @return string
@@ -27,7 +59,7 @@ class TripleDES {
 
 
     /**
-     * Descriptografa uma string utilizando as as chaves especificadas
+     * Descriptografa uma string utilizando as as chaves especificadas com a criptografia da fase 02
      * 
      * @param string $data
      * @return string

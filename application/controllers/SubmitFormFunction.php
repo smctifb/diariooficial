@@ -73,8 +73,8 @@ class SubmitFormFunction extends CI_Controller {
                                 case 'ResendMailPasswordCreation':
                                     $return = $this->handleResendMailPasswordCreation();
                                     break;
-                                case 'InfoKits':
-                                    $return = $this->handleInfoKits();
+                                case 'updateCertificate':
+                                    $return = $this->updateCertificate();
                                     break;
                                 default:
                                     $return = array(
@@ -263,135 +263,6 @@ class SubmitFormFunction extends CI_Controller {
 
 
     /**
-     * Tratamento da alteração de dados da instituição representada
-     *
-     * @return Array
-     */
-
-    private function handleRepresentedAgentData() {
-        try {
-            __loadCMS("PersonCtrl");
-            __loadCMS("ActionLogCtrl");
-            __loadCMS("GenericCtrl");
-           
-
-            $cityCtrl = new GenericCtrl("City");
-            $city  = $cityCtrl->getObject(filter_input(INPUT_POST, 'city'));
-
-            $representedAgentCtrl = new GenericCtrl($this->session->person->representedAgent->type);
-            $representedAgent =  $representedAgentCtrl->getObject($this->session->person->representedAgent->id);
-
-            $entityName =  'Entity\\'.$this->session->person->representedAgent->type;
-
-
-            if ($representedAgent instanceof $entityName) {
-                $actionLogCtrl = new ActionLogCtrl();
-                $actionLogCtrl->saveEdit($this->session->level, $representedAgent, "Perfil - Alteração dos Dados em  ".$representedAgent->getName());
-                $representedAgent->setName(filter_input(INPUT_POST, 'name'));
-                $representedAgent->setFantasy(filter_input(INPUT_POST, 'fantasy'));
-                $representedAgent->setPhone(removeSeparators(filter_input(INPUT_POST, 'phone')));
-                $representedAgent->setEmail(filter_input(INPUT_POST, 'email'));
-                $representedAgent->setCity($city);
-                $representedAgent->setStreet(filter_input(INPUT_POST, 'street'));
-                $representedAgent->setNumber(filter_input(INPUT_POST, 'number'));
-                $representedAgent->setComplement(filter_input(INPUT_POST, 'complement'));
-                $representedAgent->setNeighborhood(filter_input(INPUT_POST, 'neighborhood'));
-                $representedAgent->setPostalCode(removeSeparators(filter_input(INPUT_POST, 'postalCode')));
-                $representedAgent->setUpdatedAt(date('Y-m-d'));
-                $representedAgentCtrl->save($representedAgent);
-                $return = array(
-                    "status" => true,
-                    "message" => "Dados alterados com sucesso!",
-                    "redirect" => "admin/Profile/Profile",
-                    "isRedirect" => true,
-                );
-            }
-        } catch (Exception $ex) {
-            $return = array(
-                "status" => false,
-                "message" => "Algo não saiu como esperado",
-                "redirect" => "admin/Init",
-                "isRedirect" => false,
-                "error" => array(
-                    "message" => $ex->getMessage(),
-                    "parameter_name" => "undefined",
-                    "type" => "Exception"
-                )
-            );
-        }
-        return $return;
-    }
-
-
-
-
-    /**
-     * Tratamento da bloqueio de entidade
-     *
-     * @return Array
-     */
-    private function handleBlockEntity() {
-        __loadCMS("ActionLogCtrl");
-        try {
-            $entityCtrl = new GenericCtrl("Entity");
-            $entity = $entityCtrl->getObject(filter_input(INPUT_POST, 'entity'));
-            $entity->setUpdatedAt(date('Y-m-d'));
-            $entity->setStatus('I');
-            $entityCtrl->save($entity); 
-            $actionLogCtrl = new ActionLogCtrl();
-            $actionLogCtrl->saveInclude("Entity", $entity, "Bloqueio de Entidade");
-            $return = array(
-                "status" => true,
-            );
-        } catch (Exception $ex) {
-            $return = array(
-                "status" => false,
-                "error" => array(
-                    "message" => $ex->getMessage(),
-                    "parameter_name" => "undefined",
-                    "type" => "Exception"
-                )
-            );
-        }
-        return $return;
-    }
-
-
-
-    /**
-     * Tratamento da desbloqueio de entidade
-     *
-     * @return Array
-     */
-    private function handleUnblockEntity() {
-        try {
-            __loadCMS("ActionLogCtrl");
-            $entityCtrl = new GenericCtrl("Entity");
-            $entity = $entityCtrl->getObject(filter_input(INPUT_POST, 'entity'));
-            $entity->setDtAlteracao(date('Y-m-d'));
-            $entity->setStatus('A');
-            $entityCtrl->save($entity);
-            $actionLogCtrl = new ActionLogCtrl();
-            $actionLogCtrl->saveInclude("Entity", $entity, "Desbloqueio de Entidade");
-            $return = array(
-                "status" => true,
-            );
-        } catch (Exception $ex) {
-            $return = array(
-                "status" => false,
-                "error" => array(
-                    "message" => $ex->getMessage(),
-                    "parameter_name" => "undefined",
-                    "type" => "Exception"
-                )
-            );
-        }
-        return $return;
-    }
-
-
-
-    /**
      * Reenvio do email de senha de acesso
      *
      * @return Array
@@ -460,59 +331,17 @@ class SubmitFormFunction extends CI_Controller {
 
 
     /**
-     * Pesquisa de status de entregas / reservas
+     * Atualiza o certificado digital
      *
-     * @return Array
+     * @return array
      */
-    private function handleInfoKits() {
+    private function updateCertificate() {
         try {
-            __loadCMS("KitCtrl");
-            $kitCtrl = new KitCtrl();
-            $array = [];
-            $return = [];
-            $totalStudents = 0;
-            $totalBookings = 0;
-            $totalDeliveries = 0;
-            $totalBalance = 0;
-            $results = $kitCtrl->searchInfoKits($_SESSION['entityId'], 
-                                               filter_input(INPUT_POST, 'institutionId'), 
-                                               filter_input(INPUT_POST, 'kitId'),
-                                               filter_input(INPUT_POST, 'gradeId'),
-                                               null);
-            foreach($results as $r){
-                $totalStudents+= $r['numStudents'];
-                $totalBookings+= $r['numBookings'];
-                $totalDeliveries+= $r['numDeliveries'];
-                $totalBalance+= $r['numBookings'] + $r['numDeliveries'];
-                $bookingPercent = $r['numStudents'] > 0 ? ((100 * $r['numBookings']) / $r['numStudents']) : 0; 
-                $deliveryPercent = $r['numStudents'] > 0 ? ((100 * $r['numDeliveries']) / $r['numStudents']) : 0;
-                $balancePercent = $r['numStudents'] > 0 ? (100 * ($r['numStudents'] - $r['numBookings'] - $r['numDeliveries']) / $r['numStudents']) : 100; 
-                $array[] = [
-                                "kit" => ["name" => $r['kitName'], "id" => $r['kitId'], "category" => $r['kitCategory']],
-                                "institution" => ["name" => $r['institutionName'], "id" => $r['institutionId']],
-                                "grade" => ["name" => $r['gradeName'], "id" => $r['gradeId']],
-                                "info" => ["booking" => $r['numBookings'], "delivery" => $r['numDeliveries'], "balance" =>  ($r['numStudents'] - $r['numBookings'] - $r['numDeliveries']), 
-                                           "students" => $r['numStudents'], "bookingPercent" => $bookingPercent, "deliveryPercent" => $deliveryPercent, "balancePercent" => $balancePercent]
-                           ]; 
-            }
-            $return = [
-                "status" => true, 
-                "objects" => $array, 
-                "totalBookings" => $totalBookings, 
-                "totalStudents" => $totalStudents, 
-                "totalDeliveries" => $totalDeliveries, 
-                "totalBalance" => $totalBalance
-            ];
+            __loadCMS("UserCtrl");
+            $userCtrl = new UserCtrl();
+            $return = $userCtrl->updateCertificate($_FILES, $_SESSION['userId']);
         } catch (Exception $ex) {
-            $return = [
-                    "status" => false,
-                    "message" => 'Algo não saiu como esperado',
-                    "error" => array(
-                        "message" => $ex->getMessage(),
-                        "parameter_name" => "undefined",
-                        "type" => "Exception"
-                    )
-                ];
+            $return = ["status" => false, "message" => 'Erro: ' . $ex->getMessage()];
         }
         return $return;
     }

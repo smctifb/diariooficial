@@ -6,9 +6,11 @@ __loadCMS("EntityCtrl");
 __loadCMS("AdministrativeUnitCtrl");
 
 $functions = new CMSFunctions();
-
+$userDepartmentCtrl = new GenericCtrl("UserDepartment");
+$departmentCtrl = new GenericCtrl("Department");
+$departments = $departmentCtrl->getAllObjects();
+$userDepartments = [];
 if (isset($id)) {
-    
     $daoCtrl = new GenericCtrl($_local);
     $class = "Entity\\" . $_local;
     $instance = new $class();
@@ -17,6 +19,7 @@ if (isset($id)) {
         $visualize = true;
     }
     $editMode = true;
+    $userDepartments = $userDepartmentCtrl->getObjectByField("userId", $id);
 } else{
     $visualize = true;
     $editMode = false;
@@ -94,6 +97,7 @@ if (isset($id)) {
                                                     <select class="form-control form-control-solid select2 user-level" id="user-level" name="userLevel"  required>
                                                         <option value="">Selecione</option>
                                                             <option value="<?php echo  Entity\User::LEVEL_ADMINISTRATOR ?>">Administrador</option>
+                                                            <option value="<?php echo  Entity\User::LEVEL_EDITOR ?>">Editor</option>
                                                     </select>
                                                     <span class="form-text text-muted">Selecione o nível do usuário</span>
                                                 </div>
@@ -205,11 +209,11 @@ if (isset($id)) {
                                                     </div>
                                                 </div>
                                             </div>
-
+<!--
                                             <div class="col-12">
                                                 <div class="form-group row ">
                                                     <label class="col-3 col-form-label">Permitir que o próprio usuário defina sua senha</label>
-                                                    <div class="col-3">
+                                                    <div class="col-2">
                                                         <span class="switch">
                                                             <label>
                                                                 <input type="checkbox"  name="enablePassEmail"/>
@@ -219,8 +223,26 @@ if (isset($id)) {
                                                     </div>
                                                 </div>
                                             </div>  
+                                                    -->
+                                            <div class="col-12">
+                                                <div class="separator separator-solid my-7"></div>
+                                            </div>
+                                            <div class="col-12">
+                                                <h3 class="text-dark font-weight-bold">Orgão/Departamento</h3>
+                                                <span class="form-text text-muted mb-10">Selecione os orgãos aos quais o usuário está vinculado</span>
+                                            </div>
 
-                                            
+                                            <div class="col-12">
+                                                <div class="form-group" id="form-item-email">
+                                                    <div class="checkbox-list">
+                                                        <?php
+                                                            foreach($departments as $d){
+                                                                echo "<label class=\"checkbox\"><input name=\"department[]\" type=\"checkbox\" value=\"" . $d->getId() . "\"/> <span></span> ". $d->getName(). "</label>";
+                                                            }
+                                                        ?>
+                                                    </div>
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -327,6 +349,29 @@ if (isset($id)) {
                                                 </div>
                                             </div>
 
+                                            <div class="col-12">
+                                                <div class="separator separator-solid my-7"></div>
+                                            </div>
+                                            <div class="col-12">
+                                                <h3 class="text-dark font-weight-bold">Orgão/Departamento</h3>
+                                                <span class="form-text text-muted mb-10">Selecione os orgãos aos quais o usuário está vinculado</span>
+                                            </div>
+
+                                            <div class="col-12">
+                                                <div class="form-group">
+                                                    <div class="checkbox-list">
+                                                        <?php
+                                                            foreach($departments as $d){
+                                                                $isChecked = false;
+                                                                foreach($userDepartments as $ud){                                                        
+                                                                    $isChecked = ($ud->getDepartment()->getId() == $d->getId() ? true : $isChecked);
+                                                                }
+                                                                echo "<label class=\"checkbox\"><input name=\"department[]\" type=\"checkbox\" value=\"" . $d->getId() . "\" " . ($isChecked ? "checked" : "") . "/> <span></span> ". $d->getName(). "</label>";
+                                                            }
+                                                        ?>
+                                                    </div>
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>

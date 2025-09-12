@@ -1,5 +1,8 @@
 <?php
 
+use Entity\DocumentStatus;
+use Entity\EditionDocument;
+
 defined('BASEPATH') or exit('No direct script access allowed');
 
 /**
@@ -227,12 +230,11 @@ class Form extends CI_Controller
 
                         $personCtrl = new PersonCtrl();
                         $person = $personCtrl->getObject(filter_input(INPUT_POST, 'personAgent'));
-
                         $isEnablePassEmail = is_null(filter_input(INPUT_POST, 'enablePassEmail')) ? false : true;
 
                         $profileCtrl = new ProfileCtrl();
                         $profile = $profileCtrl->getProfileFromLevel(filter_input(INPUT_POST, 'userLevel'));
-                        $model->setLevel(str_replace("Entity\\", "",$profile->getLevel()));
+                        $model->setLevel(str_replace("Entity\\", "", $profile->getLevel()));
                         $model->setProfile($profile);
                         $model->setPerson($person);
                         $model->setEnablePassEmail($isEnablePassEmail);
@@ -240,47 +242,6 @@ class Form extends CI_Controller
                         $model->setCheckEmail(false);
                         $model->setSuper(false);
                     }
-
-                    if($_local == 'Request' && $this->session->level == Entity\User::LEVEL_PUBLIC_AGENCY){
-                       
-                        $publicAgencyCtrl = new GenericCtrl("PublicAgency");
-                        $model->setPublicAgency($publicAgencyCtrl->getObject($this->session->representedAgentId));
-                    }
-
-                    if($_local == 'Intention' && $this->session->level == Entity\User::LEVEL_PUBLIC_AGENCY){
-                        $publicAgencyCtrl = new GenericCtrl("PublicAgency");
-                        $model->setPublicAgency($publicAgencyCtrl->getObject($this->session->representedAgentId));
-                    }
-
-                    if($_local == 'PriceAgreement' && filter_input(INPUT_POST, "consortium") == "") {
-                        __loadCMS("GenericCtrl");
-
-                        if(filter_input(INPUT_POST, "intentionRegisterPrice") != "") {
-                            $irpCtrl = new GenericCtrl("IntentionRegisterPrice");
-                            $irp = $irpCtrl->getObject(filter_input(INPUT_POST, "intentionRegisterPrice"));
-
-                            $consortium = $irp->getConsortium();
-                        } else {
-                            $consortiumCtrl = new GenericCtrl("Consortium");
-                            $consortium = $consortiumCtrl->getObject($this->session->person->representedAgent->id);                            
-                        }
-
-                        $model->setConsortium($consortium);
-                        
-                        if($this->session->level == "Consortium") {
-                            $model->setCommissionRateAccess(0);
-                            $model->setCommissionRateRide(0);
-                            $model->setTaxRate(0);
-                            $model->setSplit(0);
-                        }
-                        
-                        if(filter_input(INPUT_POST, "person") == "" && $_id == "0") {
-                            $personCtrl = new GenericCtrl("Person");
-                            $person = $personCtrl->getObject($this->session->person->id);
-                            $model->setPerson($person);
-                        }
-                    }
-
                     $model = $dao->save($model, $_persist);
 
                     /**
@@ -298,8 +259,8 @@ class Form extends CI_Controller
                             }
                         }
                     }
-
                 
+
                     if ($_local == 'Profile') {
                         __loadCMS("PermissionCtrl");
                         $daoPermission = new PermissionCtrl();
@@ -325,23 +286,132 @@ class Form extends CI_Controller
                         }
                     }
 
+
+                    if ($_local == 'Edition') {
+                        __loadCMS("GenericCtrl");
+                        __loadCMS("EditionCtrl");
+                        $userCtrl = new GenericCtrl("User");
+                        $documentCtrl = new GenericCtrl("Document");
+                        $editionDocumentCtrl = new GenericCtrl("EditionDocument");
+                        $documentStatusCtrl = new GenericCtrl("DocumentStatus");
+                        $editionCtrl = new EditionCtrl();
+                        $user = $userCtrl->getObject($this->session->userId);
+                        $infoNextEdition = $editionCtrl->getInfoNextEdition();
+                        $documentsWaiting = $editionCtrl->getDocumentsByStatus(\Entity\Document::STATUS_WAITING_APPROVAL);
+                        $relDocuments = ($_id == 0) ? [] : $editionCtrl->getDocumentsByEdition($_id);
+                        $arrayNewDocuments = [];
+                        $arrayRemovedDocuments = [];
+                        foreach($documentsWaiting as $dw){
+                            foreach ($_POST['document'] as $d) {
+                                if($d == $dw->getId()){
+                                    $arrayNewDocuments[] = $dw;
+                                }
+                            }
+                        }
+                        foreach($relDocuments as $rd){
+                            if(!in_array($rd->getId(), $_POST['document'])){
+                                $arrayRemovedDocuments[] = $rd;
+                            }
+                        }
+                        foreach ($arrayNewDocuments as $document) {
+                            $document->setStatus(\Entity\Document::STATUS_WAITING_PUBLICATION);
+                            $documentCtrl->save($document);
+
+                            $documentStatus = new DocumentStatus();
+                            $documentStatus->setUser($user);
+                            $documentStatus->setDocument($document);
+                            $documentStatus->setCreatedAt(date("Y-m-d H:i:s"));
+                            $documentStatus->setStatus(\Entity\Document::STATUS_WAITING_PUBLICATION);
+                            $documentStatusCtrl->save($documentStatus);
+
+                            $editionDocument = new EditionDocument();
+                            $editionDocument->setDocument($document);
+                            $editionDocument->setEditionId($model->getId());
+                            $editionDocumentCtrl->save($editionDocument);
+                        }
+
+                        foreach ($arrayRemovedDocuments as $document) {
+                            $document->setStatus(\Entity\Document::STATUS_WAITING_APPROVAL);
+                            $documentCtrl->save($document);
+
+                            $documentStatus = new DocumentStatus();
+                            $documentStatus->setUser($user);
+                            $documentStatus->setDocument($document);
+                            $documentStatus->setCreatedAt(date("Y-m-d H:i:s"));
+                            $documentStatus->setStatus(\Entity\Document::STATUS_WAITING_APPROVAL);
+                            $documentStatusCtrl->save($documentStatus);
+
+                            $editionCtrl->removeDocumentFromEdition($model->getId(), $document->getId());
+                        }
+                        if($_id == 0){
+                            $model->setNumber($infoNextEdition->number);
+                            $model->setSequence($infoNextEdition->sequence);
+                            $model->setYear($infoNextEdition->year);
+                            $model->setHash($editionCtrl->createHashEdition($model));
+                            $model->setTitle("Edição nº " . $infoNextEdition->number . sequenceLetter($infoNextEdition->sequence) . " - Ano: " . numberToRoman($infoNextEdition->year));
+                            $model->setCreatedBy($user);
+                            $model->setStatus(\Entity\Edition::STATUS_WAITING_PUBLICATION);
+                        }
+                        if(empty($model->getCode())){
+                            $model->setCode(generateRandomCode("D", $model->getId())); 
+                        }
+                        $model = $dao->save($model);
+                    }
+
+
+                    if ($_local == 'Document') {
+                         __loadCMS("EditionCtrl");
+                        $editionCtrl = new EditionCtrl();
+                        $statusCtrl = new GenericCtrl("DocumentStatus");
+                        $userCtrl = new GenericCtrl("User");
+                        $newStatus = filter_input(INPUT_POST, 'status_new');
+                        $content = filter_input(INPUT_POST, 'content_new');
+                        $user = $userCtrl->getObject($this->session->userId);
+                        if($model->getStatus() != $newStatus && $newStatus == Entity\Document::STATUS_WAITING_APPROVAL){
+                            $documentStatus = new DocumentStatus();
+                            $documentStatus->setUser($user);
+                            $documentStatus->setDocument($model);
+                            $documentStatus->setCreatedAt(date("Y-m-d H:i:s"));
+                            $documentStatus->setStatus($newStatus);
+                            $statusCtrl->save($documentStatus);
+                        }
+                        $model->setStatus($newStatus);
+                        $model->setContent($content);     
+                         
+                        if($_id == '0'){
+                            $model->setCreatedBy($user);
+                        }
+                        if(empty($model->getHash())){
+                            $model->setHash($editionCtrl->createHashDocument($model));
+                        }
+                        if(empty($model->getCode())){
+                            $model->setCode(generateRandomCode("D", $model->getId())); 
+                        }
+                        $model = $dao->save($model);
+                    }
+
                     if ($_local == 'User') {
                         __loadCMS("PermissionCtrl");
                         __loadCMS("GenericCtrl");
+                        __loadCMS("UserCtrl");
+                        $departmentCtrl = new GenericCtrl("Department");
+                        $userDepartmentCtrl = new GenericCtrl("UserDepartment");
                         $daoPermission = new PermissionCtrl();
+                        $daoUser = new UserCtrl();
                         $user = $dao->getObject($model->getId());
                         if ($_id != '0') {
                             $daoPermission->deleteAllPermissionsFromUser($model->getId());
+                            $daoUser->deleteAllDepartmentsFromUser($model->getId());
                         } else {
                             $representedAgentCtrl = new GenericCtrl(filter_input(INPUT_POST, 'userLevel'));
-                            $representedAgent =  $representedAgentCtrl->getObject(filter_input(INPUT_POST, 'representedAgent'));
+                           // $representedAgent =  $representedAgentCtrl->getObject(filter_input(INPUT_POST, 'representedAgent'));
 
-                            $userRepresentedAgentCtrl = new GenericCtrl("UserRepresentedAgent");
+                            /*$userRepresentedAgentCtrl = new GenericCtrl("UserRepresentedAgent");
                             $userRepresentedAgent = new Entity\UserRepresentedAgent();
                             $userRepresentedAgent->setType(filter_input(INPUT_POST, 'userLevel'));
                             $userRepresentedAgent->setRepresentedAgentId($representedAgent->getId());
                             $userRepresentedAgent->setUser($model);
-                            $userRepresentedAgent = $userRepresentedAgentCtrl->save($userRepresentedAgent);
+                            $userRepresentedAgent = $userRepresentedAgentCtrl->save($userRepresentedAgent);*/
 
                             $profilePermissions = $daoPermission->getPermissionsFromProfile($user->getProfile()->getId());
 
@@ -368,6 +438,15 @@ class Form extends CI_Controller
                                 }
                             }
                         }
+                      //  var_dump($_POST['department']);
+                        foreach($_POST['department'] as $ud){
+                            $userDepartment = new Entity\UserDepartment();
+                            $userDepartment->setDepartment($departmentCtrl->getObject($ud));
+                            $userDepartment->setUserId($model->getId());
+                            $userDepartmentCtrl->save($userDepartment);
+                        }
+                                                    
+
 
                         if(!is_null(filter_input(INPUT_POST, 'enablePassEmail')) && ($_id == 0)){
                             __loadCMS("Mail");
@@ -387,335 +466,6 @@ class Form extends CI_Controller
                         }
                     }
 
-                    if ($_local == 'PriceAgreement') {
-                        __loadCMS("PriceAgreementCtrl");
-                        __loadCMS("GenericCtrl");
-
-                        $priceAgreementCtrl = new PriceAgreementCtrl();
-                        $publicAgencyCtrl = new GenericCtrl("PublicAgency");
-
-                        if (isset($_POST['publicAgencies']) && is_array($_POST['publicAgencies'])) {
-
-                            $publicAgencies = $_POST['publicAgencies'];
-                            for ($i = 0; $i < count($publicAgencies); $i++) {
-                                $publicAgency = $publicAgencyCtrl->getObject($publicAgencies[$i]);
-                                $createRelation = false;
-                                if(!is_null($publicAgency)){
-                                    if ($_id != '0') {
-                                        $relPriceAgreementPublicAgency = $priceAgreementCtrl->getPublicAgencyPerARP($model->getId(), $publicAgencies[$i]);
-                                        if (is_null($relPriceAgreementPublicAgency)) {
-                                            $createRelation = true;
-                                        }
-                                    } else {
-                                        $createRelation = true;
-                                    }
-                                }
-
-                                if($createRelation){
-                                    $relPriceAgreementPublicAgency = new Entity\RelPriceAgreementPublicAgency();
-                                    $relPriceAgreementPublicAgency->setPriceAgreement($model);
-                                    $relPriceAgreementPublicAgency->setPublicAgency($publicAgency);
-                                    $priceAgreementCtrl->save($relPriceAgreementPublicAgency);
-                                }
-                            }
-                        }
-
-                        if($_id == "0") {
-                            $_redirectAll = 'PriceAgreement/Form/'.$model->getId().'?tab=tab_arp_1';
-                        } else {
-                            $_redirectAll = null;
-                        }
-                    }
-
-                    if ($_local == 'IntentionRegisterPrice') {
-                        __loadCMS("IntentionRegisterPriceCtrl");
-                        __loadCMS("GenericCtrl");
-
-                        $intentionRegisterPriceCtrl = new IntentionRegisterPriceCtrl();
-                        $itemCtrl = new GenericCtrl("Item");
-                        
-                        if (isset($_POST['item']) && is_array($_POST['item'])) {
-
-                            $itens = $_POST['item'];
-                            for ($i = 0; $i < count($itens); $i++) {
-                                $item = $itemCtrl->getObject($itens[$i]);
-                                $createRelation = false;
-                                if(!is_null($item)){
-                                    if ($_id != '0') {
-                                        $itemIntentionRegisterPrice = $intentionRegisterPriceCtrl->getItemByIntentionRegisterPrice($model->getId(),  $itens[$i]);
-                                        if (is_null($itemIntentionRegisterPrice)) {
-                                            $createRelation = true;
-                                        }
-                                    } else {
-                                        $createRelation = true;
-                                    }
-                                }
-
-                                if($createRelation){
-                                    $itemIntentionRegisterPrice = new Entity\ItemIntentionRegisterPrice();
-                                    $itemIntentionRegisterPrice->setIntentionRegisterPrice($model);
-                                    $itemIntentionRegisterPrice->setItem($item);
-                                    $intentionRegisterPriceCtrl->save($itemIntentionRegisterPrice);
-                                }
-                            }
-                        }
-                    }
-
-                    if ($_local == 'Request') {
-                        __loadCMS("RequestCtrl");
-                        __loadCMS("PriceAgreementCtrl");
-                        __loadCMS("GenericCtrl");
-                        __loadCMS("OfficialLetterCtrl");
-
-                        $setOfficialLetterType = '';
-
-                        $itemPriceAgreementCtrl = new GenericCtrl("ItemPriceAgreement");
-                        $itemRequestCtrl = new GenericCtrl("ItemRequest");
-
-                        $requestCtrl = new RequestCtrl();    
-                        $priceAgreementCtrl = new PriceAgreementCtrl();
-
-                        $publicAgencyCtrl = new GenericCtrl("PublicAgency");
-                       
-                        if (isset($_POST['items']) && is_array($_POST['items'])) {
-
-                            $itemsId        = $_POST['items']['id'];
-                            $itemsQuant     = $_POST['items']['quant'];
-                            $itemsQuantPrev = $_POST['items']['quantPrev'];
-                            $itemsRequestId = $_POST['items']['requestId'];
-                            $totalAmount = 0;
-
-                            if($this->session->level == Entity\User::LEVEL_PUBLIC_AGENCY){
-                                $publicAgency =  $publicAgencyCtrl->getObject($this->session->representedAgentId);
-                                $publicAgencyId = $publicAgency->getId();
-                            }else{
-                                $publicAgencyId = filter_input(INPUT_POST, 'publicAgency');
-                            }    
-
-                            if($_id == 0){
-                                $typeRequest = $requestCtrl->checkTypeRequest(filter_input(INPUT_POST, 'priceAgreement'), $publicAgencyId);
-                            }else{
-                                $typeRequest = $model->getType();
-                            }
-
-                            for ($i = 0; $i < count($itemsId); $i++) {
-                                /**
-                                 * Caso o processo de solicitação do item já tenha sido finalizado, 
-                                 * seja por cancelamento ou por ter sido empenhado o script não deve fazer nada
-                                 * 
-                                 */
-                                $skipItem = false;
-
-                                if(($itemsRequestId[$i] != 0 ) && ($_id != 0)){ 
-                                    $itemRequest = $itemRequestCtrl->getObject($itemsRequestId[$i]);
-                                    if(!is_null($itemRequest)){
-                                        if(($itemRequest->getStatus() == Entity\ItemRequest::STATUS_CANCELED) ||
-                                            ($itemRequest->getStatus() == Entity\ItemRequest::STATUS_FINISHED) ||
-                                            ($itemRequest->getStatus() == Entity\ItemRequest::STATUS_COMMITTED)){
-                                            $skipItem = true;
-                                        }
-                                    }
-                                }
-                                if(!$skipItem){
-                                    if($itemsQuantPrev[$i] != '0' && $itemsQuant[$i] == '0'){
-
-                                        $itemPriceAgreement = $itemPriceAgreementCtrl->getObject($itemsId[$i]);
-                                        if($typeRequest == Entity\Request::TYPE_ACCESSION ){
-                                            $quant = ($itemPriceAgreement->getCurrentQuantityAccession() + $itemsQuantPrev[$i]);
-                                            $itemPriceAgreement->setCurrentQuantityAccession($quant);
-                                        }else{
-                                            $quant = ($itemPriceAgreement->getCurrentQuantityRide() + $itemsQuantPrev[$i]);
-                                            $itemPriceAgreement->setCurrentQuantityRide($quant);
-                                        }   
-                                        $itemPriceAgreementCtrl->save($itemPriceAgreement);
-    
-                                        $itemRequest = $itemRequestCtrl->getObject($itemsRequestId[$i]);
-                                        $itemRequestCtrl->delete($itemRequest);
-    
-                                    
-                                        $setOfficialLetterType = Entity\OfficialLetter::TYPE_ITEM_REMISSION;
-                                    }
-    
-                                    if ($itemsQuant[$i] != '0') {
-    
-                                        $itemPriceAgreement = $itemPriceAgreementCtrl->getObject($itemsId[$i]);
-                                        $totalAmount += $itemPriceAgreement->getCurrentAmount() * $itemsQuant[$i];
-    
-    
-                                        if($itemsRequestId[$i] != '0'){
-                                            $itemRequest = $itemRequestCtrl->getObject($itemsRequestId[$i]);
-                                            if($itemRequest->getQuantity() != $itemsQuant[$i]){
-                                                
-                                                if($itemRequest->getQuantity() > $itemsQuant[$i] ){
-                                                    
-                                                    //Gerar oficio informado uma diminuição do quantitativo
-                                                    $variation = $itemRequest->getQuantity() - $itemsQuant[$i];
-
-                                                    if($typeRequest == Entity\Request::TYPE_ACCESSION ){
-                                                        $itemPriceAgreement->setCurrentQuantityAccession($itemPriceAgreement->getCurrentQuantityAccession() - $variation);
-                                                    }else{
-                                                        $itemPriceAgreement->setCurrentQuantityRide($itemPriceAgreement->getCurrentQuantityRide() - $variation);
-                                                    }
-                                                    $setOfficialLetterType = Entity\OfficialLetter::TYPE_ITEM_REMISSION;
-        
-                                                }else{
-    
-                                                    //Gerar oficio informado uma aumento do quantitativo
-                                                    $variation = $itemsQuant[$i] - $itemRequest->getQuantity();
-                                                    
-                                                    if($typeRequest == Entity\Request::TYPE_ACCESSION ){
-                                                        $itemPriceAgreement->setCurrentQuantityAccession($itemPriceAgreement->getCurrentQuantityAccession() + $variation);
-                                                    }else{
-                                                        $itemPriceAgreement->setCurrentQuantityRide($itemPriceAgreement->getCurrentQuantityRide() + $variation);
-                                                    }
-                                                    $setOfficialLetterType = Entity\OfficialLetter::TYPE_ITEM_ADDITION;
-                                                }
-                                                
-                                                $itemPriceAgreementCtrl->save($itemPriceAgreement);
-    
-                                                $itemRequest->setQuantity($itemsQuant[$i]);
-                                                $itemRequestCtrl->save($itemRequest);
-                                               
-                                            }
-                                          
-                                        }else{
-                                            $itemRequest = new Entity\ItemRequest();
-                                            $itemRequest->setItemPriceAgreement($itemPriceAgreement);
-                                            $itemRequest->setRequest($model);
-                                            $itemRequest->setStatus(Entity\ItemRequest::STATUS_PENDING);
-                                            $itemRequest->setQuantity($itemsQuant[$i]);
-                                            $itemRequestCtrl->save($itemRequest);
-        
-                                            if($typeRequest == Entity\Request::TYPE_ACCESSION ){
-                                                $quant = ($itemPriceAgreement->getCurrentQuantityAccession() + $itemsQuant[$i]);
-                                                $itemPriceAgreement->setCurrentQuantityAccession($quant);
-                                            }else{
-                                                $quant = ($itemPriceAgreement->getCurrentQuantityRide() + $itemsQuant[$i]);
-                                                $itemPriceAgreement->setCurrentQuantityRide($quant);
-                                            }
-                                            /*
-                                            $quant = ($itemPriceAgreement->getCurrentQuantity() + $itemsQuant[$i]);
-                                            $itemPriceAgreement->setCurrentQuantity($quant);*/
-
-                                            $itemPriceAgreementCtrl->save($itemPriceAgreement);
-                                        }    
-                                    }
-    
-                                }
-                            }
-                        }
-                        if($_id == 0){
-                            $dateDeadline = new DateTime();
-
-                            $model->setStatus(Entity\Request::STATUS_PENDING);
-                            $model->setType($typeRequest);
-                            $model->setDeadline($dateDeadline->modify('+90 days'));
-                            
-                            $setOfficialLetterType = Entity\OfficialLetter::TYPE_REQUEST_NEW;
-
-                        }
-                        $model->setAmount($totalAmount);
-                        $thisRequest = $dao->save($model);
-
-                        if($setOfficialLetterType != ''){
-                            $requestCtrl = new GenericCtrl("Request");
-                            $request = $requestCtrl->getObject($thisRequest->getId());
-
-                            $officialLetterCtrl = new OfficialLetterCtrl();
-                            $officialLetterCtrl->createOfficialLetter($request, null, $this->session->level, $setOfficialLetterType);
-                        }
-                    }
-
-                    if($_local == 'Intention'){
-                        __loadCMS("GenericCtrl");
-                        __loadCMS("IntentionCtrl");
-
-                        $itemIntentionCtrl = new GenericCtrl("ItemIntention");
-                        $itemIntentionRegisterPriceCtrl = new GenericCtrl("ItemIntentionRegisterPrice");
-
-                        $intentionCtrl = new IntentionCtrl();
-
-                        if (isset($_POST['items']) && is_array($_POST['items'])) {
-                            $itemsId        = $_POST['items']['id'];
-                            $itemsQuant     = $_POST['items']['quant'];
-                            $itemsQuantPrev = $_POST['items']['quantPrev'];
-                            $itemIntentionIdId = $_POST['items']['itemIntentionId'];
-
-                            for ($i = 0; $i < count($itemsId); $i++) {
-                                if($itemIntentionIdId[$i] != 0){
-                                    $itemIntention = $itemIntentionCtrl->getObject($itemIntentionIdId[$i]);
-                                    $itemIntention->setCreatedAt(Date('Y-m-d'));
-                                }else{
-                                    $itemIntention = new Entity\ItemIntention();
-                                    $itemIntention->setIntention($model);
-                                    $itemIntention->setItemIntentionRegisterPrice($itemIntentionRegisterPriceCtrl->getObject($itemsId[$i]));
-                                    $itemIntention->setUpdatedAt(Date('Y-m-d'));
-                                }
-                               
-                                $itemIntention->setQuantity($itemsQuant[$i]);
-                                $itemIntentionCtrl->save($itemIntention);
-                            }
-                        }    
-
-                        if($_id == 0){
-                            $model->setStatus(Entity\Intention::STATUS_CONFIRMED);
-                            $intentionCtrl->save($model);
-                        }
-                    }
-
-                    if($_local == 'PublicHearing'){
-                        __loadCMS("GenericCtrl");
-                        __loadCMS("NotificationCtrl");
-                        $notificationCtrl = new NotificationCtrl();
-                        $guestCtrl = new GenericCtrl("GuestPublicHearing");
-                        $cityCtrl = new GenericCtrl("City");
-
-                        if (isset($_POST['guest']) && is_array($_POST['guest'])) {
-                            // Processa os dados dos guests
-                            $guestIds         = $_POST['guest']['id'];
-                            $guestNames       = $_POST['guest']['name'];
-                            $guestTypes       = $_POST['guest']['type'];
-                            $guestEmails      = $_POST['guest']['email'];
-                            $guestPhones      = $_POST['guest']['phone'];
-                            $guestEntityNames = $_POST['guest']['entityName'];
-                            $guestCnpjs       = $_POST['guest']['cnpj'];
-                            $guestAddresses   = $_POST['guest']['address'];
-                            $guestCities      = $_POST['guest']['city'];
-                            
-                            for ($i = 0; $i < count($guestIds); $i++) {
-                                if ($guestIds[$i] != 0) {
-                                    $guest = $guestCtrl->getObject($guestIds[$i]); 
-                                } else {
-                                    $guest = new Entity\GuestPublicHearing();
-                                }
-                        
-                                $guest->setName($guestNames[$i]);
-                                $guest->setType($guestTypes[$i]);
-                                $guest->setEmail($guestEmails[$i]);
-                                $guest->setPhone($guestPhones[$i]);
-                                $guest->setEntityName($guestEntityNames[$i]);
-                                $guest->setCnpj(removeSeparators($guestCnpjs[$i]));
-                                $guest->setAddress($guestAddresses[$i]);
-                                $guest->setCity($cityCtrl->getObject($guestCities[$i]));
-                                $guest->setPublicHearing($model);
-
-                                
-                        
-                                $guest =  $guestCtrl->save($guest);
-
-                                $notificationCtrl->composeNotificationMessage(
-                                    Entity\Notification::TYPE_GUEST,
-                                    'GuestPublicHearing',
-                                    $guest->getId(),
-                                    $guest,
-                                    true,
-                                    date('Y-m-d H:i:s'),
-                                    $guest->getEmail()
-                                );
-                            }
-                        }   
-
-                    }
 
                     //Verificação para inclusão de LOG de AÇÃO quando ocorre somente o cadastro de um objeto
                     if ($_id == '0') {
@@ -750,6 +500,7 @@ class Form extends CI_Controller
                                 //redirect(base_url() . 'admin/' . $_local . "/List", 'location');
                                 $return['status'] = true;
                                 $return['message'] = 'Dados salvos com sucesso !';
+                                $return['id'] = $model->getId();
                                 $return['redirect'] = base_url('admin/' . $_local . '/List') ;
     
                             }

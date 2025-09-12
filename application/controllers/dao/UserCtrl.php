@@ -40,13 +40,10 @@ class UserCtrl extends GenericCtrl {
                                           "WHERE user.email = '".trim($email)."'")
                                           ->setMaxResults(1);
         $user = $qb->getResult();
-
         if (count($user) > 0) {
             $user = $user[0];
-            
             if (!$user->getBlocked()) {            
                 if ($this->tripleDES->decrypt($user->getPassword()) == $password) {
-                 
                         __loadCMS("AccessLogCtrl");
                         $accessLogCtrl = new AccessLogCtrl();
                         $accessLogCtrl->saveAccess($user, $isMobile); 
@@ -143,6 +140,7 @@ class UserCtrl extends GenericCtrl {
     }
 
 
+
     /**
      * Função para buscar os usuários com base no nome ou cpf
      *
@@ -230,6 +228,60 @@ class UserCtrl extends GenericCtrl {
         }
 
         return $arrayPermissions;
+    }
+
+
+    
+     /**
+     * Remove todas as relações com departamentos vinculadas a um usuário 
+     * 
+     * @param Integer $userId
+     */
+    public function deleteAllDepartmentsFromUser($userId) {
+        $query = $this->connection->createQuery('DELETE Entity\\UserDepartment ud WHERE ud.userId = :userId')->setParameter("userId", $userId);
+        $query->execute();
+    }
+
+
+    public function isValidCertificatePassword($user, $password){
+        $certificate = 'uploads/certificates/' . $user->getId() . '/' . $user->getCertificate();
+        $data = [];
+        return openssl_pkcs12_read(file_get_contents($certificate), $data, $password);
+    }
+
+
+    public function updateCertificate($files, $userId){
+        __loadCMS("FileUpload");
+        $user = $this->getObject($userId);
+        $fileUpload = new FileUpload();
+        $extension = pathinfo($files['certificate']['name'], PATHINFO_EXTENSION);
+        $filename = $this->tripleDES->encryptWithoutFaseTwo(str_replace($extension, "", $files['certificate']['name'])) . $extension;
+        $status = $fileUpload->upload($_FILES['certificate']['tmp_name'], "certificates", $userId, $filename);
+
+/*
+        $data = [];
+        $worked = openssl_pkcs12_read(file_get_contents($certificate), $data, $password);
+        if ($worked) {
+            @file_put_contents('uploads/certificates/' . $id . '/privatekey.pem', $data);
+            $pub_key = openssl_pkey_get_public(file_get_contents('uploads/certificados/' . $id . '/privatekey.pem'));
+            $keyData = openssl_pkey_get_details($pub_key);
+            file_put_contents('uploads/certificates/' . $id . '/publickey.pem', $keyData['key']);
+
+            $CertPriv = openssl_x509_parse(openssl_x509_read($results['cert']));
+
+            $return = array(
+                "status" => true,
+                "owner" => array(
+                    "name" => explode(':', $CertPriv['subject']['CN'])[0],
+                    "document" => explode(':', $CertPriv['subject']['CN'])[1],
+                    "valid" => date('Y-m-d', $CertPriv['validTo_time_t'])
+                )
+            );
+        } else {
+   */
+            
+
+
     }
 
 }

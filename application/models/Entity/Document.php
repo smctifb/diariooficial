@@ -57,12 +57,12 @@ class Document implements \Model
     /**
      * @Column(type="integer", name="views")
      */
-    private $views;
+    private $views = 0;
 
     /**
-     * @Column(type="string", length=1, name="status")
+     * @Column(type="string", length=2, name="status")
      */
-    private $status;
+    private $status = "RN";
 
     /**
      * @OneToOne(targetEntity="User", cascade={"persist", "merge"})
@@ -89,11 +89,23 @@ class Document implements \Model
     private $subType;
 
     /**
-     * @OneToOne(targetEntity="Edition", cascade={"persist", "merge"})
-     * @JoinColumn(name="edition_id", referencedColumnName="id")
+     * @OneToOne(targetEntity="Department", cascade={"persist", "merge"})
+     * @JoinColumn(name="department_id", referencedColumnName="id")
      */
-    private $edition;
+    private $department;
+
+
+    /**
+     * @Column(type="string", length=255, name="hash")
+     */
+    private $hash;
     
+
+    public const STATUS_DRAFT               = "RN"; 
+    public const STATUS_WAITING_APPROVAL    = "AH";
+    public const STATUS_CANCELED            = "CN";
+    public const STATUS_WAITING_PUBLICATION = "AP";
+    public const STATUS_PUBLISHED           = "PB";
 
 
     public function __toArray() {
@@ -111,7 +123,7 @@ class Document implements \Model
             'createdBy' => !is_null($this->createdBy) ? $this->createdBy->__toArray() : "",
             'type' => !is_null($this->type) ? $this->type->__toArray() : "",
             'subType' => !is_null($this->subType) ? $this->subType->__toArray() : "",
-            'edition' => !is_null($this->edition) ? $this->edition->__toArray() : "",
+            'department' => !is_null($this->department) ? $this->department->__toArray() : "",
         ];
     }
 
@@ -213,27 +225,6 @@ class Document implements \Model
     }
 
 
-
-    /**
-     * Retorna o valor de Get the value of edition
-     *
-     * @return mixed
-     */
-    public function getEdition() {
-        return $this->edition;
-    }
-    
-    /**
-     * Seta o valor de Set the value of edition
-     *
-     * @param mixed \$edition 
-     */
-    public function setEdition($edition) {
-        $this->edition = $edition;
-    }
-
-
-
     /**
      * Retorna o valor de Get the value of createdBy
      *
@@ -332,4 +323,42 @@ class Document implements \Model
         $this->subType =  $subType;
     }
 
+
+    /**
+     * Retorna o valor de department
+    *
+    * @return mixed
+    */
+    public function getDepartment() {
+        return $this->department;
+    }
+
+    /**
+     * Seta o valor de department
+    *
+    * @param mixed \$department 
+    */
+    public function setDepartment( $department) {
+        $this->department =  $department;
+    }
+
+
+
+    /**
+    * Retorna o valor de hash
+    *
+    * @return mixed
+    */
+    public function getHash() {
+        return $this->hash;
+    }
+
+    /**
+    * Seta o valor de hash
+    *
+    * @param mixed $hash 
+    */
+    public function setHash( $hash) {
+        $this->hash =  $hash;
+    }
 }

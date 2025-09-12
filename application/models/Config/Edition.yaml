@@ -1,0 +1,133 @@
+Edition:
+  fields:
+    id:
+      name: Id
+      type: integer
+      grid: false
+      detail: false
+      form: false
+      search: false
+    title:
+      name: Título
+      type: string
+      obsform: Informe o título do documento
+      grid: true
+      detail: true
+      search: true
+      renderGrid: '<strong>{{title}}</strong>'
+      sizeGrid: col-md-9
+      gridWidth: 200
+    year:
+      name: Ano
+      type: string
+      obsform: Informe o ano da edição
+      grid: false
+      detail: false
+      search: true
+    type:
+      name: Tipo de Edição
+      type: select
+#      grid: true
+      detail: true
+      form: true
+      required: true
+      search: false
+      options: O=>Ordinária, E=>Extraordinária
+      obsform: Selecione o tipo de edição
+      sizeGrid: col-md-3
+      renderGrid: '<div class="font-weight-bolder font-size-sm mb-0 text-uppercase">{{type|getEditionType}}</div>'
+      listFunction: getEditionType
+    number:
+      name: Número
+      type: number
+      obsform: Informe o número da edição
+      grid: false
+      detail: false
+      search: true
+#    pages:
+#      name: Número de Páginas
+#      type: number
+#      grid: true
+#      detail: true
+#      search: true
+#      renderGrid: '<strong>{{pages}}</strong>'
+    status:
+      name: Status
+      type: select
+      grid: true
+      detail: true
+      search: true
+      options: AP=>Aguardando Publicação, PB=>Publicado, CN=>Cancelado
+      obsform: Selecione o status deste registro
+      sizeGrid: col-md-3
+#      gridWidth: 70
+      renderGrid: '<div class="font-weight-bolder font-size-sm mb-0 text-uppercase">{{status|getDocumentStatus}}</div>'
+      listFunction: getDocumentStatus
+    createdAt:
+      name: Cadastro
+      type: date
+      grid: true
+      form: false
+      detail: true
+      auto: true
+      saveFunction: getActualDate
+      listFunction: convertDateTimeSQLToDateTimeBR
+#    createdBy.name:
+#      name: Criado Por
+#      detail: true
+#      search: true
+#      sizeGrid: col-md-9
+#      formStyle: margin-right:10px
+    publicationDate:
+      name: Data de Publicação
+      type: date
+      grid: false
+      detail: true
+      saveFunction: convertDateTimeBRToDateTimeSQL
+      listFunction: convertDateTimeSQLToDateTimeBR
+      formFunction: convertDateTimeSQLToDateTimeBR
+      sizeGrid: col-md-3
+#    publishedBy:
+#      name: Publicado Por
+#      type: subselect
+#      placeholder: Selecione o usuário
+#      detail: true
+#      form: true
+#      relation: User
+#      relationField: id
+#      labelField: name
+#      search: true
+#      sizeGrid: col-md-9
+#      formStyle: margin-right:10px
+    views:
+      name: Visualizações
+      type: number
+      grid: false
+      detail: true
+      search: true
+  additionalSingleActions:
+    - name: Visualizar PDF
+      type: link
+      value: show-edition/
+      icon: fad fa-eye
+      color: default
+      linkAttributes:
+        - urlField: "document_id"
+          valueField: "hash"
+          type: "singleElement"
+          target: _blank
+  controlClass: GenericCtrl
+  listFile: listDefault
+  formFile: formEdition
+  viewDetail: detailEdition
+  showAddButton: true
+  showEditButton: true
+  showDeleteButton: false
+  showDetailButton: true
+  showCancelButton: true
+  resultByPage: 50
+  orderBy: x.id DESC
+  descriptionLogDetail: 'Consulta dos detalhes da edição: {{title}}'
+  descriptionLogSave: 'Inclusão de edição: {{title}}'
+  descriptionLogEdit: 'Alteração de edição: {{title}}'
+  addDetailFile: detailFunctionEdition.js

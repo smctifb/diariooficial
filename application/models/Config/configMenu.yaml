@@ -3,7 +3,7 @@ Areas:
     icon: fa-layer-group
     subItens:
       Department:
-        name: Departamentos / Setores
+        name: Departamentos / Orgãos
         description: Área de gestão de departamentos
         icon: fad fa-university
 #        groupingIn: register
@@ -32,7 +32,7 @@ Areas:
         icon: fad fa-balance-scale-left
         groupingIn: single
         mode: List
-        actions: Consult, Update, Insert, AddToEdition, Delete
+        actions: Consult, Update, Insert, AddToEdition, Cancel
       Edition:
         name: Edições
         description: Área de gestão de edições

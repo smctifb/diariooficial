@@ -9,11 +9,11 @@ var sweetAlertDefault =  Swal.mixin({
 
 $(document).ready(function () {   
     goLink();
-    $('.date-time').datetimepicker({
+   /* $('.date-time').datetimepicker({
         locale: 'pt',
         format: 'DD/MM/YYYY HH:mm', // Formato de data e hora
         allowInputToggle: true // Permite que o usuário digite o valor
-    });
+    });*/
     
     $(".date-time").mask("00/00/0000 00:00");
     

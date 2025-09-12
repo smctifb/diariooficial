@@ -20,6 +20,16 @@ class Edition implements \Model
     private $id;
 
     /**
+     * @Column(type="string", name="code")
+     */
+    private $code;
+
+    /**
+     * @Column(type="string", name="title")
+     */
+    private $title;
+
+    /**
      * @Column(type="integer", name="number")
      */
     private $number;
@@ -30,7 +40,7 @@ class Edition implements \Model
     private $year;
 
     /**
-     * @Column(type="string", length=1, name="status")
+     * @Column(type="string", length=2, name="status")
      */
     private $status;
 
@@ -52,11 +62,11 @@ class Edition implements \Model
     /**
      * @Column(type="integer", name="views")
      */
-    private $views;
+    private $views = 0;
 
     /**
      * @OneToOne(targetEntity="User", cascade={"persist", "merge"})
-     * @JoinColumn(name="signed_by", referencedColumnName="id")
+     * @JoinColumn(name="published_by", referencedColumnName="id")
      */
     private $publishedBy;
 
@@ -71,10 +81,27 @@ class Edition implements \Model
      */
     private $type;
 
+    /**
+     * @Column(type="string", length=255, name="hash")
+     */
+    private $hash;
+
+    /**
+     * @Column(type="integer", name="sequence")
+     */
+    private $sequence;
+
+
+    public const TYPE_ORDINARY      = "O"; 
+    public const TYPE_EXTRAORDINARY = "E";
+    public const STATUS_WAITING_PUBLICATION = "AP";
+    public const STATUS_PUBLISHED           = "PB";
+
    
     public function __toArray() {
         return [
             'id' => $this->id,
+            'title' => $this->title,
             'number' => $this->number,
             'year' => $this->year,
             'status' => $this->status,
@@ -283,4 +310,85 @@ class Edition implements \Model
     public function setViews($views) {
         $this->views = $views;
     }
+
+
+
+    /**
+     * Retorna o valor de title
+    *
+    * @return mixed
+    */
+    public function getTitle() {
+        return $this->title;
+    }
+
+    /**
+     * Seta o valor de title
+    *
+    * @param mixed \$title 
+    */
+    public function setTitle( $title) {
+        $this->title =  $title;
+    }
+
+
+    /**
+    * Retorna o valor de hash
+    *
+    * @return mixed
+    */
+    public function getHash() {
+        return $this->hash;
+    }
+
+    /**
+    * Seta o valor de hash
+    *
+    * @param mixed $hash 
+    */
+    public function setHash( $hash) {
+        $this->hash =  $hash;
+    }
+
+
+
+    /**
+     * Retorna o valor de sequence
+    *
+    * @return integer
+    */
+    public function getSequence() {
+        return $this->sequence;
+    }
+
+    /**
+     * Seta o valor de sequence
+    *
+    * @param integer $sequence 
+    */
+    public function setSequence($sequence) {
+        $this->sequence =  $sequence;
+    }
+
+    
+
+    /**
+     * Retorna o valor de code
+    *
+    * @return mixed
+    */
+    public function getCode() {
+        return $this->code;
+    }
+
+    /**
+     * Seta o valor de code
+    *
+    * @param mixed \$code 
+    */
+    public function setCode( $code) {
+        $this->code =  $code;
+    }
+
+
 }

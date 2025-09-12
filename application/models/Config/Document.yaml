@@ -7,259 +7,104 @@ Document:
       detail: false
       form: false
       search: false
-    name:
-      name: Nome
+    title:
+      name: Título
       type: string
-      obsform: Informe o nome do beneficiário
+      obsform: Informe o título do documento
       grid: true
       detail: true
       form: true
       required: true
       minlength: 2
-      maxlength: 50
+      maxlength: 250
       search: true
       saveFunction: toUpperCase
       updateFunction: toUpperCase
-      renderGrid: '<strong>{{name}}</strong>'
+      renderGrid: '<strong>{{title}}</strong>'
       sizeGrid: col-md-9
       formStyle: margin-right:10px
       gridWidth: 200
-    processNumber:
-      name: Número do Processo
-      type: string
-      mask: 9999999-99.9999.9.99.9999
-      obsform: Informe o número do processo 
+    department:
+      name: Departamento/Orgão
+      type: subselect
+      placeholder: Selecione o departamento/orgão
+      obsform: Selecione o departamento/orgão ao qual este documento deverá ser vinculado
       grid: true
       detail: true
       form: true
       required: true
-      minlength: 2
-      maxlength: 25
+      relation: Department
+      relationField: id
+      labelField: name
       search: true
-      saveFunction: toUpperCase
-      updateFunction: toUpperCase
-      sizeGrid: col-md-3
-#      formStyle: margin-right:10px
-      gridWidth: 230
-      renderGrid: '<div class="font-size-sm mb-0">{{processNumber}}<br><span class="text-dark-60 font-weight-bolder font-size-sm mb-0"><em>R$ {{amount|formatMoney}}</em></span></div>'
-    requisitionLetter:
-      name: Número do Processo
-      type: string
-      obsform: Informe o número do ofício requisitório 
-      grid: false
-      detail: true
-      form: true
-      required: true
-      minlength: 2
-      maxlength: 25
-      search: true
-      sizeGrid: col-md-3
-#      formStyle: margin-right:10px
-      gridWidth: 230
-    requisitionLetter:
-      name: Ofício Requisitório
-      type: string
-      obsform: Informe o número do ofício requisitório 
-      grid: false
-      detail: true
-      form: true
-      required: true
-      minlength: 2
-      maxlength: 25
-      search: true
-      sizeGrid: col-md-3
+      sizeGrid: col-md-9
       formStyle: margin-right:10px
-      gridWidth: 230
-    courtOrderNumber:
-      name: Número do Precatório
-      type: string
-      obsform: Informe o número do precatório (Projudi) 
+    type:
+      name: Tipo de Documento
+      type: subselect
+      placeholder: Selecione o tipo de documento
+      obsform: Selecione o tipo de documento
       grid: false
       detail: true
       form: true
       required: true
-      minlength: 2
-      maxlength: 25
+      relation: DocType
+      relationField: id
+      labelField: name
       search: true
       sizeGrid: col-md-3
-      formStyle: margin-right:10px
-      gridWidth: 230
-    amount:
-      name: Valor Inicial (R$)
-      type: money
-      detail: true
+      remoteRelation: DocSubType
+      updateRemoteField: subType
+      typeRemoteField: subselect
+      compareRemoteField: type.id
+      valueFormField: id
+      labelFormField: name
+    subType:
+      name: Subcategoria do Documento
+      type: subselect
+      placeholder: Selecione a subcategoria
+      obsform: Selecione a subcategoria deste documento
       grid: false
+      detail: true
       form: true
       required: true
-      obsform: Informe o valor da ação
-      renderGrid: '<span><div class="text-dark-60 font-weight-bolder font-size-sm mb-0">R$ {{amount|formatMoney}}</div></span>'
-      listFunction: formatMoney
-      saveFunction: formatFloat
-      updateFunction: formatFloat
-      sizeGrid: col-md-3
-#      gridWidth: 120
-    correctedAmount:
-      name: Valor Corrigido (R$)
-      type: money
-      detail: true
-      grid: false
-      form: true
-      required: true
-      obsform: Informe o valor corrigido
-      renderGrid: '<span><div class="text-dark-60 font-weight-bolder font-size-sm mb-0 text-limit text-limit-2 text-uppercase text-limit text-limit-2 text-uppercase">R$ {{correctedAmount|formatMoney}}</div></span>'
-      listFunction: formatMoney
-      saveFunction: formatFloat
-      updateFunction: formatFloat
-      sizeGrid: col-md-3
-    correctionDate:
-      name: Data de Correção
-      type: date
-      grid: false
-      form: true
-      detail: true
-      required: true
-      saveFunction: convertDateBRToDateSQL
-      updateFunction: convertDateBRToDateSQL
-      listFunction: convertDateSQLToDateBR
-      formFunction: convertDateSQLToDateBR
-      obsform: Informe a data de correção do valor
-      sizeGrid: col-md-3
-    object:
-      name: Objeto da Ação
+      relation: DocSubType
+      relationField: id
+      labelField: name
+      returnFields: name
+      fillOnStart: false
+    content:
+      name: Conteúdo
       type: text
-      obsform: Descreva o objeto da ação
+      obsform: Informe o conteúdo deste documento. 
       grid: false
       detail: true
       form: true
       required: true
       sizeGrid: col-md-9
-    court:
-      name: Tribunal
-      type: subselect
-      placeholder: Selecione o tribunal/instância
-      obsform: Selecione o tribunal/instância ao qual este registro está vinculado
-      grid: false
-      detail: true
-      form: true
-      required: true
-      relation: Court
-      relationField: id
-      labelField: name
-      search: true
-      sizeGrid: col-md-6
-    nature:
-      name: Natureza
-      type: select
-      obsform: Informe a natureza da ação
-      grid: false
-      detail: true
-      form: true
-      required: true
-      search: true
-      options: A=>Alimentar,C=>Comum
-      sizeGrid: col-md-3
       formStyle: margin-right:10px
-    protocolDate:
-      name: Data de Protocolo
-      type: date
-      grid: false
-      form: true
-      detail: true
-      required: true
-      saveFunction: convertDateBRToDateSQL
-      updateFunction: convertDateBRToDateSQL
-      listFunction: convertDateSQLToDateBR
-      formFunction: convertDateSQLToDateBR
-      sizeGrid: col-md-3
-      obsform: Informe a data de protocolarização
-    chronologicalDate:
-      name: Data Cronológica
-      type: dateTime
-      grid: true
-      form: true
-      detail: true
-      required: true
-      saveFunction: convertDateTimeBRToDateTimeSQL
-      updateFunction: convertDateTimeBRToDateTimeSQL
-      listFunction: convertDateTimeSQLToDateTimeBR
-      formFunction: convertDateTimeSQLToDateTimeBR
-      sizeGrid: col-md-3
-      gridWidth: 120
-      obsform: Informa a data e hora cronológica
-#   chronologicalOrder:
-#      name: Ordem
-#      type: number
-#      grid: true
-#      form: true
-#      detail: true
-#      required: true
-#      min: 1
-#      obsform: Selecione a ordem cronológica
-#      sizeGrid: col-md-4
-#      formStyle: margin-right:10px
-    filingYear:
-      name: Ano de Ajuizamento
-      type: string
-      mask: 9999
-      grid: false
-      form: true
-      detail: true
-      required: true
-      sizeGrid: col-md-3
-      obsform: Informe o ano de ajuizamento no formato AAAA
-    preferentialPayment:
-      name: Pagamento Preferencial
-      type: select
-      obsform: Selecione a preferência de pagamento
-      grid: false
-      detail: true
-      form: true
-      required: true
-      search: true
-      options: S=>Sim,N=>Não,P=>Parcelado 
-      sizeGrid: col-md-3
-      formStyle: margin-right:10px
-      listFunction: getPreferentialPayment
     status:
       name: Status
-      type: select
+      type: hidden
       grid: true
       detail: true
       form: true
       required: true
       search: true
-      options: Em Aberto,Em Processamento,Quitado,Cancelado
+      options: RN=>Rascunho, AH=>Aguardando Homologação, AP=>Aguardando Publicação, PB=>Publicado, CN=>Cancelado
       obsform: Selecione o status deste registro
       sizeGrid: col-md-3
 #      gridWidth: 70
-      renderGrid: '<div class="font-weight-bolder font-size-sm mb-0 text-uppercase">{{status|formatCourtOrderStatus}}</div>'
-    paymentDate:
-      name: Data de Pagamento
+      renderGrid: '<div class="font-weight-bolder font-size-sm mb-0 text-uppercase">{{status|getDocumentStatus}}</div>'
+      listFunction: getDocumentStatus
+    publicationDate:
+      name: Data de Publicação
       type: date
       grid: false
-      form: true
       detail: true
-      required: true
-      saveFunction: convertDateBRToDateSQL
-      updateFunction: convertDateBRToDateSQL
       listFunction: convertDateSQLToDateBR
       formFunction: convertDateSQLToDateBR
       sizeGrid: col-md-3
-      obsform: Informe a data de pagamento
-      showIf: value@status=Quitado
-    paymentAmount:
-      name: Valor Pago (R$)
-      type: money
-      detail: true
-      grid: false
-      form: true
-      required: true
-      obsform: Informe o valor corrigido
-      listFunction: formatMoney
-      saveFunction: formatFloat
-      updateFunction: formatFloat
-      sizeGrid: col-md-3
-      showIf: value@status=Quitado
     createdAt:
       name: Cadastro
       type: date
@@ -268,25 +113,28 @@ Document:
       auto: true
       saveFunction: getActualDate
       listFunction: convertDateSQLToDateBR
-      formGroup: Sistema
-    updatedAt:
-      name: Alterado
-      type: date
-      grid: false
-      form: false
-      auto: true
-      updateFunction: getActualDate
-      listFunction: convertDateSQLToDateBR
-      formGroup: Sistema
+  additionalSingleActions:
+    - name: Visualizar PDF
+      type: link
+      value: show-document/
+      icon: fad fa-eye
+      color: default
+      linkAttributes:
+        - urlField: "document_id"
+          valueField: "hash"
+          type: "singleElement"
+          target: _blank
   controlClass: GenericCtrl
   listFile: listDefault
   formFile: formDefault
   showAddButton: true
   showEditButton: true
-  showDeleteButton: true
+  showDeleteButton: false
   showDetailButton: true
+  showCancelButton: true
   resultByPage: 50
-  orderBy: x.chronologicalDate ASC
-  descriptionLogDetail: 'Consulta dos detalhes do Registro de Precatório: {{name}}'
-  descriptionLogSave: 'Inclusão de Precatório: {{name}}'
-  descriptionLogEdit: 'Edição de dados do Registro de Precatório: {{name}}'
+  orderBy: x.id DESC
+  descriptionLogDetail: 'Consulta dos detalhes de Documento: {{title}}'
+  descriptionLogSave: 'Inclusão de Documento: {{title}}'
+  descriptionLogEdit: 'Edição de Documento: {{title}}'
+  addFormFile: initFunctionDocument.js

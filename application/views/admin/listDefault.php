@@ -33,6 +33,7 @@
                 </div>
             </div>
             <!--end::Header-->
+            
             <!--begin::Body-->
             <div class="card-body">
                 <div class="card card-custom gutter-b example example-compact bg-light-primary-2 card-border border-primary" id="advancedSearch">
@@ -220,6 +221,79 @@
                                     icon: "success",
                                     buttonsStyling: !1,
                                     confirmButtonText: "OK, obrigado!",
+                                    customClass: {
+                                        confirmButton: "btn font-weight-bold btn-light-primary"
+                                    }
+                                }).then((function () {
+                                    datatable.reload();
+                                }));
+                            }else{
+                                Swal.fire({
+                                    title: "Oops!",
+                                    text: result.error.message,
+                                    icon: "warning",
+                                    buttonsStyling: !1,
+                                    confirmButtonText: "OK, entendi!",
+                                    customClass: {
+                                        confirmButton: "btn font-weight-bold btn-light-warning"
+                                    }
+                                });
+                            }
+                            
+                        } else {
+                            Swal.fire({
+                                text: "Ocorreu um erro no sistema. Entre em contato com o suporte",
+                                icon: "error",
+                                buttonsStyling: !1,
+                                confirmButtonText: "OK, entendi!",
+                                customClass: {
+                                    confirmButton: "btn font-weight-bold btn-light-warning"
+                                }
+                            });
+                        }
+                    }).fail(function (jqXHR, textStatus, msg) {
+                        Swal.fire({
+                            text: msg,
+                            icon: "error",
+                            buttonsStyling: !1,
+                            confirmButtonText: "OK, entendi!",
+                            customClass: {
+                                confirmButton: "btn font-weight-bold btn-light-warning"
+                            }
+                        });
+                    });
+                }
+            });
+        });
+        datatable.on('click', '.btnCancel', function () {
+            var id = $(this).attr('id');
+            Swal.fire({
+                title: "Deseja continuar ?",
+                text: "Esta ação realizará o cancelamento deste registro!",
+                icon: "error",
+                showCancelButton: true,
+                confirmButtonText: "Sim, continuar",
+                cancelButtonText: "Cancelar",
+                reverseButtons: true,
+                customClass: {
+                    confirmButton: "btn font-weight-bold btn-light-danger",
+                    cancelButton: "btn font-weight-bold btn-light"
+                }
+            }).then(function (result) {
+                if (result.value) {
+                    $.ajax({
+                        type: "GET",
+                        url: '<?php echo base_url('cancel/'.$_local.'/') ?>' + id
+                    }).done(function (result) {
+                        result = $.parseJSON(result);
+                        if (result != null && result.status != null && result.status != undefined) {
+                            if(result.status === true){
+                                Swal.fire({
+                                    title: "Cancelado!",
+                                    text: "Registro cancelado com sucesso.",
+                                    icon: "success",
+                                    buttonsStyling: !1,
+                                    confirmButtonText: "OK!",
                                     customClass: {
                                         confirmButton: "btn font-weight-bold btn-light-primary"
                                     }

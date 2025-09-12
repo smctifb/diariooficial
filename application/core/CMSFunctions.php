@@ -1741,4 +1741,32 @@ class CMSFunctions {
         ];
         return isset($statusMap[$status]) ? $statusMap[$status] : 'Desconhecido';
     }
+
+
+    public function getDocumentStatus($status) {
+        $statusMap = [
+            Entity\Document::STATUS_DRAFT   => '<span class="label label-lg label-light-warning label-inline font-weight-bold py-2 ml-5"><i class="far fa-file text-warning"></i>&nbsp;Rascunho</span>',
+            Entity\Document::STATUS_WAITING_APPROVAL => '<span class="label label-lg label-light-primary label-inline font-weight-bold py-2 ml-5"><i class="fad fa-user-clock text-primary"></i>&nbsp;Aguardando Homologação</span>',
+            Entity\Document::STATUS_WAITING_PUBLICATION => '<span class="label label-lg label-light-success label-inline font-weight-bold py-2 ml-5"><i class="fad fa-calendar-day text-success"></i>&nbsp;Aguardando Publicação</span>',
+            Entity\Document::STATUS_CANCELED  => '<span class="label label-lg label-light-danger label-inline font-weight-bold py-2 ml-5"><i class="fad fa-times-circle text-danger"></i>&nbsp;Cancelado</span>',
+            Entity\Document::STATUS_PUBLISHED  => '<span class="label label-lg label-light-success label-inline font-weight-bold py-2 ml-5"><i class="fad fa-check-circle text-success"></i>&nbsp;Publicado</span>',
+        ];
+        return isset($statusMap[$status]) ? $statusMap[$status] : '<span class="label label-lg label-light-secondary label-inline font-weight-bold py-2 ml-5"><i class="fad fa-question-circle text-secondary"></i>&nbsp;Desconhecido</span>';
+    }
+
+
+    /**
+     * Retorna o html do tipo de uma edição
+     * 
+     * @param string $type
+     * @return string $html
+     */
+    public function getEditionType($type) {
+        $typeMap = [
+            Entity\Edition::TYPE_ORDINARY  => '<span class="label label-lg label-light-primary label-inline font-weight-bold py-2"><i class="fad fa-user-clock text-primary"></i>&nbsp;Ordinária</span>',
+            Entity\Edition::TYPE_EXTRAORDINARY => '<span class="label label-lg label-light-success label-inline font-weight-bold py-2"><i class="fad fa-calendar-day text-success"></i>&nbsp;Extraordinária</span>',
+        ];
+        return isset($typeMap[$type]) ? $typeMap[$type] : '<span class="label label-lg label-light-secondary label-inline font-weight-bold py-2"><i class="fad fa-question-circle text-secondary"></i>&nbsp;Desconhecido</span>';
+    }
+
 } 

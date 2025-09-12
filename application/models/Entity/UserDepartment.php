@@ -10,7 +10,7 @@ __loadCMS("Model");
  * @author Cledson Lodi
  */
 
-class UserPermission {
+class UserDepartment {
 
     /**
      * @Id 
@@ -26,6 +26,13 @@ class UserPermission {
      */
     private $user;
 
+    /**
+     * 
+     * @Column(type="integer", name="user_id") 
+     * 
+    **/
+    private $userId;
+
 
     /**
      * @OneToOne(targetEntity="Department")
@@ -33,7 +40,7 @@ class UserPermission {
      */
     private $department;
 
-    
+
     
     public function setId($id){
         $this->id = $id;
@@ -73,4 +80,25 @@ class UserPermission {
     public function setDepartment( $department) {
         $this->department =  $department;
     }
+
+
+    /**
+     * Retorna o valor de userId
+    *
+    * @return mixed
+    */
+    public function getUserId() {
+        return $this->userId;
+    }
+
+    /**
+     * Seta o valor de userId
+    *
+    * @param mixed \$userId 
+    */
+    public function setUserId( $userId) {
+        $this->userId =  $userId;
+    }
+
+
 }

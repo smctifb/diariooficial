@@ -12,20 +12,20 @@ $route['anything'] = 'anything/index';
 $route['api'] = 'api/index';
 
 // Redirecionamento Inicial
-$route['default_controller'] = 'HotSite';
+$route['default_controller'] = 'Site';
+
 
 /* * ******************************************************** */
-/* * ************ DIRECIONAMENTO DO HOTSITE ***************** */
+/* * ************ DIRECIONAMENTO DO SITE ***************** */
 /* * ******************************************************** */
-
-$route['index']['GET'] = 'hotSite';
-$route['index/']['GET'] = 'hotSite';
-$route['external-form/(:any)']['GET'] = 'hotSite/externalForm/$1';
-$route['process-tools']['POST'] = 'hotSite/processTools';
-$route['save-form']['POST'] = 'hotSite/saveForm';
-$route['form-confirm']['GET'] = 'hotSite/formConfirm';
-$route['home']['GET'] = 'hotSite';
-$route['contact']['POST'] = 'hotSite/contact';
+$route['index']['GET'] = 'site';
+$route['index/']['GET'] = 'site';
+$route['login']['GET'] = 'site/login';
+$route['form-confirm']['GET'] = 'site/formConfirm';
+$route['home']['GET'] = 'site';
+$route['contact']['POST'] = 'site/contact';
+$route['show-document/(:any)']['GET'] = 'site/showDocumentFile/$1';
+$route['show-edition/(:any)']['GET'] = 'site/showEditionFile/$1';
 
 
 
@@ -64,7 +64,9 @@ $route['admin/(:any)/Form']['POST'] = 'admin/index/$1/Form/null/true';
 $route['admin/(:any)/(:any)/(:num)']['GET'] = 'admin/index/$1/$2/$3';
 $route['admin/(:any)/(:any)/(:any)/(:num)']['GET'] = 'admin/index/$1/$2/$3';
 $route['delete/(:any)/(:num)']['GET'] = 'admin/delete/$1/$2';
+$route['cancel/(:any)/(:num)']['GET'] = 'admin/cancel/$1/$2';
 $route['export/(:any)']['POST'] = 'Listing/export/$1';
+$route['doc-preview']['POST'] = 'DocPreview/previewUnique';
 $route['export-form-data/(:any)']['GET'] = 'Export/exportForm/$1';
 
 //Processamento dos Formulários

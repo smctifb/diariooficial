@@ -1,0 +1,52 @@
+UserDepartment:
+  fields:
+    id:
+      name: Id
+      type: integer
+      grid: false
+      detail: false
+      form: false
+    department:
+      name: Departamento/Orgão
+      type: subselect
+      placeholder: Selecione o departamento/orgão
+      obsform: Selecione o departamento/orgão ao qual este documento deverá ser vinculado
+      grid: true
+      detail: true
+      form: true
+      required: true
+      relation: Department
+      relationField: id
+      labelField: name
+      search: true
+    user:
+      name: usuário
+      type: subselect
+      placeholder: Selecione o usuário
+      obsform: Selecione o usuário
+      grid: true
+      detail: true
+      form: true
+      required: true
+      relation: User
+      relationField: id
+      labelField: name
+      search: true
+#  permissions:
+#    permission01:
+#      localField: user.id
+#      sessionVar: userId
+#      level: Administrator
+#    permission02:
+#      localField: user.id
+#      sessionVar: userId
+#      level: Editor    
+  controlClass: GenericCtrl
+  listFile: listDefault
+  formFile: formUser
+  showAddButton: true
+  showEditButton: true
+  showDeleteButton: true
+  showDetailButton: true
+  resultByPage: 50
+  orderBy: x.id DESC

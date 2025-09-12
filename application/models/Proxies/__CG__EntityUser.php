@@ -66,10 +66,10 @@ class User extends \Entity\User implements \Doctrine\ORM\Proxy\Proxy
     public function __sleep()
     {
         if ($this->__isInitialized__) {
-            return ['__isInitialized__', '' . "\0" . 'Entity\\User' . "\0" . 'id', '' . "\0" . 'Entity\\User' . "\0" . 'email', '' . "\0" . 'Entity\\User' . "\0" . 'password', '' . "\0" . 'Entity\\User' . "\0" . 'level', '' . "\0" . 'Entity\\User' . "\0" . 'blocked', '' . "\0" . 'Entity\\User' . "\0" . 'createdAt', '' . "\0" . 'Entity\\User' . "\0" . 'updatedAt', '' . "\0" . 'Entity\\User' . "\0" . 'cellphone', '' . "\0" . 'Entity\\User' . "\0" . 'observations', '' . "\0" . 'Entity\\User' . "\0" . 'firstAccess', '' . "\0" . 'Entity\\User' . "\0" . 'checkEmail', '' . "\0" . 'Entity\\User' . "\0" . 'enablePassEmail', '' . "\0" . 'Entity\\User' . "\0" . 'person', '' . "\0" . 'Entity\\User' . "\0" . 'profile', '' . "\0" . 'Entity\\User' . "\0" . 'userPermissions', '' . "\0" . 'Entity\\User' . "\0" . 'super', '' . "\0" . 'Entity\\User' . "\0" . 'canEdit', '' . "\0" . 'Entity\\User' . "\0" . 'canPublish'];
+            return ['__isInitialized__', '' . "\0" . 'Entity\\User' . "\0" . 'id', '' . "\0" . 'Entity\\User' . "\0" . 'email', '' . "\0" . 'Entity\\User' . "\0" . 'password', '' . "\0" . 'Entity\\User' . "\0" . 'level', '' . "\0" . 'Entity\\User' . "\0" . 'blocked', '' . "\0" . 'Entity\\User' . "\0" . 'createdAt', '' . "\0" . 'Entity\\User' . "\0" . 'updatedAt', '' . "\0" . 'Entity\\User' . "\0" . 'cellphone', '' . "\0" . 'Entity\\User' . "\0" . 'observations', '' . "\0" . 'Entity\\User' . "\0" . 'firstAccess', '' . "\0" . 'Entity\\User' . "\0" . 'checkEmail', '' . "\0" . 'Entity\\User' . "\0" . 'enablePassEmail', '' . "\0" . 'Entity\\User' . "\0" . 'person', '' . "\0" . 'Entity\\User' . "\0" . 'profile', '' . "\0" . 'Entity\\User' . "\0" . 'userPermissions', '' . "\0" . 'Entity\\User' . "\0" . 'super', '' . "\0" . 'Entity\\User' . "\0" . 'certificate', '' . "\0" . 'Entity\\User' . "\0" . 'certificateExpiration', '' . "\0" . 'Entity\\User' . "\0" . 'userDepartments'];
         }
 
-        return ['__isInitialized__', '' . "\0" . 'Entity\\User' . "\0" . 'id', '' . "\0" . 'Entity\\User' . "\0" . 'email', '' . "\0" . 'Entity\\User' . "\0" . 'password', '' . "\0" . 'Entity\\User' . "\0" . 'level', '' . "\0" . 'Entity\\User' . "\0" . 'blocked', '' . "\0" . 'Entity\\User' . "\0" . 'createdAt', '' . "\0" . 'Entity\\User' . "\0" . 'updatedAt', '' . "\0" . 'Entity\\User' . "\0" . 'cellphone', '' . "\0" . 'Entity\\User' . "\0" . 'observations', '' . "\0" . 'Entity\\User' . "\0" . 'firstAccess', '' . "\0" . 'Entity\\User' . "\0" . 'checkEmail', '' . "\0" . 'Entity\\User' . "\0" . 'enablePassEmail', '' . "\0" . 'Entity\\User' . "\0" . 'person', '' . "\0" . 'Entity\\User' . "\0" . 'profile', '' . "\0" . 'Entity\\User' . "\0" . 'userPermissions', '' . "\0" . 'Entity\\User' . "\0" . 'super', '' . "\0" . 'Entity\\User' . "\0" . 'canEdit', '' . "\0" . 'Entity\\User' . "\0" . 'canPublish'];
+        return ['__isInitialized__', '' . "\0" . 'Entity\\User' . "\0" . 'id', '' . "\0" . 'Entity\\User' . "\0" . 'email', '' . "\0" . 'Entity\\User' . "\0" . 'password', '' . "\0" . 'Entity\\User' . "\0" . 'level', '' . "\0" . 'Entity\\User' . "\0" . 'blocked', '' . "\0" . 'Entity\\User' . "\0" . 'createdAt', '' . "\0" . 'Entity\\User' . "\0" . 'updatedAt', '' . "\0" . 'Entity\\User' . "\0" . 'cellphone', '' . "\0" . 'Entity\\User' . "\0" . 'observations', '' . "\0" . 'Entity\\User' . "\0" . 'firstAccess', '' . "\0" . 'Entity\\User' . "\0" . 'checkEmail', '' . "\0" . 'Entity\\User' . "\0" . 'enablePassEmail', '' . "\0" . 'Entity\\User' . "\0" . 'person', '' . "\0" . 'Entity\\User' . "\0" . 'profile', '' . "\0" . 'Entity\\User' . "\0" . 'userPermissions', '' . "\0" . 'Entity\\User' . "\0" . 'super', '' . "\0" . 'Entity\\User' . "\0" . 'certificate', '' . "\0" . 'Entity\\User' . "\0" . 'certificateExpiration', '' . "\0" . 'Entity\\User' . "\0" . 'userDepartments'];
     }
 
     /**
@@ -546,23 +546,67 @@ class User extends \Entity\User implements \Doctrine\ORM\Proxy\Proxy
     /**
      * {@inheritDoc}
      */
-    public function getCanEdit()
+    public function getUserDepartments()
     {
 
-        $this->__initializer__ && $this->__initializer__->__invoke($this, 'getCanEdit', []);
+        $this->__initializer__ && $this->__initializer__->__invoke($this, 'getUserDepartments', []);
 
-        return parent::getCanEdit();
+        return parent::getUserDepartments();
     }
 
     /**
      * {@inheritDoc}
      */
-    public function setCanEdit($canEdit)
+    public function setUserDepartments($userDepartments)
     {
 
-        $this->__initializer__ && $this->__initializer__->__invoke($this, 'setCanEdit', [$canEdit]);
+        $this->__initializer__ && $this->__initializer__->__invoke($this, 'setUserDepartments', [$userDepartments]);
 
-        return parent::setCanEdit($canEdit);
+        return parent::setUserDepartments($userDepartments);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function getCertificate()
+    {
+
+        $this->__initializer__ && $this->__initializer__->__invoke($this, 'getCertificate', []);
+
+        return parent::getCertificate();
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function setCertificate($certificate)
+    {
+
+        $this->__initializer__ && $this->__initializer__->__invoke($this, 'setCertificate', [$certificate]);
+
+        return parent::setCertificate($certificate);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function getCertificateExpiration()
+    {
+
+        $this->__initializer__ && $this->__initializer__->__invoke($this, 'getCertificateExpiration', []);
+
+        return parent::getCertificateExpiration();
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function setCertificateExpiration($certificateExpiration)
+    {
+
+        $this->__initializer__ && $this->__initializer__->__invoke($this, 'setCertificateExpiration', [$certificateExpiration]);
+
+        return parent::setCertificateExpiration($certificateExpiration);
     }
 
 }

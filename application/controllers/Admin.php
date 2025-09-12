@@ -279,6 +279,91 @@ class Admin extends CI_Controller {
         }
     }
 
+
+        
+    /**
+     * Função para exclusão dos dados no banco de dados
+     * 
+     * @param string $_local
+     * @param integer $id
+     */
+    public function cancel($_local, $id) {
+        if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) == 'xmlhttprequest') {
+            if ($this->auth->validSession()) {
+                __loadCMS("GenericCtrl");
+                __loadCMS("ActionLogCtrl");
+                try {
+                    $daoCtrl = new GenericCtrl($_local);
+                    $model = $daoCtrl->getObject($id);
+                    if($_local == "Document"){
+                        if($model->getStatus() == "RN"){
+                            $daoCtrl->delete($model);
+                            $return = array("status" => true);
+                            $actionLogCtrl = new ActionLogCtrl();
+                            $actionLogCtrl->saveDelete($_local, $model);
+                            $return = array("status" => true);
+                        } else {
+                            $statusDesc = "";
+                            switch($model->getStatus()){
+                                case "AH" : $statusDesc = "está aguardando homologação"; break;
+                                case "AP" : $statusDesc = "está aguardando publicação"; break;
+                                case "PB" : $statusDesc = "já foi publicado"; break;
+                            }
+                            $return = array("status" => false, "error" => array("message" => "O documento " . $statusDesc . " e não pode ser cancelado."));
+                        } 
+                    } else {
+                        $daoCtrl->delete($model);
+                        $return = array("status" => true);
+                        $actionLogCtrl = new ActionLogCtrl();
+                        $actionLogCtrl->saveDelete($_local, $model);
+                        $return = array("status" => true);
+                    }
+
+                } catch (Exception $exc) {
+
+                    if ($exc instanceof \Doctrine\DBAL\Exception\ForeignKeyConstraintViolationException) {
+
+                        $entityName = $this->extractRelatedEntity($exc->getMessage());
+                        
+                        if ($entityName !== null) {
+                            // Informe ao usuário sobre a entidade vinculada
+                            $return = array(
+                                "status" => false,
+                                "error" => array(
+                                    "message" => "Não é possível excluir este registro, pois está vinculado a um registro em: {$entityName}.",
+                                    "parameter_name" => "delete",
+                                    "type" => "system"
+                                )
+                            );
+                        } else {
+                            // Se não foi possível identificar a entidade vinculada, gerar uma mensagem padrão
+                            $return = array(
+                                "status" => false,
+                                "error" => array(
+                                    "message" => "Não foi possível identificar a entidade vinculada ao registro.",
+                                    "parameter_name" => "delete",
+                                    "type" => "system"
+                                )
+                            );
+                        }
+                    } else {
+                        $return = array(
+                            "status" => false,
+                            "error" => array(
+                                "message" => $exc->getMessage(),
+                                "parameter_name" => "delete",
+                                "type" => "system"
+                            )
+                        );
+                    }
+                }
+                echo json_encode($return);
+            }
+        }
+    }
+
+
+
     /**
      * Método para tentar extrair da mensagem de exceção a entidade vinculada ques esta causando a restrição 
      * 

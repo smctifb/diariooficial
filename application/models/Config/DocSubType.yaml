@@ -9,10 +9,11 @@ DocSubType:
     name:
       name: Nome
       type: string
-      obsform: Informe o nome deste tipo de documento.
+      obsform: Informe o nome desta subcategoria de documento.
       grid: true
       detail: true
       search: true
+      required: true
       form: true 
       gridWidth: 350
       renderGrid: '<b>{{name}}</b>'
@@ -31,7 +32,7 @@ DocSubType:
       type: subselect
       placeholder: Selecione o tipo de documento
       obsform: Selecione o tipo de documento
-      grid: false
+      grid: true
       detail: true
       form: true
       required: true
@@ -46,11 +47,11 @@ DocSubType:
       grid: false
       form: false
       auto: true
-      saveFunction: getActualDateTime
+      saveFunction: getActualDate
       listFunction: convertDatetimeSQLToDateTimeBR
   controlClass: GenericCtrl
   listFile: listDefault
-  formFile: formUser
+  formFile: formDefault
   showAddButton: true
   showEditButton: true
   showDeleteButton: true

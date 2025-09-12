@@ -81,7 +81,7 @@ if (isset($id)) {
                         <div class="card card-custom gutter-b example example-compact">
                             <div class="card-footer text-right">
                               
-                                <a href="<?php echo base_url('admin/' . $_local . '/List') ?>" class="btn btn-link-danger font-weight-bold mr-4"><i class="fad fa-undo"></i> Cancelar</a>
+                                <a id="btCancel" href="<?php echo base_url('admin/' . $_local . '/List') ?>" class="btn btn-link-danger font-weight-bold mr-4"><i class="fad fa-undo"></i> Cancelar</a>
                                
                                 <button type="submit" id="btSalve" class="btn btn-light-primary font-weight-bold"><i class="fad fa-check-circle"></i> Salvar</button>
                             </div>
@@ -168,20 +168,19 @@ if (isset($id)) {
                         form.validate().element($(this));
                     });
 
-                 
-                    
-                    <?php echo $form->getActionsScript(); ?>
-                
-                    <?php
+                    <?php 
+                        echo $form->getActionsScript(); 
                         if ($CMSApp->getOptionValue("initForm") != null) {
                             echo $CMSApp->getOptionValue("initForm") . "();";
                         }
                     ?>
-
-
-                    
                 });
             </script>
+            <?php 
+                if ($CMSApp->getOptionValue("addFormFile") != null) {
+                    echo "<script src=\"" . base_url('assets/js/'.$CMSApp->getOptionValue("addFormFile")) . "\"></script>";
+                }
+            ?>
         <?php } else { ?>
             <div class="row">
                 <div class="col-lg-12">

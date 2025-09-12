@@ -96,6 +96,17 @@ class User implements \Model {
      */
     private $super = false;
 
+
+    /**
+     * @Column(type="string", name="certificate")
+     */
+    private $certificate;
+
+    /**
+     * @Column(type="date", name="certificate_expiration")
+     */
+    private $certificateExpiration;
+
     /**
      * @OneToMany(targetEntity="UserDepartment", mappedBy="user", cascade={"persist", "remove", "merge"})
      */
@@ -103,6 +114,7 @@ class User implements \Model {
 
 
     public const LEVEL_ADMINISTRATOR = "Administrator"; 
+    public const LEVEL_EDITOR        = "Editor";
 
     
     public function __toArray() {
@@ -292,5 +304,46 @@ class User implements \Model {
     public function setUserDepartments( $userDepartments) {
         $this->userDepartments =  $userDepartments;
     }
+
+
+
+    /**
+     * Retorna o valor de certificate
+    *
+    * @return mixed
+    */
+    public function getCertificate() {
+        return $this->certificate;
+    }
+
+    /**
+     * Seta o valor de certificate
+    *
+    * @param mixed $certificate 
+    */
+    public function setCertificate( $certificate) {
+        $this->certificate =  $certificate;
+    }
+
+
+
+    /**
+     * Retorna o valor de certificateExpiration
+    *
+    * @return mixed
+    */
+    public function getCertificateExpiration() {
+        return $this->certificateExpiration;
+    }
+
+    /**
+     * Seta o valor de certificateExpiration
+    *
+    * @param mixed $certificateExpiration 
+    */
+    public function setCertificateExpiration($certificateExpiration) {
+        $this->certificateExpiration =  new \DateTime($certificateExpiration);
+    }
+
 
 }

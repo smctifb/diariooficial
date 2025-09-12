@@ -12,6 +12,7 @@ DocType:
       obsform: Informe o nome deste tipo de documento.
       grid: true
       detail: true
+      required: true
       search: true
       form: true 
       gridWidth: 350
@@ -22,11 +23,11 @@ DocType:
       grid: false
       form: false
       auto: true
-      saveFunction: getActualDateTime
+      saveFunction: getActualDate
       listFunction: convertDatetimeSQLToDateTimeBR
   controlClass: GenericCtrl
   listFile: listDefault
-  formFile: formUser
+  formFile: formDefault
   showAddButton: true
   showEditButton: true
   showDeleteButton: true

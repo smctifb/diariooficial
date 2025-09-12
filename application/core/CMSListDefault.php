@@ -182,6 +182,9 @@ class CMSListDefault extends CMSApp{
                 if ($this->getOptionValue('showDeleteButton') && $this->permission->getPermissionArea($this->local, \Entity\Permission::PERMISSION_DELETE)) {
                     $actions .= $this->getHTMLButtonDelete($this->local, $value->getId());
                 }
+                if ($this->getOptionValue('showCancelButton') && $this->permission->getPermissionArea($this->local, \Entity\Permission::PERMISSION_CANCEL)) {
+                    $actions .= $this->getHTMLButtonCancel($this->local, $value);
+                }
                 if ($this->getOptionValue('showExtraInfoButton')) {
                     $actions .= $this->getHTMLButtonExtraInfo($this->local, $value->getId(), $value);
                 }
@@ -196,6 +199,25 @@ class CMSListDefault extends CMSApp{
         return $records;
     }
 
+    /**
+     * Gera o html do botão de exclusão de registro
+     *
+     * @param string $local
+     * @param integer $id
+     * @return string
+     */
+    private function getHTMLButtonCancel($local, $value) {
+        $disabled = "";
+        if($local == "Document" && $value->getStatus() != "RN"){
+            $disabled = "disabled";
+        }
+        $html = '<a id="" class="btn btn-icon btn-light-danger btn-hover-danger btn-sm ml-2 btnCancel" title="Delete">';
+        $html .= '<span class="svg-icon svg-icon-md svg-icon-danger">';
+        $html .= '<i class="fad fa-ban text-danger"></i>';
+        $html .= '</span>';
+        $html .= '</a>';
+        return $html;
+    }
 
 
     /**

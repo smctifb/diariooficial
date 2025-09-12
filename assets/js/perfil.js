@@ -3,12 +3,9 @@ $(document).ready(function () {
     $(".select2-container").css("width", "100%");
     $(".postalCode").mask("00.000-000");
     $(".phone").mask("(00) 0000-00000");
-
     genericValidationForm($("#formProfile"));
-    genericValidationForm($("#formRepresentedAgent"));
 
     var formPassword = $('#formPassword');
-    
     formPassword.validate({
         errorElement: 'span',
         focusInvalid: true,
