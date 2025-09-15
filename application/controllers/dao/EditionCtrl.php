@@ -1,5 +1,7 @@
 <?php
 
+use setasign\Fpdi\Fpdi;
+
 require_once APPPATH . "controllers/dao/GenericCtrl.php";
 
 /**
@@ -231,20 +233,23 @@ class EditionCtrl extends GenericCtrl {
                 if($return->status){
                     $return = $generator->generateEditionPDF($edition, $documents, true);
                     if($return->status){
-                        $this->save($edition);
-                        foreach($documents as $d){
-                            $d->setStatus(\Entity\Document::STATUS_PUBLISHED);
-                            $d->setSignedBy($user);
-                            $d->setSignedAt(date("Y-m-d H:i:s"));
-                            $d->setPublicationDate(date("Y-m-d H:i:s")); 
-                            $documentCtrl->save($d);
+                        $return = $this->signEdition($edition, $password);
+                        if($return->status){
+                            $this->save($edition);
+                            foreach($documents as $d){
+                                $d->setStatus(\Entity\Document::STATUS_PUBLISHED);
+                                $d->setSignedBy($user);
+                                $d->setSignedAt(date("Y-m-d H:i:s"));
+                                $d->setPublicationDate(date("Y-m-d H:i:s")); 
+                                $documentCtrl->save($d);
 
-                            $documentStatus = new \Entity\DocumentStatus();
-                            $documentStatus->setUser($user);
-                            $documentStatus->setDocument($d);
-                            $documentStatus->setCreatedAt(date("Y-m-d H:i:s"));
-                            $documentStatus->setStatus(\Entity\Document::STATUS_PUBLISHED);
-                            $documentStatusCtrl->save($documentStatus);
+                                $documentStatus = new \Entity\DocumentStatus();
+                                $documentStatus->setUser($user);
+                                $documentStatus->setDocument($d);
+                                $documentStatus->setCreatedAt(date("Y-m-d H:i:s"));
+                                $documentStatus->setStatus(\Entity\Document::STATUS_PUBLISHED);
+                                $documentStatusCtrl->save($documentStatus);
+                            }
                         }
                     }
                 }
@@ -344,5 +349,45 @@ class EditionCtrl extends GenericCtrl {
         $qb->orderBy("e.publicationDate", "DESC");
         $query = $qb->getQuery();
         return $query->getResult();
+    }
+
+
+
+    private function signEdition($edition, $password) { 
+        $result = [];
+        try {  
+            $data = [];
+        //  return openssl_pkcs12_read(file_get_contents($certificate), $data, $password);
+
+            $certificatePath =  'uploads/certificates/' . $edition->getPublishedBy()->getId() . '/' . $edition->getPublishedBy()->getCertificate();
+            $originalPdf =  'uploads/editions/' . $edition->getId() . '/' . $edition->getHash() . '.pdf';
+            $signedPdf =  'uploads/editions/' . $edition->getId() . '/signed_' . $edition->getHash() . '.pdf';
+            $info = [
+                'Name' => 'Prefeitura Municipal de Francisco Beltrão',
+                'Location' => 'Rua Octaviano teixeira dos Santos, 1000 - Centro - Francisco Beltrão-PR',
+                'Reason' => 'Assinatura da ' . $edition->getTitle(). ' do diário Oficial Eletrônico de Francisco Beltrão',
+                'ContactInfo' => 'smcti@franciscobeltrao.pr.gov.br',
+            ];
+
+            // Criação do objeto FPDI
+            $pdf = new Fpdi();
+            // Configuração da assinatura
+            $pdf->setSignature(
+                'file://' . $certificatePath,
+                'file://' . realpath($certificatePath), // Assumindo que o .crt contém a chave privada
+                $password,
+                '', // Opcional: sub-assinatura
+                2,  // Opções visuais da assinatura
+                $info
+            );
+            $pdf->setSourceFile($originalPdf);
+            $tplId = $pdf->importPage(1);
+            $pdf->useTemplate($tplId, 0, 0);
+            $pdf->Output($signedPdf, 'F'); // 'F' para salvar em arquivo
+            $result = ["status" => true];
+        } catch (Exception $e){
+            $result = ["status" => false, "message" => "Não foi possível assinar o documento: " . $e->getMessage()];
+        }
+        return (object) $result;
     }
 }

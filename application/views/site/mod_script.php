@@ -12,7 +12,6 @@
 <script src="<?php echo base_url('assets/site/js/plugins/sweetalert2.all.min.js?v='.JS_PLUGINS_VERSION.'') ?>" type="text/javascript"></script>
 <script src="<?php echo base_url('assets/site/js/plugins/jquery.blockUI.js?v='.JS_PLUGINS_VERSION.'') ?>" type="text/javascript"></script>
 
-
 <script src="<?php echo base_url('assets/site/js/plugins/bootstrap-datepicker.min.js') ?>"></script>
 <script src="<?php echo base_url('assets/js/plugins/jquery.validate.js?v='.JS_VERSION.'') ?>"></script>
 <script src="<?php echo base_url('assets/site/js/jquery.mask.min.js?v='.JS_VERSION.'') ?>"></script>
@@ -22,3 +21,4 @@
 <!-- Inclusão do arquivo de idioma Português para o Select2 -->
 <script src="<?php echo base_url('assets/site/js/plugins/select2.min.js?v='.JS_PLUGINS_VERSION.'') ?>" type="text/javascript"></script>
 <script src="<?php echo base_url('assets/site/js/plugins/select2-pt-BR.js?v='.JS_PLUGINS_VERSION.'') ?>" type="text/javascript"></script>
+<script src="<?php echo base_url('assets/site/js/plugins/bootstrap-datepicker.pt-BR.min.js?v='.JS_PLUGINS_VERSION.'') ?>" type="text/javascript"></script>

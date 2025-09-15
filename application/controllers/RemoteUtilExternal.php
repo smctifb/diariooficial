@@ -23,7 +23,8 @@ class RemoteUtilExternal extends CI_Controller {
     private $actions_array = array(
         'validatePublication',
         'getRelationData',
-        'searchDocuments'
+        'searchDocuments',
+        'searchEditions'
     );
 
 
@@ -65,6 +66,10 @@ class RemoteUtilExternal extends CI_Controller {
 
                             case 'searchDocuments':
                                 $return = $this->searchDocuments();
+                            break;   
+
+                            case 'searchEditions':
+                                $return = $this->searchEditions();
                             break;   
 
                             default:
@@ -238,16 +243,14 @@ class RemoteUtilExternal extends CI_Controller {
                                                filter_input(INPUT_POST, 'dateIni'),
                                                filter_input(INPUT_POST, 'dateEnd'),
                                                filter_input(INPUT_POST, 'page'));
-        foreach($result as $d){
+        foreach($result as $e){
             $array[] = [
-                            "department" => $d->getDepartment()->getName(),
-                            "type"  => $d->getType()->getName(),
-                            "title" => $d->getTitle(),
-                            "hash"  => $d->getHash(),
-                            "nextPage" => (filter_input(INPUT_POST, 'page') + 1),
-                            "date"  => $d->getPublicationDate()->format("d/m/Y")
+                    "type"  => $e->getType() == \Entity\Edition::TYPE_ORDINARY ? "Ordinária" : "Extradordinária",
+                    "title" => $e->getTitle(),
+                    "hash"  => $e->getHash(),
+                    "date"  => $e->getPublicationDate()->format("d/m/Y")
             ];
         }
-        return ["status" => true, "results" => $array];
+        return ["status" => true, "results" => $array, "nextPage" => (filter_input(INPUT_POST, 'page') + 1),];
     }
 }

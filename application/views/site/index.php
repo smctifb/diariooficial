@@ -60,6 +60,7 @@
 
                         <form name="documentForm" id="documentForm" method="POST" action="<?php echo base_url('ajax/remoteUtilExternal') ?>">
                             <input type="hidden" name="_action" id="_action" value="searchDocuments"/>
+                            <input type="hidden" name="page" id="page" value="1"/>
                           <div class="form-group">
                             <select class="form-control" name="department" id="department" title="Busca por órgão">
                               <option value="">Selecione o Órgão</option>
@@ -135,6 +136,7 @@
                       </div>
                       <form name="editionForm" id="editionForm" method="POST" action="<?php echo base_url('ajax/remoteUtilExternal') ?>">
                           <input type="hidden" name="_action" id="_action" value="searchEditions"/>
+                          <input type="hidden" name="pageEdition" id="pageEdition" value="1"/>
                           <div class="description pl-4">
                             <h5 class="title">Última Publicação</h5>
                             <a href="<?php echo base_url("show-edition/" . $edition->getHash()) ?>" target="blank"> Clique aqui para visualizar a edição completa do Diário Oficial, publicado em <strong><?php echo dateExtense($edition->getPublicationDate(), false) ?>.</strong></a>
@@ -220,14 +222,19 @@ $(document).ready(function() {
     });
       
 
+
     $("#btShowAllEditions").on("click", function(){
+        searchEditions("ALL", null, null);
+    });
+
+
+
+    function searchEditions(mode, dateIni, dateEnd){
         var form = $('#editionForm');
-        var dateIni = $('#dateIniEdition').val();
-        var dateEnd = $('#dateEndEdition').val();
         $.ajax({
             url: $(form).attr('action'), 
             type: 'POST',
-            data: $(form).serialize(), 
+            data: {_action: "searchEditions", dateIni: dateIni, dateEnd: dateEnd, mode: mode, page: $('#pageEdition').val()}, 
             dataType: 'json',
             success: function (response) {
                 if(response.status){
@@ -238,10 +245,10 @@ $(document).ready(function() {
                       $("#headerResults").html("<tr style=\"font-weight: bold; font-size: 0.9rem\"><td>Edição</td><td>Tipo</td><td>Data</td><td></td></tr>");
                       response.results.forEach(function(obj){
                         $("#bodyResults").append("<tr style=\"font-size: 0.9rem\">" +
-                                                    "<td>" + obj.edition + "</td>"  +
+                                                    "<td>" + obj.title + "</td>"  +
                                                     "<td>" + obj.type + "</td>" +
                                                     "<td>" + obj.date + "</td>" + 
-                                                    "<td><a href=\"" + appBaseUrl + "show-document/" + obj.hash + "\" target=\"_blank\"><i class=\"fad fa-search\"></i></a> </td>" + 
+                                                    "<td><a href=\"" + appBaseUrl + "show-edition/" + obj.hash + "\" target=\"_blank\"><i class=\"fad fa-search\"></i></a> </td>" + 
                                                   "</tr>");
                       });
                     } else {
@@ -257,7 +264,7 @@ $(document).ready(function() {
         }).always(function() {
             $.unblockUI();
         });
-    });
+    }
 
 
     $("#btValidateDocument").on("click", function(){
@@ -302,6 +309,49 @@ $(document).ready(function() {
                 confirmButton: "btn font-weight-bold btn-light-info",
             }
         }).then(function (result) {});
+    });
+
+
+
+    var dateIniEdition;
+    var dateEndEdition;
+    $("#btShowDateFilter").on("click", function(){
+        Swal.fire({
+            title: "Atenção!",
+            html: "Informe a data inicial e final para realizar a pesquisa.<br>" +
+                  "<label>Data Inicial:</label> <input type=\"text\" id=\"dateIniEdition\" class=\"swal2-input\"><br>" +
+                  "<label>Data Final:</label> <input type=\"text\" id=\"dateEndEdition\" class=\"swal2-input\">",
+            icon: "info",
+            allowOutsideClick: false,
+            showCancelButton: false,
+            confirmButtonText: "Pesquisar",
+            didOpen: () => {
+                $('#dateIniEdition').datepicker({
+                    dateFormat: 'dd/mm/yy', // Customize date format
+                      onSelect: function(dateText) {
+                          dateIniEdition = dateText;
+                      }
+                });
+                $('#dateEndEdition').datepicker({
+                    dateFormat: 'dd/mm/yy', 
+                    onSelect: function(dateText) {
+                        dateEndEdition = dateText;
+                    }
+                });
+            },
+            customClass: {
+                confirmButton: "btn font-weight-bold btn-light-info",
+            },
+            preConfirm: () => {
+                return document.getElementById('dateIniEdition').value + "|" + document.getElementById('dateEndEdition').value;
+
+            }
+        }).then((result) => {
+          if (result.isConfirmed) {
+             console.log('Selected Date:', result.value);
+             searchEditions("DATE", dateIniEdition, dateEndEdition);
+          }
+        });
     });
 
 });

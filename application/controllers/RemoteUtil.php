@@ -140,34 +140,4 @@ class RemoteUtil extends CI_Controller {
         $editionCtrl = new EditionCtrl();
         return (array) $editionCtrl->publishEdition($editionId, filter_input(INPUT_POST, 'password'));
     }
-
-
-
-    /**
-     * Pesquisa documentos publicados
-     * 
-     * @return object
-     */
-    private function searchDocuments(){        
-        __loadCMS("EditionCtrl");
-        $array = [];
-        $editionCtrl = new EditionCtrl();
-        $result = $editionCtrl->searchDocuments(filter_input(INPUT_POST, 'department'), 
-                                             filter_input(INPUT_POST, 'type'), 
-                                             filter_input(INPUT_POST, 'title'),
-                                             filter_input(INPUT_POST, 'word'),
-                                             filter_input(INPUT_POST, 'dateIni'),
-                                             filter_input(INPUT_POST, 'dateEnd'));
-        foreach($result as $d){
-            $array[] = [
-                            "department" => $d->getDepartment()->getName(),
-                            "type"  => $d->getType()->getName(),
-                            "title" => $d->getTitle(),
-                            "hash"  => $d->getHash(),
-                            "date"  => $d->getPublicationDate()->format("d/m/Y")
-            ];
-        }
-        return ["status" => true, "results" => $array];
-    }
-
 }
