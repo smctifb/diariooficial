@@ -75,7 +75,7 @@ class Site extends CI_Controller {
         $edition = $editionCtrl->getObject($editionCtrl->tripleDES->decryptWithoutFaseTwo($hash));
         if($edition->getStatus() == \Entity\Edition::STATUS_PUBLISHED){
             header("Content-type: application/pdf");
-            $this->load->view("../../uploads/editions/" . $edition->getId() . "/" . $edition->getHash().".pdf");
+            $this->load->view("../../uploads/editions/" . $edition->getId() . "/signed_" . $edition->getHash().".pdf");
         } else {
             __loadCMS("PDFGenerator");
             $documents = $editionCtrl->getDocumentsByEdition($edition->getId());

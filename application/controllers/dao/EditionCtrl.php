@@ -1,6 +1,6 @@
 <?php
 
-use setasign\Fpdi\Fpdi;
+use setasign\Fpdi\Tcpdf\Fpdi;
 
 require_once APPPATH . "controllers/dao/GenericCtrl.php";
 
@@ -231,10 +231,12 @@ class EditionCtrl extends GenericCtrl {
                 $edition->setPublicationDate(date("Y-m-d H:i:s")); 
                 $return = $generator->generateDocumentsPDF($edition, $documents);
                 if($return->status){
-                    $return = $generator->generateEditionPDF($edition, $documents, true);
+                    $return = $generator->generateEditionPDF($edition, $documents, true, false, $user, $password);
                     if($return->status){
                         $return = $this->signEdition($edition, $password);
                         if($return->status){
+                            $edition->setFileHash($return->fileHash);
+                            $edition->setTimestamp($return->timestamp);
                             $this->save($edition);
                             foreach($documents as $d){
                                 $d->setStatus(\Entity\Document::STATUS_PUBLISHED);
@@ -289,6 +291,7 @@ class EditionCtrl extends GenericCtrl {
         }
         return (object) $return;
     }
+
 
 
     /**
@@ -353,38 +356,71 @@ class EditionCtrl extends GenericCtrl {
 
 
 
+    /**
+     * Assina o documento com o certificado digital
+     * 
+     * @param \Entity\Edition $edition
+     * @param string $password
+     * @return object
+     */
     private function signEdition($edition, $password) { 
-        $result = [];
+        __loadCMS("TimeStampIntegration");
+        $result = ["status" => true];
         try {  
-            $data = [];
-        //  return openssl_pkcs12_read(file_get_contents($certificate), $data, $password);
-
-            $certificatePath =  'uploads/certificates/' . $edition->getPublishedBy()->getId() . '/' . $edition->getPublishedBy()->getCertificate();
-            $originalPdf =  'uploads/editions/' . $edition->getId() . '/' . $edition->getHash() . '.pdf';
-            $signedPdf =  'uploads/editions/' . $edition->getId() . '/signed_' . $edition->getHash() . '.pdf';
+            $certificatePath =  __DIR__ . '/../../../uploads/certificates/' . $edition->getPublishedBy()->getId() . '/' . $edition->getPublishedBy()->getCertificate();
+            $originalPdf =  __DIR__ . '/../../../uploads/editions/' . $edition->getId() . '/' . $edition->getHash() . '.pdf';
+            $signedPdf =  __DIR__ . '/../../../uploads/editions/' . $edition->getId() . '/signed_' . $edition->getHash() . '.pdf';
             $info = [
                 'Name' => 'Prefeitura Municipal de Francisco Beltrão',
-                'Location' => 'Rua Octaviano teixeira dos Santos, 1000 - Centro - Francisco Beltrão-PR',
+                'Location' => 'Rua Octaviano Teixeira dos Santos, 1000 - Centro - Francisco Beltrão-PR',
                 'Reason' => 'Assinatura da ' . $edition->getTitle(). ' do diário Oficial Eletrônico de Francisco Beltrão',
                 'ContactInfo' => 'smcti@franciscobeltrao.pr.gov.br',
             ];
 
-            // Criação do objeto FPDI
-            $pdf = new Fpdi();
-            // Configuração da assinatura
-            $pdf->setSignature(
-                'file://' . $certificatePath,
-                'file://' . realpath($certificatePath), // Assumindo que o .crt contém a chave privada
-                $password,
-                '', // Opcional: sub-assinatura
-                2,  // Opções visuais da assinatura
-                $info
-            );
-            $pdf->setSourceFile($originalPdf);
-            $tplId = $pdf->importPage(1);
-            $pdf->useTemplate($tplId, 0, 0);
-            $pdf->Output($signedPdf, 'F'); // 'F' para salvar em arquivo
-            $result = ["status" => true];
+            // ====== 1) CARREGAR CERTIFICADO PFX/P12 (USANDO OPENSSL DO PHP) ======
+            if (!is_readable($certificatePath)) {
+                $result = ["status" => false, "message" => "Arquivo PFX/P12 não encontrado ou sem permissão de leitura: {$certificatePath}"];
+            }
+
+            $p12Content = file_get_contents($certificatePath);
+            if ($p12Content === false) {
+                $result = ["status" => false, "message" => "Falha ao ler o arquivo PFX/P12."];
+            }
+
+            // $certs terá 'cert' (certificado em PEM) e 'pkey' (chave privada em PEM)
+            $certs = [];
+            if (!openssl_pkcs12_read($p12Content, $certs, $password)) {
+                $result = ["status" => false, "message" => "Não foi possível ler o PFX/P12. Verifique a senha ou a integridade do arquivo."];
+            }
+
+            if($result['status']){
+                $integration = new TimeStampIntegration();
+                $tmpDir = sys_get_temp_dir();
+                $certFile = tempnam($tmpDir, 'cert_') ?: $tmpDir . '/cert_' . uniqid() . '.pem';
+                $keyFile  = tempnam($tmpDir, 'key_')  ?: $tmpDir . '/key_'  . uniqid() . '.pem';
+                $chainFile= null;
+                file_put_contents($certFile, $certs['cert']);           // certificado público em PEM
+                file_put_contents($keyFile,  $certs['pkey']);           // chave privada em PEM
+                // Criação do objeto FPDI
+                $pdf = new Fpdi();
+                $pdf->setSignature('file://' . $certFile,  'file://' . $keyFile, $password,  $chainFile ?: '', 2, $info);
+                $pageCount = $pdf->setSourceFile($originalPdf);
+                for ($pageNo = 1; $pageNo <= $pageCount; $pageNo++) {
+                    $tplId = $pdf->importPage($pageNo);
+                    $size  = $pdf->getTemplateSize($tplId);
+                    $pdf->AddPage('P', [$size['width'], $size['height']]);
+                    $pdf->useTemplate($tplId);
+                }
+                $pdf->Output($signedPdf, 'F');
+                @unlink($certFile);
+                @unlink($keyFile);
+                $hashFile = hash_file('sha256', $signedPdf);
+           //     $result = $integration->generateTimeStampHash($hashFile);
+                $result = $integration->signRequestFile($signedPdf, $hashFile);
+                if($result->status){
+                    $result = ["status" => true, "fileHash" => $hashFile, "timestamp"=> $result->timestamp];
+                }
+            }
         } catch (Exception $e){
             $result = ["status" => false, "message" => "Não foi possível assinar o documento: " . $e->getMessage()];
         }

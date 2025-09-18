@@ -2,7 +2,7 @@
 
 if (!function_exists('__loadCMS')) {
     function __loadCMS($className) {
-        $directories = array('core', 'controllers', 'controllers/dao', 'controllers/util', 'controllers/util/push', 'controllers/integration', 'libraries', 'models/Entity', 'hooks', 'third_party', 'interfaces');
+        $directories = array('core', 'controllers', 'controllers/dao', 'controllers/util', 'controllers/integration', 'controllers/util/push', 'controllers/integration', 'libraries', 'models/Entity', 'hooks', 'third_party', 'interfaces');
         foreach ($directories as $directory) {
             $path = APPPATH . "" . $directory . "/" . $className . ".php";
             if (file_exists($path)) {

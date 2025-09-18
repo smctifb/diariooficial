@@ -87,9 +87,19 @@ class Edition implements \Model
     private $hash;
 
     /**
+     * @Column(type="string", length=300, name="file_hash")
+     */
+    private $fileHash;
+
+    /**
      * @Column(type="integer", name="sequence")
      */
     private $sequence;
+
+        /**
+     * @Column(type="string", name="timestamp")
+     */
+    private $timestamp;
 
 
     public const TYPE_ORDINARY      = "O"; 
@@ -384,11 +394,49 @@ class Edition implements \Model
     /**
      * Seta o valor de code
     *
-    * @param mixed \$code 
+    * @param mixed $code 
     */
     public function setCode( $code) {
         $this->code =  $code;
     }
 
 
+
+    /**
+    * Retorna o valor de fileHash
+    *
+    * @return mixed
+    */
+    public function getFileHash() {
+        return $this->fileHash;
+    }
+
+    /**
+    * Seta o valor de fileHash
+    *
+    * @param mixed $fileHash 
+    */
+    public function setFileHash( $fileHash) {
+        $this->fileHash =  $fileHash;
+    }
+
+
+
+    /**
+     * Retorna o valor de timestamp
+    *
+    * @return mixed
+    */
+    public function getTimestamp() {
+        return $this->timestamp;
+    }
+
+    /**
+     * Seta o valor de timestamp
+    *
+    * @param mixed $timestamp 
+    */
+    public function setTimestamp( $timestamp) {
+        $this->timestamp =  $timestamp;
+    }
 }

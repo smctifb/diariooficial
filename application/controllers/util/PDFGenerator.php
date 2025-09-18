@@ -53,12 +53,11 @@ class PDFGenerator {
             'default_font' => 'productsans'
         ]);
         $this->mpdf->SetCreator('Prefeitura de Francisco Beltrão');
-        $this->mpdf->SetProtection(['copy', 'print', 'modify']);
     }
 
 
 
-    public function generateEditionPDF(\Entity\Edition $edition, $documents, bool $createFile=false){
+    public function generateEditionPDF(\Entity\Edition $edition, $documents, ?bool $createFile=false, ?bool $signFile=false, ?\Entity\User $user=null, ?string $password=""){
         try {
             $this->initMPDF();
             $targetFolderTemp = $this->targetFolder . "editions/" . $edition->getId();
@@ -67,12 +66,21 @@ class PDFGenerator {
                                    ? $edition->getPublishedBy()->getPerson()->getName()
                                    : $edition->getCreatedBy()->getPerson()->getName());
             $this->mpdf->SetTitle($edition->getTitle());
-            $this->mpdf->SetProtection(array('print'));
             $this->mpdf->WriteHTML($this->getEditionCSS(), 1);
             $this->mpdf->SetHTMLHeader($this->getEditionHeader($edition)); 
             $this->mpdf->WriteHTML($this->getEditionContent($edition, $documents));  
             if($createFile){
                 $this->mpdf->SetHTMLFooter($this->getFooterEdition($edition)); 
+                if($signFile && $user instanceof \Entity\User){
+                    $certificatePath = __DIR__ . '/../../../uploads/certificates/' . $user->getId() . '/' . $user->getCertificate();
+                    $this->mpdf->setSignature(
+                        file_get_contents($certificatePath),
+                        file_get_contents($certificatePath),
+                        $password,
+                        '',              // extra certs (opcional)
+                        2                // nível de certificação (opcional)
+                    );
+                }
                 if (!is_dir($targetFolderTemp)) {
                     mkdir($targetFolderTemp, 0777);
                 }
@@ -80,7 +88,6 @@ class PDFGenerator {
             } else {
                 $this->mpdf->Output($edition->getHash() . ".pdf", 'I');
             }
-
             return (object) ['status' => true];
         } catch (Exception $e){
             return (object) ['status' => false, 'message' => $e->getMessage()];

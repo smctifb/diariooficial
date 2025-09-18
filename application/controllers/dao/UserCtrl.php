@@ -244,46 +244,54 @@ class UserCtrl extends GenericCtrl {
 
 
     public function isValidCertificatePassword($user, $password){
-        $certificate = 'uploads/certificates/' . $user->getId() . '/' . $user->getCertificate();
+        $certificate = __DIR__.'/../../../uploads/certificates/' . $user->getId() . '/' . $user->getCertificate();
         $data = [];
         return openssl_pkcs12_read(file_get_contents($certificate), $data, $password);
     }
 
 
-    public function updateCertificate($files, $userId){
-        __loadCMS("FileUpload");
-        $user = $this->getObject($userId);
-        $fileUpload = new FileUpload();
-        $extension = pathinfo($files['certificate']['name'], PATHINFO_EXTENSION);
-        $filename = $this->tripleDES->encryptWithoutFaseTwo(str_replace($extension, "", $files['certificate']['name'])) . $extension;
-        $status = $fileUpload->upload($_FILES['certificate']['tmp_name'], "certificates", $userId, $filename);
-
-/*
-        $data = [];
-        $worked = openssl_pkcs12_read(file_get_contents($certificate), $data, $password);
-        if ($worked) {
-            @file_put_contents('uploads/certificates/' . $id . '/privatekey.pem', $data);
-            $pub_key = openssl_pkey_get_public(file_get_contents('uploads/certificados/' . $id . '/privatekey.pem'));
-            $keyData = openssl_pkey_get_details($pub_key);
-            file_put_contents('uploads/certificates/' . $id . '/publickey.pem', $keyData['key']);
-
-            $CertPriv = openssl_x509_parse(openssl_x509_read($results['cert']));
-
-            $return = array(
-                "status" => true,
-                "owner" => array(
-                    "name" => explode(':', $CertPriv['subject']['CN'])[0],
-                    "document" => explode(':', $CertPriv['subject']['CN'])[1],
-                    "valid" => date('Y-m-d', $CertPriv['validTo_time_t'])
-                )
-            );
-        } else {
-   */
+    public function updateCertificate($files, $userId, $password){
+        $return = [];
+        try {
+            __loadCMS("FileUpload");
+            $user = $this->getObject($userId);
+            $fileUpload = new FileUpload();
+            $extension = pathinfo($files['certificate']['name'], PATHINFO_EXTENSION);
+            $filename = $this->tripleDES->encryptWithoutFaseTwo(str_replace($extension, "", $files['certificate']['name'])) . $extension;
+            $status = $fileUpload->upload($_FILES['certificate']['tmp_name'], "certificates", $userId, $filename);
             
-
-
+            $worked = openssl_pkcs12_read(file_get_contents(__DIR__.'/../../../uploads/certificates/' . $user->getId() . '/' . $filename), $data, $password);
+            if ($worked) {
+                @file_put_contents(__DIR__.'/../../../uploads/certificates/' . $user->getId() . '/privatekey.pem', $data);
+                $publicKey = openssl_pkey_get_public(file_get_contents(__DIR__.'/../../../uploads/certificates/' . $user->getId() . '/privatekey.pem'));
+                $keyData = openssl_pkey_get_details($publicKey);
+                file_put_contents(__DIR__.'/../../../uploads/certificates/' . $user->getId() . '/publickey.pem', $keyData['key']);
+                $certPriv = openssl_x509_parse(openssl_x509_read($data['cert']));
+                $expirationDate = date('Y-m-d', $certPriv['validFrom_time_t']);
+                if(date('Y-m-d') > $expirationDate) {
+                    $return = ["status" => false, "message" => "O certificado informado venceu em ." . convertDateSQLtoDateBR($expirationDate)];    
+                } else {
+                    $user->setCertificate($filename);
+                    $user->setCertificateExpiration($expirationDate);
+                    $this->save($user);
+                    $return = [
+                        "status" => true,
+                        "owner" => [
+                            "name" => explode(':', $certPriv['subject']['CN'])[0],
+                            "document" => explode(':', $certPriv['subject']['CN'])[1],
+                            "valid" => $expirationDate,
+                            "created" => date('Y-m-d', $certPriv['validFrom_time_t'])
+                        ]
+                    ];
+                }
+            } else {
+                $return = ["status" => false, "message" => "Senha do certificado inválida"];
+            }
+        } catch (Exception $e){
+            $return = ["status" => false, "message" => "Ocorreu um erro ao atualizar o certificado:<br>" . $e->getMessage()];
+        }
+        return (object) $return;    
     }
-
 }
 
 
