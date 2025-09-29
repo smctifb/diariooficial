@@ -1352,6 +1352,7 @@ if (!function_exists('generateRandomCode')) {
     }
 }
 
+
 if (!function_exists('getDocumentStatus')) {
     function getDocumentStatus($status) {
         $statusMap = [
