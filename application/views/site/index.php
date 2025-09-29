@@ -327,13 +327,13 @@ $(document).ready(function() {
             confirmButtonText: "Pesquisar",
             didOpen: () => {
                 $('#dateIniEdition').datepicker({
-                    dateFormat: 'dd/mm/yy', // Customize date format
+                    dateFormat: 'dd/mm/yyyy', 
                       onSelect: function(dateText) {
                           dateIniEdition = dateText;
                       }
                 });
                 $('#dateEndEdition').datepicker({
-                    dateFormat: 'dd/mm/yy', 
+                    dateFormat: 'dd/mm/yyyy', 
                     onSelect: function(dateText) {
                         dateEndEdition = dateText;
                     }

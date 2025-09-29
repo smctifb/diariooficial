@@ -179,15 +179,7 @@ class UserCtrl extends GenericCtrl {
      * @return String $permissionsSerialized
      */
     public function getPermissions($user) {
-        if(($user->getLevel() == Entity\User::LEVEL_ADMINISTRATOR)){
-            if($user->getSuper()){
-                return serialize($user->getProfile()->getPermissions()->toArray());
-            }else{
-                return serialize($this->getPermissionsFromProfileAndUser($user));
-            }
-        }else{
-            return serialize($this->getPermissionsFromProfileAndUser($user));
-        }
+         return serialize($user->getProfile()->getPermissions()->toArray());
     }
 
 

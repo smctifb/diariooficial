@@ -1,7 +1,7 @@
 $(document).ready(function() {
     $("#department").html("");
     var actualStatus = $("#status").val();
-    if(actualStatus == "RN" || actualStatus == "CN" || actualStatus == "" || actualStatus == undefined){
+    if(actualStatus == "RJ" || actualStatus == "RN" || actualStatus == "CN" || actualStatus == "" || actualStatus == undefined){
         $.ajax({
             url: appBaseUrl + "ajax/remoteUtil",
             dataType: "json",
@@ -39,15 +39,43 @@ $(document).ready(function() {
             confirmSaveToApproval();
         });
 
+
+
         function showDocumentPreview(){
-            $("#doc_preview").remove();
-            var html = "<form target=\"blank\" name=\"doc_preview\" id=\"doc_preview\" action=\"" + appBaseUrl + "doc-preview\" method=\"POST\">";
-                    html+= "<input type=\"hidden\" name=\"title\" value=\"" + $("#title").val() + "\" />";
-                    html+= "<input type=\"hidden\" name=\"content\" value=\"" + editor.getData() + "\" />";
-                    html+= "<input type=\"hidden\" name=\"department\" value=\"" + $("#department").val() + "\" />";
-                html+= "</form>";
-            $("#kt_content").append(html);
-            $("#doc_preview").submit();   
+            var message = null;
+            if($("#title").val() == ""){
+                message = "É preciso informar o título";
+            } else if(editor.getData() == ""){
+                message = "É preciso informar o conteúdo";
+            } else if($("#department").val() == ""){
+                message = "É preciso informar o departamento";
+            } else if($("#subType").val() == ""){
+                message = "É preciso informar a categoria e subcategoria do documento.";
+            }
+            if(message == null){
+                $("#doc_preview").remove();
+                var html = "<form target=\"blank\" name=\"doc_preview\" id=\"doc_preview\" action=\"" + appBaseUrl + "doc-preview\" method=\"POST\">";
+                        html+= "<input type=\"hidden\" name=\"preview_title\" value=\"" + $("#title").val() + "\" />";
+                        html+= "<input type=\"hidden\" name=\"preview_content\" value=\"" + editor.getData() + "\" />";
+                        html+= "<input type=\"hidden\" name=\"preview_department\" value=\"" + $("#department").val() + "\" />";
+                        html+= "<input type=\"hidden\" name=\"preview_subtype\" value=\"" + $("#subType").val() + "\" />";
+                    html+= "</form>";
+                $("#kt_content").append(html);
+                $("#doc_preview").submit();  
+            } else {
+                //createAlert("Atenção!", message, "error");
+                Swal.fire({
+                    title: "Atenção!",
+                    html: message,
+                    icon: "warning",
+                    allowOutsideClick: false,
+                    showCancelButton: false,
+                    confirmButtonText: "Ok",
+                    customClass: {
+                        confirmButton: "btn font-weight-bold btn-light-info",
+                    }
+                });
+            }
         }
 
 

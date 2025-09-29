@@ -6,7 +6,7 @@ __loadCMS("Date");
 $CMSMenu = new CMSMenu($_local);
 $permission = new PermissionCtrl();
 $date = new Date();
-if ($_local != 'Init' && $_local != 'Support' && $_local != 'Faq' && $_local != 'Quantitative' && $_local != 'RequestGuide') { 
+if ($_local != 'Init' && $_local != 'Support' && $_local != 'Faq') { 
     if (isset($_local) && isset($md) && $md == 'List') {
         $CMSApp = new CMSApp($_local);
         $permissionList = false;

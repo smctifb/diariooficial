@@ -403,16 +403,6 @@ class Form extends CI_Controller
                             $daoPermission->deleteAllPermissionsFromUser($model->getId());
                             $daoUser->deleteAllDepartmentsFromUser($model->getId());
                         } else {
-                            $representedAgentCtrl = new GenericCtrl(filter_input(INPUT_POST, 'userLevel'));
-                           // $representedAgent =  $representedAgentCtrl->getObject(filter_input(INPUT_POST, 'representedAgent'));
-
-                            /*$userRepresentedAgentCtrl = new GenericCtrl("UserRepresentedAgent");
-                            $userRepresentedAgent = new Entity\UserRepresentedAgent();
-                            $userRepresentedAgent->setType(filter_input(INPUT_POST, 'userLevel'));
-                            $userRepresentedAgent->setRepresentedAgentId($representedAgent->getId());
-                            $userRepresentedAgent->setUser($model);
-                            $userRepresentedAgent = $userRepresentedAgentCtrl->save($userRepresentedAgent);*/
-
                             $profilePermissions = $daoPermission->getPermissionsFromProfile($user->getProfile()->getId());
 
                             //Pega todas as permissões padrão de acordo com o perfil do usuário  
@@ -448,14 +438,13 @@ class Form extends CI_Controller
                                                     
 
 
-                        if(!is_null(filter_input(INPUT_POST, 'enablePassEmail')) && ($_id == 0)){
+                        if($_id == 0){
                             __loadCMS("Mail");
                             __loadCMS("MailMessages");
-
                             $emailCtrl = new Mail();
                             $emailMsgCtrl = new MailMessages();
                             try {
-                                $emailCtrl->setSubject("Bem-vindo ao SIGARP!");
+                                $emailCtrl->setSubject("Bem-vindo ao DOM-FB!");
                                 $emailCtrl->setMessage($emailMsgCtrl->getMessageSetPasswordMail($user));
                                 $emailCtrl->addAddress($user->getEmail());
                                 $emailCtrl->send();

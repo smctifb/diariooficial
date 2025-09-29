@@ -98,7 +98,7 @@ class MailMessages {
      public function getMessageSetPasswordMail(Entity\User $user) { 
         __loadCMS("TripleDES");
         $tripleDES = new TripleDES();
-        $hashUrl = $user->getId().'|'.date('d-m-Y H:i:s', strtotime('+48 hours')).'|'.date('dmYHis').$user->getId();
+        $hashUrl = $user->getId().'|'.date('d-m-Y H:i:s', strtotime('+72 hours')).'|'.date('dmYHis').$user->getId();
         $hashUrl = $tripleDES->encrypt($hashUrl);                         
         $html = '<table border="0" cellpadding="0" cellspacing="0" width="100%" class="c-1qv5bbj" style="border: 0 none; width: 100%; background: #FBFCFC; padding: 40px 54px 42px;">';
             $html.= '<tbody>';
@@ -109,7 +109,7 @@ class MailMessages {
                 $html.= '</tr>';
                 $html.= '<tr style="border: 0 none;">';
                     $html.='<td class="c-46vhq4 c-4w6eli" style="border: 0 none; vertical-align: middle; padding-top:20px" valign="middle">';
-                    $html.='Bem-vindo ao SIGARP!<br><br>Estamos felizes em ter você conosco! ';
+                    $html.='Bem-vindo ao DOM_FB, o Diário oficial Eletrônico de Francisco Beltrão.<br><br>Estamos felizes em ter você conosco! ';
                     $html.='Para concluir seu cadastro, defina uma senha para acessar a plataforma.<br><br>';
                     $html.='O seu login é <b>'.$user->getEmail().'</b><br><br>';
                     $html.='Basta clicar no botão abaixo para continuar:';
@@ -125,12 +125,12 @@ class MailMessages {
                 $html.= '</tr>';
                 $html.= '<tr style="border: 0 none;">';
                     $html.='<td class="c-46vhq4 c-4w6eli" style="border: 0 none; vertical-align: middle; padding-top:30px" valign="middle">';
-                    $html.='Qualquer dúvida, estamos à disposição no <a style="color:#217397 !important" href="mailto:suporte@sigarp.com">suporte@sigarp.com</a>';
+                    $html.='Qualquer dúvida, estamos à disposição no <a style="color:#217397 !important" href="mailto:smcti@franciscobeltrao.pr.gov.br">smcti@franciscobeltrao.pr.gov.br</a>';
                     $html.='</td>';
                 $html.= '</tr>';
             $html.= '</tbody>';
         $html.= '</table>';
-        return $this->createMessage($html, "Confirmação de E-mail sigarp.com", "Confirme seu e-mail para ter acesso ao sistema.", true, true);
+        return $this->createMessage($html, "Confirmação de E-mail | DOM-FB", "Confirme seu e-mail para ter acesso ao sistema.", true, true);
     }
 
     /**
@@ -141,45 +141,7 @@ class MailMessages {
      * @return string
      */
     
-    public function getMessageOfficialLetter(Entity\OfficialLetter $officialLetter) { 
-        __loadCMS("TripleDES");
-        $tripleDES = new TripleDES();
-        $hashUrl = $officialLetter->getNumber().'|'.date('d-m-Y H:i:s', strtotime('+48 hours'));
-        $hashUrl = $tripleDES->encrypt($hashUrl);                         
-        $html = '<table border="0" cellpadding="0" cellspacing="0" width="100%" class="c-1qv5bbj" style="border: 0 none; width: 100%; background: #FBFCFC; padding: 40px 54px 42px; text-align:justify; line-height:1.4">';
-            $html.= '<tbody>';
-                $html.= '<tr style="border: 0 none;">';
-                    $html.='<td class="c-1m9emfx c-zjwfhk" style="border: 0 none; vertical-align: middle; font-weight: bold; font-style: normal; color: #217397 !important; font-size: 18px;" valign="middle">';
-                    $html.= mb_strtoupper('Ofício Nº '.$officialLetter->getNumber()).'<br><br>';
-                    $html.='</td>';
-                $html.= '</tr>';
-             
-                $html.= '<tr style="border: 0 none;">';
-                    $html.='<td class="c-1m9emfx c-zjwfhk" style="border: 0 none; vertical-align: middle; font-weight: bold; font-style: normal; color: #217397 !important; font-size: 16px;" valign="middle">';
-                    $html.= mb_strtoupper($officialLetter->getName());
-                    $html.='</td>';
-                $html.= '</tr>';
-                $html.= '<tr style="border: 0 none;">';
-                    $html.='<td class="c-46vhq4 c-4w6eli" style="border: 0 none; vertical-align: middle; padding-top:20px" valign="middle">';
-                    $html.='<p>'.$officialLetter->getDescription().'</p>';
-                    $html.='</td>';
-                $html.= '</tr>';
-                $html.= '<tr style="border: 0 none;">';
-                    $html.= '<td class="c-rdekwa" style="border: 0 none; vertical-align: middle; padding-top: 38px;" valign="middle">';
-                        $html.= '<a href="'. base_url('officialletter/generate/external/'.$hashUrl).'" target="_blank" class="c-1eb43lc c-1sypu9p c-16v5f34" style="color: #000000; -webkit-border-radius: 4px; font-family:sans-serif;font-weight: bold; font-size: 13.63636px; line-height: 15px; display: inline-block; letter-spacing: .7px; text-decoration: none; -moz-border-radius: 4px; -ms-border-radius: 4px; -o-border-radius: 4px; border-radius: 4px; background-color: #0098C7; color: #ffffff; padding: 12px 24px;">';
-                            $html.= 'Ver Ofício';
-                        $html.= '</a>';
-                    $html.= '</td>';
-                $html.= '</tr>';
-                $html.= '<tr style="border: 0 none;">';
-                    $html.='<td class="c-46vhq4 c-4w6eli" style="border: 0 none; vertical-align: middle; padding-top:30px" valign="middle">';
-                    $html.='Qualquer dúvida, estamos à disposição no <a style="color:#217397 !important" href="mailto:suporte@sigarp.com">suporte@sigarp.com</a>';
-                    $html.='</td>';
-                $html.= '</tr>';
-            $html.= '</tbody>';
-        $html.= '</table>';
-        return $this->createMessage($html, "Confirmação de E-mail sigarp.com.br", "Confirme seu e-mail para ter acesso ao sistema.", true, true);
-    }
+
 
 
     /**

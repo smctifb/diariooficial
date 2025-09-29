@@ -510,4 +510,15 @@ class Document extends \Entity\Document implements \Doctrine\ORM\Proxy\Proxy
         return parent::setHash($hash);
     }
 
+    /**
+     * {@inheritDoc}
+     */
+    public function addView()
+    {
+
+        $this->__initializer__ && $this->__initializer__->__invoke($this, 'addView', []);
+
+        return parent::addView();
+    }
+
 }

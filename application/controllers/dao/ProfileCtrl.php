@@ -32,7 +32,7 @@ class ProfileCtrl extends GenericCtrl {
         $qb = $this->manager->createQueryBuilder();
         $qb->select('p')
             ->from("Entity\\" . $this->model, 'p')
-            ->where("p.level = :level")->setParameter('level', 'Entity\\'.$level)
+            ->where("p.level = :level")->setParameter('level', $level)
             ->add('orderBy', "p.id DESC")
             ->setMaxResults(1);
         $query = $qb->getQuery();

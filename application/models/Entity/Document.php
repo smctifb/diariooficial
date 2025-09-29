@@ -104,6 +104,7 @@ class Document implements \Model
     public const STATUS_DRAFT               = "RN"; 
     public const STATUS_WAITING_APPROVAL    = "AH";
     public const STATUS_CANCELED            = "CN";
+    public const STATUS_REJECTED            = "RJ";
     public const STATUS_WAITING_PUBLICATION = "AP";
     public const STATUS_PUBLISHED           = "PB";
 
@@ -360,5 +361,11 @@ class Document implements \Model
     */
     public function setHash( $hash) {
         $this->hash =  $hash;
+    }
+
+
+    
+    public function addView(){
+        $this->views++;
     }
 }

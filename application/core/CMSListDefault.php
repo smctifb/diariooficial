@@ -63,6 +63,9 @@ class CMSListDefault extends CMSApp{
         if ($this->getOptionValue('showDeleteButton') && $this->permission->getPermissionArea($this->local, \Entity\Permission::PERMISSION_DELETE)) {
             $widthActions = $widthActions + 37;
         }
+        if ($this->getOptionValue('showCancelButton') && $this->permission->getPermissionArea($this->local, \Entity\Permission::PERMISSION_CANCEL)) {
+            $widthActions = $widthActions + 37;
+        }
         if($this->getOptionValue('showExtraInfoButton')) {
             $widthActions = $widthActions + 37;
         }
@@ -207,11 +210,12 @@ class CMSListDefault extends CMSApp{
      * @return string
      */
     private function getHTMLButtonCancel($local, $value) {
-        $disabled = "";
-        if($local == "Document" && $value->getStatus() != "RN"){
-            $disabled = "disabled";
+        $html = "";
+        if($local == "Document" && $value->getStatus() != "RN" && $value->getStatus() != "CN"){
+            $html.= '<button disabled="disabled" style="cursor: default; opacity: 0.5" class="btn btn-icon btn-light-danger btn-hover-danger btn-sm ml-2" title="Cancelar">';
+        } else {
+            $html.= '<a id="' . $value->getId() . '" class="btn btn-icon btn-light-danger btn-hover-danger btn-sm ml-2 btnCancel" title="Cancelar">';
         }
-        $html = '<a id="" class="btn btn-icon btn-light-danger btn-hover-danger btn-sm ml-2 btnCancel" title="Delete">';
         $html .= '<span class="svg-icon svg-icon-md svg-icon-danger">';
         $html .= '<i class="fad fa-ban text-danger"></i>';
         $html .= '</span>';
@@ -219,6 +223,7 @@ class CMSListDefault extends CMSApp{
         return $html;
     }
 
+    
 
     /**
      * Gera o html do botão de exclusão de registro

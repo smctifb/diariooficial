@@ -463,10 +463,8 @@ class CMSFunctions {
 
      function getLevelProfile($level) {
         $levelsMap = [
-            'Entity\Administrator' => 'Administrador',
-            'Entity\Consortium' => 'Consórcios',
-            'Entity\PublicAgency' => 'Órgãos Públicos',
-            'Entity\Supplier' => 'Fornecedores'
+            'Administrator' => 'Administradores',
+            'Editor' => 'Editores',
         ];
     
         return isset($levelsMap[$level]) ? $levelsMap[$level] : 'Tipo Desconhecido';
@@ -1749,6 +1747,7 @@ class CMSFunctions {
             Entity\Document::STATUS_WAITING_APPROVAL => '<span class="label label-lg label-light-primary label-inline font-weight-bold py-2 ml-5"><i class="fad fa-user-clock text-primary"></i>&nbsp;Aguardando Homologação</span>',
             Entity\Document::STATUS_WAITING_PUBLICATION => '<span class="label label-lg label-light-success label-inline font-weight-bold py-2 ml-5"><i class="fad fa-calendar-day text-success"></i>&nbsp;Aguardando Publicação</span>',
             Entity\Document::STATUS_CANCELED  => '<span class="label label-lg label-light-danger label-inline font-weight-bold py-2 ml-5"><i class="fad fa-times-circle text-danger"></i>&nbsp;Cancelado</span>',
+            Entity\Document::STATUS_REJECTED  => '<span class="label label-lg label-light-danger label-inline font-weight-bold py-2 ml-5"><i class="fad fa-times-circle text-danger"></i>&nbsp;Rejeitado</span>',
             Entity\Document::STATUS_PUBLISHED  => '<span class="label label-lg label-light-success label-inline font-weight-bold py-2 ml-5"><i class="fad fa-check-circle text-success"></i>&nbsp;Publicado</span>',
         ];
         return isset($statusMap[$status]) ? $statusMap[$status] : '<span class="label label-lg label-light-secondary label-inline font-weight-bold py-2 ml-5"><i class="fad fa-question-circle text-secondary"></i>&nbsp;Desconhecido</span>';

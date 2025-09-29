@@ -25,7 +25,7 @@ class DocumentStatus implements \Model
     private $createdAt;
 
     /**
-     * @Column(type="string", length=1, name="status")
+     * @Column(type="string", length=2, name="status")
      */
     private $status;
 
@@ -55,12 +55,20 @@ class DocumentStatus implements \Model
     **/
     private $documentId;
 
+    /**
+     * 
+     * @Column(type="string", name="comment") 
+     * 
+    **/
+    private $comment;
+
 
     public function __toArray() {
         return [
             'id' => $this->id,
             'createdAt' => $this->createdAt->format('Y-m-d H:i:s'),
             'status' => $this->status,
+            'comment' => $this->comment,
             'user' => !is_null($this->user) ? $this->user->__toArray() : "",
         ];
     }
@@ -183,4 +191,26 @@ class DocumentStatus implements \Model
     public function setDocumentId( $documentId) {
         $this->documentId =  $documentId;
     }
+
+
+
+    /**
+     * Retorna o valor de comment
+    *
+    * @return mixed
+    */
+    public function getComment() {
+        return $this->comment;
+    }
+
+    /**
+     * Seta o valor de comment
+    *
+    * @param mixed $comment 
+    */
+    public function setComment( $comment) {
+        $this->comment =  $comment;
+    }
+
+
 }

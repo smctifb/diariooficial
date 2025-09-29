@@ -10,33 +10,33 @@ Areas:
         mode: List
         actions: Consult, Update, Insert, Delete
   Diário Oficial:
-    icon: fa-chart-line
+    icon: fa-calendar-alt
     subItens:
       DocType:
         name: Tipos de Documentos
         description: Área de gestão de tipos de documentos
-        icon: fad fa-hand-holding-usd
+        icon: fad fa-folders
         groupingIn: single
         mode: List
         actions: Consult, Update, Insert, Delete
       DocSubType:
         name: Subcategorias
         description: Área de gestão de subcategorias de documentos
-        icon: fad fa-hand-holding-usd
+        icon: fad fa-list
         groupingIn: single
         mode: List
         actions: Consult, Update, Insert, Delete
       Document:
         name: Documentos
         description: Área de gestão de documentos
-        icon: fad fa-balance-scale-left
+        icon: fad fa-file-invoice
         groupingIn: single
         mode: List
         actions: Consult, Update, Insert, AddToEdition, Cancel
       Edition:
         name: Edições
         description: Área de gestão de edições
-        icon: fas fa-percent
+        icon: fas fa-newspaper
         groupingIn: single
         mode: List
         actions: Consult, Update, Insert, Publish, Delete

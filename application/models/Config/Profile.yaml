@@ -26,7 +26,7 @@ Profile:
       detail: true
       form: false
       required: true
-      options: Entity\Administrator=>Administrador, Entity\Entity=>Entidade, Entity\AdministrativeUnit=>Unidade Administrativa, Entity\Department=>Departamento, Entity\Establishment=>Estabelecimento, Entity\Beneficiary=>Beneficiário
+      options: Administrator=>Administrador, Editor=>Editor
       search: true  
       renderGrid: '<span style="width: 100% !important" class="text-left">{{level|getLevelProfile}}</span>' 
     status:

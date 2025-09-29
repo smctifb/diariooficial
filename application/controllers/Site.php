@@ -40,6 +40,38 @@ class Site extends CI_Controller {
 
 
     /**
+     * Exibe o PDF temporário do documento<br>
+     * 
+     */
+    public function previewDocumentForm() {
+        __loadCMS("PDFGenerator");
+        __loadCMS("GenericCtrl");
+        $pdfGenerator = new PDFGenerator();
+        $departmentCtrl = new GenericCtrl("Department");
+        $subtypeCtrl = new GenericCtrl("DocSubType");
+        $userCtrl = new GenericCtrl("User");
+        $inputRequest = $this->input->post();
+        $request = (object) $inputRequest;
+        $subtype = $subtypeCtrl->getObject($request->preview_subtype);
+
+        $document = new \Entity\Document();
+        $document->setStatus(\Entity\Document::STATUS_DRAFT);
+        $document->setTitle($request->preview_title);
+        $document->setContent($request->preview_content);
+        $document->setType($subtype->getType());
+        $document->setSubType($subtype);
+        $document->setDepartment($departmentCtrl->getObject($request->preview_department));
+        $document->setCreatedAt(date("Y-m-d H:i:s"));
+        $document->setCreatedBy($userCtrl->getObject($_SESSION['userId']));
+        $document->setCode("*********");
+        $document->setHash(uniqid());
+        $pdfGenerator->generateDocumentPDF($document);
+    }
+
+
+
+
+    /**
      * Exibe o PDF do documento<br>
      * Caso o documento tenha sido publicado, exibe o arquivo salvo em uploads, caso contrário prepara o PDF para exibição
      * 
@@ -52,6 +84,8 @@ class Site extends CI_Controller {
        // $editionCtrl = new EditionCtrl();
         $document = $documentCtrl->getObject($documentCtrl->tripleDES->decryptWithoutFaseTwo($hash));
         if($document->getStatus() == \Entity\Document::STATUS_PUBLISHED){
+            $document->addView();
+            $documentCtrl->save($document);
             header("Content-type: application/pdf");
             $this->load->view("../../uploads/documents/" . $document->getId() . "/" . $document->getHash().".pdf");
         } else {
@@ -74,6 +108,8 @@ class Site extends CI_Controller {
         $pdfGenerator = new PDFGenerator();
         $edition = $editionCtrl->getObject($editionCtrl->tripleDES->decryptWithoutFaseTwo($hash));
         if($edition->getStatus() == \Entity\Edition::STATUS_PUBLISHED){
+            $edition->addView();
+            $editionCtrl->save($edition);
             header("Content-type: application/pdf");
             $this->load->view("../../uploads/editions/" . $edition->getId() . "/signed_" . $edition->getHash().".pdf");
         } else {

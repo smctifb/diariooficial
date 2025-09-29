@@ -439,4 +439,10 @@ class Edition implements \Model
     public function setTimestamp( $timestamp) {
         $this->timestamp =  $timestamp;
     }
+
+
+    
+    public function addView(){
+        $this->views++;
+    }
 }

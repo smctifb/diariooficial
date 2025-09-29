@@ -42,7 +42,7 @@ class PermissionCtrl extends GenericCtrl {
      */
     public function getPermissionAreas($areas, $report = false) {
         foreach ($this->permissions as $fieldName => $permission) {
-            foreach ($areas as $subMenu => $value) {
+            foreach ($areas as $subMenu => $value) {           
                 if ($permission->getArea() == $subMenu && ($value['mode'] == 'Report' && $report == true)) {
                     return true;
                 } else if ($permission->getArea() == $subMenu && ($value['mode'] != 'Report' && $report == false)) {
@@ -125,7 +125,7 @@ class PermissionCtrl extends GenericCtrl {
         $qb = $this->manager->createQueryBuilder(); //Permission
         $qb->select('p')
             ->from("Entity\\" . $this->model, 'p') 
-            ->where("p.prfId = :prfId")->setParameter('prfId', $profileId);
+            ->where("p.profileId = :profileId")->setParameter('profileId', $profileId);
 
         $query = $qb->getQuery();
         $result = $query->getResult();

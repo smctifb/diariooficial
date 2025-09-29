@@ -113,27 +113,30 @@ if (isset($id)) {
                                                             <th>Tipo</th>
                                                             <th>Título</th>
                                                             <th></th>
+                                                            <th></th>
                                                         </tr>
                                                     </thead>
                                                     <tbody>
                                                         <?php 
                                                         foreach($documentsWaiting as $d){
-                                                            echo "<tr>";
+                                                            echo "<tr id=\"document_" . $d->getId(). "\">";
                                                                 echo "<td><input name=\"document[]\" type=\"checkbox\" class=\"checkbox document\" value=\"" . $d->getId() . "\"/></td>";
                                                                 echo "<td>" . $d->getDepartment()->getName() . "</td>";
                                                                 echo "<td>" . $d->getType()->getName() . "</td>";
                                                                 echo "<td>" . $d->getTitle() . "</td>";
-                                                                echo "<td><a href=\"".base_url("show-document/".$d->getHash())."\" target=\"_blank\" title=\"Visualizar\" title=\"Visualizar\"><i class=\"fas fa-file-pdf\"></i></a></td>";
+                                                                echo "<td><a href=\"javascript:;\" title=\"Rejeitar Documento\" title=\"Rejeitar Documento\" documentId=\"" . $d->getId() . "\" class=\"reject\"><i class=\"fas fa-ban text-danger\"></i></a></td>";
+                                                                echo "<td><a href=\"".base_url("show-document/".$d->getHash())."\" target=\"_blank\" title=\"Visualizar\" title=\"Visualizar\"><i class=\"fas fa-file-pdf text-info\"></i></a></td>";
                                                             echo "</tr>";
                                                         }
 
                                                         foreach($relDocuments as $d){
-                                                            echo "<tr>";
+                                                            echo "<tr id=\"document_" . $d->getId(). "\">";
                                                                 echo "<td><input name=\"document[]\" type=\"checkbox\" class=\"checkbox document\" value=\"" . $d->getId() . "\" checked/></td>";
                                                                 echo "<td>" . $d->getDepartment()->getName() . "</td>";
                                                                 echo "<td>" . $d->getType()->getName() . "</td>";
                                                                 echo "<td>" . $d->getTitle() . "</td>";
-                                                                echo "<td><a href=\"".base_url("show-document/".$d->getHash())."\" target=\"_blank\" title=\"Visualizar\" title=\"Visualizar\"><i class=\"fas fa-file-pdf\"></i></a></td>";
+                                                                echo "<td><a href=\"javascript:;\" title=\"Rejeitar Documento\" title=\"Rejeitar Documento\" documentId=\"" . $d->getId() . "\" class=\"reject\"><i class=\"fas fa-ban text-danger\"></i></a></td>";
+                                                                echo "<td><a href=\"".base_url("show-document/".$d->getHash())."\" target=\"_blank\" title=\"Visualizar\" title=\"Visualizar\"><i class=\"fas fa-file-pdf text-info\"></i></a></td>";
                                                             echo "</tr>";
                                                         }
                                                         ?>
@@ -242,6 +245,65 @@ if (isset($id)) {
                             createAlert('Lamento !', "É preciso selecionar ao menos um documento para continuar", 'error');
                         }
                     });
+
+                    $(".reject").on("click", function(){
+                        var documentId = $(this).attr("documentId");
+                        Swal.fire({
+                            title: "Atenção!",
+                            html: "Você está prestes a rejeitar este documento.<br>" +
+                                "O usuário que realizou o cadastro será notificado e poderá realizar os ajustes necessários para futura pubicação.<br><br>" + 
+                                "<span class=\"text-danger\">Uma vez rejeitado,será necessário que o autor acesse a área de documentos, edite as informações necessárias e submeta o documento novamente para homologação.<br></span><br><br>Caso deseje continuar, informe o motivo da recusa e clique em \"Confirmar\"",
+                            icon: "warning",
+                            input: 'text',
+                            width: 800,
+                            inputAttributes: {
+                                autocapitalize: 'off',
+                                autocorrect: 'off'
+                            },
+                            showCancelButton: true,
+                            confirmButtonText: "Confirmar",
+                            cancelButtonText: "Cancelar",
+                            reverseButtons: false,
+                            customClass: {
+                                confirmButton: "btn font-weight-bold btn-light-info",
+                                cancelButton: "btn font-weight-bold btn-light"
+                            },
+                            preConfirm: (reason) => {
+                                if (reason.length < 5) {
+                                    createAlert('Lamento !', "É preciso informar o motivo da recusa deste documento.", 'error');
+                                }
+                                return reason;
+                            },
+                        }).then(function (result) {
+                            if (result.isConfirmed) {
+                                reason = result.value;
+                                createLoad('Processando...');
+                                $.ajax({
+                                    url: appBaseUrl + 'ajax/remoteUtil',
+                                    type: 'POST',
+                                    data: { _action: "rejectDocument", reason: reason, documentId: documentId },
+                                    dataType: 'json',
+                                    success: function (response) {
+                                        if(response.status){
+                                            createAlertFormTop("Documento marcado como rejeitado.");
+                                            setTimeout(function() {
+                                                $("#document_" + documentId).remove();
+                                            }, 1000);
+                                        }else{
+                                            createAlert('Lamento !', response.message, 'error');
+                                        }                     
+                                    },
+                                    error: function (err) {
+                                        createAlert('Lamento !','Algo não saiu como esperado.', 'error');
+                                    }
+                                }).always(function() {
+                                    $.unblockUI();
+                                });
+                            }
+                        });
+                    });
+
+
 
 
                     <?php echo $form->getActionsScript(); ?>

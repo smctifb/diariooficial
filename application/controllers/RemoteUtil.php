@@ -23,6 +23,7 @@ class RemoteUtil extends CI_Controller {
     private $actions_array = array(
         'getUserDepartments',
         'publishEdition',
+        'rejectDocument'
     );
 
     
@@ -57,6 +58,10 @@ class RemoteUtil extends CI_Controller {
 
                                 case 'publishEdition':
                                     $return = $this->publishEdition();
+                                break;   
+
+                                case 'rejectDocument':
+                                    $return = $this->rejectDocument();
                                 break;   
 
                                 default:
@@ -139,5 +144,31 @@ class RemoteUtil extends CI_Controller {
         $editionId = filter_input(INPUT_POST, 'editionId');
         $editionCtrl = new EditionCtrl();
         return (array) $editionCtrl->publishEdition($editionId, filter_input(INPUT_POST, 'password'));
+    }
+
+
+    
+    /**
+     * Marca um documento como rejeitado
+     * 
+     * @return array
+     */
+    private function rejectDocument(){
+        __loadCMS("UserCtrl");
+        __loadCMS("GenericCtrl");
+        $userCtrl = new UserCtrl();
+        $documentCtrl = new GenericCtrl("Document");
+        $statusCtrl = new GenericCtrl("DocumentStatus");
+        $document = $documentCtrl->getObject(filter_input(INPUT_POST, 'documentId'));
+        $documentStatus = new \Entity\DocumentStatus();
+        $documentStatus->setUser($userCtrl->getObject($_SESSION['userId']));
+        $documentStatus->setDocument($document);
+        $documentStatus->setCreatedAt(date("Y-m-d H:i:s"));
+        $documentStatus->setStatus(\Entity\Document::STATUS_REJECTED);
+        $documentStatus->setComment(filter_input(INPUT_POST, 'reason'));
+        $statusCtrl->save($documentStatus);
+        $document->setStatus(\Entity\Document::STATUS_REJECTED);
+        $documentCtrl->save($document);
+        return ['status' => true];
     }
 }

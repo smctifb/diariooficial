@@ -66,7 +66,7 @@ $route['admin/(:any)/(:any)/(:any)/(:num)']['GET'] = 'admin/index/$1/$2/$3';
 $route['delete/(:any)/(:num)']['GET'] = 'admin/delete/$1/$2';
 $route['cancel/(:any)/(:num)']['GET'] = 'admin/cancel/$1/$2';
 $route['export/(:any)']['POST'] = 'Listing/export/$1';
-$route['doc-preview']['POST'] = 'DocPreview/previewUnique';
+$route['doc-preview']['POST'] = 'Site/previewDocumentForm';
 $route['export-form-data/(:any)']['GET'] = 'Export/exportForm/$1';
 
 //Processamento dos Formulários

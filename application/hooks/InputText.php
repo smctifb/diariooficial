@@ -26,13 +26,22 @@ class InputText implements Input {
             $this->input .= '</span>';
         }
         $this->input.= '<script>';
-            $this->input.= 'var editor;';
+           /* $this->input.= 'var editor;';
             $this->input.= 'ClassicEditor.create(document.querySelector(".text-input")).then((e => {';
                 $this->input.= 'editor = e;';
             $this->input.= '})).catch((e => {';
                 $this->input.= 'console.error(e);';
-            $this->input.= '}));';
-        $this->input.= '</script>';
+            $this->input.= '}));';*/
+
+
+            $this->input.= "CKEDITOR.replace('" . $name . "', {
+      extraPlugins: 'colordialog,tableresize',
+      height: 470,
+      removeButtons: 'PasteFromWord'
+    });";
+  
+            $this->input.= '</script>';
+                
     }
 
 

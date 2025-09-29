@@ -73,16 +73,6 @@ Document:
       labelField: name
       returnFields: name
       fillOnStart: false
-    content:
-      name: Conteúdo
-      type: text
-      obsform: Informe o conteúdo deste documento. 
-      grid: false
-      detail: true
-      form: true
-      required: true
-      sizeGrid: col-md-9
-      formStyle: margin-right:10px
     status:
       name: Status
       type: hidden
@@ -113,6 +103,16 @@ Document:
       auto: true
       saveFunction: getActualDate
       listFunction: convertDateSQLToDateBR
+    content:
+      name: Conteúdo
+      type: text
+      obsform: Informe o conteúdo deste documento. 
+      grid: false
+      detail: true
+      form: true
+      required: true
+      sizeGrid: col-md-9
+      formStyle: margin-right:10px
   additionalSingleActions:
     - name: Visualizar PDF
       type: link
@@ -124,9 +124,15 @@ Document:
           valueField: "hash"
           type: "singleElement"
           target: _blank
+  permissions:
+    permission01:
+      localField: createdBy.id
+      sessionVar: userId
+      level: Editor
   controlClass: GenericCtrl
   listFile: listDefault
   formFile: formDefault
+  viewDetail: detailDocument
   showAddButton: true
   showEditButton: true
   showDeleteButton: false

@@ -147,7 +147,7 @@ class PDFGenerator {
      * @return string
      */
     public function getEditionHeader(\Entity\Edition $edition) {
-        $html = '<header style="padding-top: 2mm">';
+        $html = '<header style="padding-top: 2mm;">';
             $html.= '<table width="100%" style="vertical-align: bottom; font-size: 16pt;">';
                 $html.= '<tr>';
                     $html.= '<td width="15%"><img src="' . base_url("/assets/img/logo.png") .'" style="width: 100px"/></td>';
@@ -226,9 +226,9 @@ class PDFGenerator {
 
 
     public function getDocumentContent($document){
-        $html = '<section style="margin-top: 35px; border-bottom: 1px solid black;">';
+        $html = '<section style="margin-top: 50px; border-bottom: 1px solid black;">';
             $html.= '<div style="text-align: center; padding: 15px">';
-                $html.= '<p><strong>' . $document->getDepartment()->getName() . "<br>" . $document->getTitle() . '</strong></p>';
+                $html.= '<p><br><strong>' . $document->getDepartment()->getName() . "<br>" . $document->getTitle() . '</strong></p>';
             $html.= '</div>';
             $html.= '<div style="margin-top: 35px; padding: 15px">';
                 $html.= '<br><br>'. $document->getContent();

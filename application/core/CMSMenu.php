@@ -107,7 +107,6 @@ class CMSMenu {
                         }
                     } else if ($tab == 'Notifications') {
                         if($this->permissionCtrl->getPermissionAreas($links['subItens'], false)) {
-
                             $this->displayNotificationMenu = true;
                         }
                     } else {

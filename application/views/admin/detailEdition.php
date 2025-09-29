@@ -230,7 +230,7 @@ if ($value instanceof $class) {
                                                             echo "<td>" . $d->getDepartment()->getName() . "</td>";
                                                             echo "<td>" . $d->getType()->getName() . "</td>";
                                                             echo "<td>" . $d->getTitle() . "</td>";
-                                                            echo "<td><a href=\"".base_url("show-document/".$d->getHash())."\" target=\"_blank\" title=\"Visualizar\" title=\"Visualizar\"><i class=\"fas fa-file-pdf\"></i></a></td>";
+                                                            echo "<td><a href=\"".base_url("show-document/".$d->getHash())."\" target=\"_blank\" title=\"Visualizar\" title=\"Visualizar\"><i class=\"fas fa-file-pdf text-info\"></i></a></td>";
                                                         echo "</tr>";
                                                     }
                                                 ?>
@@ -285,7 +285,7 @@ $(document).ready(function() {
                         if(response.status){
                             createAlertFormTop("Edição publicada com sucesso.");
                             setTimeout(function() {
-                                //location.href = appBaseUrl + 'admin/Edition/List';
+                                location.href = appBaseUrl + 'admin/Edition/List';
                             }, 1000);
                         }else{
                             createAlert('Lamento !', response.message, 'error');

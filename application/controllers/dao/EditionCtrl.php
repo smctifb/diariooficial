@@ -213,6 +213,10 @@ class EditionCtrl extends GenericCtrl {
     public function publishEdition($editionId, $password){
         __loadCMS("UserCtrl");
         __loadCMS("PDFGenerator");
+
+        //$st = strtotime("Sep 18 21:23:18.675 2025");
+        //echo date("Y-m-d H:i:s", $st);
+
         $return = (object) [];
         $userCtrl = new UserCtrl();
         $generator = new PDFGenerator();
@@ -235,8 +239,8 @@ class EditionCtrl extends GenericCtrl {
                     if($return->status){
                         $return = $this->signEdition($edition, $password);
                         if($return->status){
-                            $edition->setFileHash($return->fileHash);
-                            $edition->setTimestamp($return->timestamp);
+                           // $edition->setFileHash($return->fileHash);
+                           // $edition->setTimestamp($return->timestamp);
                             $this->save($edition);
                             foreach($documents as $d){
                                 $d->setStatus(\Entity\Document::STATUS_PUBLISHED);
@@ -369,6 +373,7 @@ class EditionCtrl extends GenericCtrl {
         try {  
             $certificatePath =  __DIR__ . '/../../../uploads/certificates/' . $edition->getPublishedBy()->getId() . '/' . $edition->getPublishedBy()->getCertificate();
             $originalPdf =  __DIR__ . '/../../../uploads/editions/' . $edition->getId() . '/' . $edition->getHash() . '.pdf';
+            $tempPdf =  __DIR__ . '/../../../uploads/editions/' . $edition->getId() . '/temp_signed_' . $edition->getHash() . '.pdf';
             $signedPdf =  __DIR__ . '/../../../uploads/editions/' . $edition->getId() . '/signed_' . $edition->getHash() . '.pdf';
             $info = [
                 'Name' => 'Prefeitura Municipal de Francisco Beltrão',
@@ -411,14 +416,19 @@ class EditionCtrl extends GenericCtrl {
                     $pdf->AddPage('P', [$size['width'], $size['height']]);
                     $pdf->useTemplate($tplId);
                 }
-                $pdf->Output($signedPdf, 'F');
+                $pdf->Output($tempPdf, 'F');
                 @unlink($certFile);
                 @unlink($keyFile);
-                $hashFile = hash_file('sha256', $signedPdf);
-           //     $result = $integration->generateTimeStampHash($hashFile);
-                $result = $integration->signRequestFile($signedPdf, $hashFile);
+                $result = $integration->stampDocument($tempPdf);
                 if($result->status){
-                    $result = ["status" => true, "fileHash" => $hashFile, "timestamp"=> $result->timestamp];
+                    $conversion = file_put_contents($signedPdf, base64_decode($result->base64));
+                    if($conversion !== false){
+                        @unlink($tempPdf);
+                        @unlink($originalPdf);
+                        $result = ["status" => true];
+                    } else {
+                        $result = ["status" => false, "message" => "Não foi possível converter o retorno ninario em arquivo PDF"];
+                    }
                 }
             }
         } catch (Exception $e){
