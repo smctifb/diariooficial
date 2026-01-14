@@ -4,6 +4,8 @@ use setasign\Fpdi\Tcpdf\Fpdi;
 
 require_once APPPATH . "controllers/dao/GenericCtrl.php";
 
+require_once APPPATH . "../vendor/beberlei/doctrineextensions/src/Query/Mysql/Replace.php";
+
 /**
  * Classe para controle das permissões de acesso
  *  

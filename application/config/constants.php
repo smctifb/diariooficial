@@ -99,19 +99,20 @@ defined('REDIS_PASSWORD') OR define('REDIS_PASSWORD', 'BRBdet47626');
 defined('REDIS_HOST') OR define('REDIS_HOST', 'tcp://200.150.197.95:6379');
 
 
-/*
+
 defined('DB_USERNAME') OR define('DB_USERNAME', 'root');
 defined('DB_PASSWORD') OR define('DB_PASSWORD', 'HPLevx26297');
 defined('DB_HOST') OR define('DB_HOST', '200.229.76.5');
 defined('DB_NAME') OR define('DB_NAME', 'diariooficial');
-*/
 
 
+
+/*
 defined('DB_USERNAME') OR define('DB_USERNAME', 'imaxis_diariof');
 defined('DB_PASSWORD') OR define('DB_PASSWORD', 'diariof_dtk398!');
 defined('DB_HOST') OR define('DB_HOST', 'server1.pureteserver.com');
 defined('DB_NAME') OR define('DB_NAME', 'imaxis_diariof');
-
+*/
 
 defined('HASHID_KEY') OR define('HASHID_KEY', 'K5f4L');
 defined('DB_DRIVER') OR define('DB_DRIVER', 'mysqli');
