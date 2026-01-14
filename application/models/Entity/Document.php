@@ -99,6 +99,11 @@ class Document implements \Model
      * @Column(type="string", length=255, name="hash")
      */
     private $hash;
+
+    /**
+     * @Column(type="string", name="content_type")
+     */
+    private $contentType;
     
 
     public const STATUS_DRAFT               = "RN"; 
@@ -107,6 +112,9 @@ class Document implements \Model
     public const STATUS_REJECTED            = "RJ";
     public const STATUS_WAITING_PUBLICATION = "AP";
     public const STATUS_PUBLISHED           = "PB";
+
+    public const CONTENT_TYPE_FILE          = "FILE";  
+    public const CONTENT_TYPE_HTML          = "HTML"; 
 
 
     public function __toArray() {
@@ -120,6 +128,7 @@ class Document implements \Model
             'publicationDate' => !is_null($this->publicationDate) ? $this->publicationDate->format('Y-m-d H:i:s') : "",
             'file' => $this->file,
             'views' => $this->views,
+            'contentType' => $this->contentType,
             'signedBy' => !is_null($this->signedBy) ? $this->signedBy->__toArray() : "",
             'createdBy' => !is_null($this->createdBy) ? $this->createdBy->__toArray() : "",
             'type' => !is_null($this->type) ? $this->type->__toArray() : "",
@@ -223,6 +232,25 @@ class Document implements \Model
      */
     public function setContent($content) {
         $this->content = $content;
+    }
+
+
+    /**
+     * Retorna o valor de contentType
+     *
+     * @return mixed
+     */
+    public function getContentType() {
+        return $this->contentType;
+    }
+    
+    /**
+     * Seta o valor de contentType
+     *
+     * @param mixed $contentType 
+     */
+    public function setContentType($contentType) {
+        $this->contentType = $contentType;
     }
 
 
@@ -361,6 +389,26 @@ class Document implements \Model
     */
     public function setHash( $hash) {
         $this->hash =  $hash;
+    }
+
+    
+
+    /**
+    * Retorna o valor de file
+    *
+    * @return mixed
+    */
+    public function getFile() {
+        return $this->file;
+    }
+
+    /**
+    * Seta o valor de file
+    *
+    * @param mixed $file 
+    */
+    public function setFile( $file) {
+        $this->file =  $file;
     }
 
 

@@ -297,7 +297,7 @@ class Admin extends CI_Controller {
                 $userCtrl = new UserCtrl();
                 $model = $daoCtrl->getObject($id);
                 if($_local == "Document"){
-                    if($model->getStatus() == "RN" || $model->getStatus() == "RJ"){
+                    if($model->getStatus() == "RN" || $model->getStatus() == "RJ" || $model->getStatus() == "AH"){
                         $model->setStatus(\Entity\Document::STATUS_CANCELED);
                         $daoCtrl->save($model);
 

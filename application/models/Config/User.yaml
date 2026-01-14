@@ -44,28 +44,13 @@ User:
       ignoreOnUpdate: true
       updateFunction: cript
       saveFunction: cript
-      formFunction: deCript  
+      formFunction: deCript
       formGroup: Dados do Usuário
-#    canEdit:
-#      name: Editor
-#      type: checkbox
-#      form: true
-#      grid: true
-#      search: false
-#      listFunction: getBoolean
-#      formGroup: Dados do Usuário
-#      obsform: Marque essa opção para permitir que o usuário possa cadastrar e alterar documentos.
-#      renderGrid: '<span style="width: 100% !important" class="text-left">{{canEdit|getBoolean}}</span>'
-#    canPublish:
-#      name: Publicador
-#      type: checkbox
-#      form: true
-#      grid: true
-#      search: false
-#      listFunction: getBoolean
-#      formGroup: Dados do Usuário
-#      obsform: Marque essa opção para permitir que o usuário possa publicar edições.
-#      renderGrid: '<span style="width: 100% !important" class="text-left">{{canEdit|getBoolean}}</span>'
+    profile:
+      name: Nível
+      type: string
+      grid: true
+      renderGrid: '<span><div class="d-flex align-items-center"><div><div class="text-dark-75 font-weight-bolder font-size-sm mb-0">{{profile.level|getStringAccessLevel}}</div></div></div></span>'
     blocked:
       name: Bloquear Acesso
       type: checkbox

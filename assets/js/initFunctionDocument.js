@@ -1,7 +1,7 @@
 $(document).ready(function() {
     $("#department").html("");
     var actualStatus = $("#status").val();
-    if(actualStatus == "RJ" || actualStatus == "RN" || actualStatus == "CN" || actualStatus == "" || actualStatus == undefined){
+    if(($("#_userLevel").val() == "Administrator" && (actualStatus == "AH" || actualStatus == "AP")) || actualStatus == "RJ" || actualStatus == "RN" || actualStatus == "CN" || actualStatus == "" || actualStatus == undefined){
         $.ajax({
             url: appBaseUrl + "ajax/remoteUtil",
             dataType: "json",
@@ -15,7 +15,7 @@ $(document).ready(function() {
                     $("#department").append("<option value=\"\" selected>Selecione</option>");
                 }
                 result.items.forEach(function(obj){
-                    $("#department").append("<option value=\"" + obj.id + "\" " + (obj.selected ? "selected" : "") + ">" + obj.name + "</option>");
+                    $("#department").append("<option value=\"" + obj.id + "\" " + (obj.selected ? "selected" : "") + ">" + obj.name + " (" + (obj.power == "E" ? "Poder Executivo" : "Poder Legislativo")+ ")</option>");
                 })
             }
         }).fail(function (){
@@ -27,6 +27,11 @@ $(document).ready(function() {
         $("#btSalve").parent().append("<button type=\"button\" id=\"btConfirm\" class=\"btn btn-light-info font-weight-bold mr-5\"><i class=\"fas fa-file-export\"></i> Enviar Para Homologação</button>");
         $("#btSalve").parent().append("<input type=\"hidden\" id=\"status_new\" name=\"status_new\"/>");
         $("#btSalve").parent().append("<input type=\"hidden\" id=\"content_new\" name=\"content_new\"/>");
+        $("#btSalve").parent().append("<input type=\"hidden\" id=\"_no_redirect\" name=\"_no_redirect\"/>");
+        $("#btSalve").parent().append("<input type=\"hidden\" id=\"status_old\" name=\"status_old\" value=\"" + actualStatus + "\"/>");
+        if($("#_userLevel").val() == "Administrator" && (actualStatus == "AH" || actualStatus == "AP")){
+            $("#btSalve").parent().append("<button type=\"button\" id=\"btSimpleSave\" class=\"btn btn-light-primary font-weight-bold mr-5\"><i class=\"fas fa-save\"></i> Salvar</button>");
+        }
         $("#btSalve").remove();
         $("#btCancel").addClass("float-left mt-5");
         $("#btPreview").click(function(){
@@ -38,14 +43,22 @@ $(document).ready(function() {
         $("#btConfirm").click(function(){
             confirmSaveToApproval();
         });
-
+        $("#btSimpleSave").click(function(){
+            confirmSimpleSave();
+        });
+        if($("#_id").val() != "0"){
+            $("#file").rules("remove");
+            $("#file").attr("required", false);
+        }
 
 
         function showDocumentPreview(){
             var message = null;
+            var content = tinymce.get('content').getContent();
+            content = content.replaceAll('"', '\\chr_34\\');
             if($("#title").val() == ""){
                 message = "É preciso informar o título";
-            } else if(editor.getData() == ""){
+            } else if(content == ""){
                 message = "É preciso informar o conteúdo";
             } else if($("#department").val() == ""){
                 message = "É preciso informar o departamento";
@@ -56,7 +69,8 @@ $(document).ready(function() {
                 $("#doc_preview").remove();
                 var html = "<form target=\"blank\" name=\"doc_preview\" id=\"doc_preview\" action=\"" + appBaseUrl + "doc-preview\" method=\"POST\">";
                         html+= "<input type=\"hidden\" name=\"preview_title\" value=\"" + $("#title").val() + "\" />";
-                        html+= "<input type=\"hidden\" name=\"preview_content\" value=\"" + editor.getData() + "\" />";
+                        html+= "<input type=\"hidden\" name=\"preview_content\" value=\"" + content + "\" />";
+                       // html+= "<input type=\"hidden\" name=\"preview_content\" value=\"" + editor.getData() + "\" />";
                         html+= "<input type=\"hidden\" name=\"preview_department\" value=\"" + $("#department").val() + "\" />";
                         html+= "<input type=\"hidden\" name=\"preview_subtype\" value=\"" + $("#subType").val() + "\" />";
                     html+= "</form>";
@@ -94,8 +108,11 @@ $(document).ready(function() {
                 }
             }).then(function (result) {
                 if (result.value) {
+                    var content = tinymce.get('content').getContent();
+                    content = content.replaceAll('"', '\\chr_34\\');
                     $("#status_new").val("RN");
-                    $("#content_new").val(editor.getData());
+                    $("#content_new").val(content);
+                    $("#_no_redirect").val("false");
                     $("#formDefault").submit();
                 }
             });
@@ -117,8 +134,36 @@ $(document).ready(function() {
                 }
             }).then(function (result) {
                 if (result.value) {
-                    $("#content_new").val(editor.getData());
+                    var content = tinymce.get('content').getContent();
+                    content = content.replaceAll('"', '\\chr_34\\');
+                    $("#content_new").val(content);
                     $("#status_new").val("AH");
+                    $("#_no_redirect").val("false");
+                    $("#formDefault").submit();
+                }
+            });
+        }
+
+         function confirmSimpleSave(){
+            Swal.fire({
+                title: "Confirmação!",
+                html: "Você está prestes a salvar este documento.<br>Os dados informados sobrescreverão os dados anteriores.",
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonText: "Confirmar",
+                cancelButtonText: "Cancelar",
+                reverseButtons: false,
+                customClass: {
+                    confirmButton: "btn font-weight-bold btn-light-info",
+                    cancelButton: "btn font-weight-bold btn-light"
+                }
+            }).then(function (result) {
+                if (result.value) {
+                    var content = tinymce.get('content').getContent();
+                    content = content.replaceAll('"', '\\chr_34\\');
+                    $("#content_new").val(content);
+                    $("#status_new").val(actualStatus);
+                    $("#_no_redirect").val("true");
                     $("#formDefault").submit();
                 }
             });

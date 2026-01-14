@@ -6,6 +6,7 @@
  * @link    http://wildlyinaccurate.com/integrating-doctrine-2-with-codeigniter-2
  */
 
+
 define('APPPATH', dirname(__FILE__) . '/');
 define('BASEPATH', APPPATH . '/../system/');
 define('FCPATH', APPPATH . '/../');
@@ -30,5 +31,6 @@ $helperSet = new \Symfony\Component\Console\Helper\HelperSet(array(
     'db' => new \Doctrine\DBAL\Tools\Console\Helper\ConnectionHelper($em->getConnection()),
     'em' => new \Doctrine\ORM\Tools\Console\Helper\EntityManagerHelper($em)
 ));
+
 
 \Doctrine\ORM\Tools\Console\ConsoleRunner::run($helperSet);

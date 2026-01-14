@@ -28,12 +28,18 @@ class DocType implements \Model
      * @Column(type="datetime", name="created_at")
      */
     private $createdAt;
+
+    /**
+     * @Column(type="integer", name="position")
+     */
+    private $order;
     
 
     public function __toArray() {
         return [
             'id' => $this->id,
             'name' => $this->name,
+            'order' => $this->order,
             'createdAt' => $this->createdAt->format('Y-m-d H:i:s'),
         ];
     }
@@ -73,6 +79,15 @@ class DocType implements \Model
 
     public function setCreatedAt($createdAt) {
         $this->createdAt = new \DateTime($createdAt);
+    }
+
+
+    public function getOrder(){
+        return $this->order;
+    }
+
+    public function setOrder($order) {
+        $this->order = $order;
     }
 
 }

@@ -1,10 +1,10 @@
 <base href="<?php echo base_url()?>">
 <meta charset="utf-8" />
-<title> CRONOS </title>
+<title> DOM-FB </title>
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
 <meta content="SMCTI - FB" name="author"/>
 <meta content="CRONOS" name="description"/>
-<meta name="keywords" content="CRONOS">
+<meta name="keywords" content="DOM-FB">
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700" />
 <link rel="stylesheet" type="text/css" href="<?php echo base_url('assets/css/plugins/fullcalendar.bundle.css?v='.CSS_PLUGINS_VERSION.'') ?>" />

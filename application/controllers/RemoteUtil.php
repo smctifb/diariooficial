@@ -117,6 +117,7 @@ class RemoteUtil extends CI_Controller {
             foreach($userDepartmentCtrl->getObjectByField("userId", $this->session->userId) as $ud){ 
                 $arrayReturn[] = array("id" => $ud->getDepartment()->getId(), 
                                         "name" => $ud->getDepartment()->getName(),
+                                        "power" => $ud->getDepartment()->getPower(),
                                         "selected" => $ud->getDepartment()->getId() == $departmentId);
             }
             $return = array(
@@ -156,7 +157,9 @@ class RemoteUtil extends CI_Controller {
     private function rejectDocument(){
         __loadCMS("UserCtrl");
         __loadCMS("GenericCtrl");
+        __loadCMS("EditionCtrl");
         $userCtrl = new UserCtrl();
+        $editionCtrl = new EditionCtrl();
         $documentCtrl = new GenericCtrl("Document");
         $statusCtrl = new GenericCtrl("DocumentStatus");
         $document = $documentCtrl->getObject(filter_input(INPUT_POST, 'documentId'));
@@ -169,6 +172,9 @@ class RemoteUtil extends CI_Controller {
         $statusCtrl->save($documentStatus);
         $document->setStatus(\Entity\Document::STATUS_REJECTED);
         $documentCtrl->save($document);
+        if(filter_input(INPUT_POST, 'editionId') != "0"){
+            $editionCtrl->removeDocumentFromEdition(filter_input(INPUT_POST, 'editionId'), filter_input(INPUT_POST, 'documentId'));
+        }
         return ['status' => true];
     }
 }

@@ -39,12 +39,18 @@ class Department implements \Model
      */
     private $updatedAt;
 
+    /**
+     * @Column(type="string", name="power")
+     */
+    private $power;
+
 
     public function __toArray() {
         return [
             'id' => $this->id,
             'name' => $this->name,
             'description' => $this->description,
+            'power' => $this->power,
             'createdAt' => $this->createdAt->format('Y-m-d'),
             'updatedAt' => $this->updatedAt != null ? $this->updatedAt->format('Y-m-d') : '',
         ];
@@ -55,7 +61,7 @@ class Department implements \Model
     public function __toArrayRemoteSelect(): array {
         return [
             'id' => $this->id,
-            'field01' => $this->name,
+            'field01' => $this->name . " (".($this->power == "E" ? "Poder Executivo" : "Poder Legislativo").")",
             'field02' => summarizeText($this->description, 50)
         ];
     }
@@ -99,4 +105,13 @@ class Department implements \Model
     public function setUpdatedAt($updatedAt){
         $this->updatedAt = new \DateTime($updatedAt);
     }
+
+    public function getPower(){
+        return $this->power;
+    }
+
+    public function setPower($power){
+        $this->power = $power;
+    }
+
 }

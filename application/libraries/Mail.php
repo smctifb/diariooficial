@@ -15,7 +15,7 @@ class Mail {
     public function __construct() {
         
         $this->mailer = new PHPMailer();
-        //$this->mailer->SMTPDebug = 4;
+        $this->mailer->SMTPDebug = 4;
         $this->mailer->CharSet = "UTF-8";
         $this->mailer->SMTPOptions = array(
             'ssl' => array(
@@ -30,11 +30,11 @@ class Mail {
         $this->mailer->Username = MAIL_USERNAME;
         $this->mailer->Password = MAIL_PASSWORD;
         $this->mailer->SMTPSecure = '';
-        $this->mailer->From = 'noreply@sigarp.com.br';
-        $this->mailer->FromName = 'SIGARP';
+        $this->mailer->From = 'tecnologiaeinovacao@franciscobeltrao.pr.gov.br';
+        $this->mailer->FromName = 'DOM-FB';
         $this->mailer->WordWrap = 50;
         //$this->mailer->Port = 25;
-        $this->mailer->Port = 587;
+        $this->mailer->Port = 465;
         $this->mailer->IsHTML(true);
     }
 

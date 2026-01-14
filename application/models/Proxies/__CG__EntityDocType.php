@@ -66,10 +66,10 @@ class DocType extends \Entity\DocType implements \Doctrine\ORM\Proxy\Proxy
     public function __sleep()
     {
         if ($this->__isInitialized__) {
-            return ['__isInitialized__', '' . "\0" . 'Entity\\DocType' . "\0" . 'id', '' . "\0" . 'Entity\\DocType' . "\0" . 'name', '' . "\0" . 'Entity\\DocType' . "\0" . 'createdAt'];
+            return ['__isInitialized__', '' . "\0" . 'Entity\\DocType' . "\0" . 'id', '' . "\0" . 'Entity\\DocType' . "\0" . 'name', '' . "\0" . 'Entity\\DocType' . "\0" . 'createdAt', '' . "\0" . 'Entity\\DocType' . "\0" . 'order'];
         }
 
-        return ['__isInitialized__', '' . "\0" . 'Entity\\DocType' . "\0" . 'id', '' . "\0" . 'Entity\\DocType' . "\0" . 'name', '' . "\0" . 'Entity\\DocType' . "\0" . 'createdAt'];
+        return ['__isInitialized__', '' . "\0" . 'Entity\\DocType' . "\0" . 'id', '' . "\0" . 'Entity\\DocType' . "\0" . 'name', '' . "\0" . 'Entity\\DocType' . "\0" . 'createdAt', '' . "\0" . 'Entity\\DocType' . "\0" . 'order'];
     }
 
     /**
@@ -266,6 +266,28 @@ class DocType extends \Entity\DocType implements \Doctrine\ORM\Proxy\Proxy
         $this->__initializer__ && $this->__initializer__->__invoke($this, 'setCreatedAt', [$createdAt]);
 
         return parent::setCreatedAt($createdAt);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function getOrder()
+    {
+
+        $this->__initializer__ && $this->__initializer__->__invoke($this, 'getOrder', []);
+
+        return parent::getOrder();
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function setOrder($order)
+    {
+
+        $this->__initializer__ && $this->__initializer__->__invoke($this, 'setOrder', [$order]);
+
+        return parent::setOrder($order);
     }
 
 }

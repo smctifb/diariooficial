@@ -141,3 +141,14 @@ ERROR - 2025-09-29 16:55:50 --> 404 Page Not Found:  - http://localhost/diarioof
 ERROR - 2025-09-29 16:56:53 --> 404 Page Not Found:  - http://localhost/diariooficial/assets/site/js/plugins/bootstrap-datepicker.pt-BR.min.js?v=0.0.10
 ERROR - 2025-09-29 16:56:53 --> 404 Page Not Found:  - http://localhost/diariooficial/assets/site/js/plugins/bootstrap-datepicker.pt-BR.min.js?v=0.0.10
 ERROR - 2025-09-29 16:58:59 --> 404 Page Not Found:  - http://localhost/diariooficial/assets/media/favicon-dark.png
+ERROR - 2025-09-29 20:02:41 --> 404 Page Not Found:  - http://localhost/diariooficial/assets/site/js/plugins/bootstrap-datepicker.pt-BR.min.js?v=0.0.10
+ERROR - 2025-09-29 20:03:47 --> 404 Page Not Found:  - http://localhost/diariooficial/assets/media/favicon-dark.png
+ERROR - 2025-09-29 20:03:53 --> 404 Page Not Found:  - http://localhost/diariooficial/assets/media/favicon-dark.png
+ERROR - 2025-09-29 20:05:00 --> 404 Page Not Found:  - http://localhost/diariooficial/assets/media/favicon-dark.png
+ERROR - 2025-09-29 20:05:43 --> 404 Page Not Found:  - http://localhost/diariooficial/assets/media/favicon-dark.png
+ERROR - 2025-09-29 20:08:14 --> 404 Page Not Found:  - http://localhost/diariooficial/assets/media/favicon-dark.png
+ERROR - 2025-09-29 20:10:06 --> 404 Page Not Found:  - http://localhost/diariooficial/assets/media/favicon-dark.png
+ERROR - 2025-09-29 21:05:57 --> 404 Page Not Found:  - http://localhost/diariooficial/assets/media/favicon-dark.png
+ERROR - 2025-09-29 21:09:41 --> 404 Page Not Found:  - http://localhost/diariooficial/assets/media/favicon-dark.png
+ERROR - 2025-09-29 21:10:44 --> 404 Page Not Found:  - http://localhost/diariooficial/assets/media/favicon-dark.png
+ERROR - 2025-09-29 21:14:31 --> 404 Page Not Found:  - http://localhost/diariooficial/assets/media/favicon-dark.png

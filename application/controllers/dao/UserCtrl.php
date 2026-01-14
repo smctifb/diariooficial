@@ -242,16 +242,16 @@ class UserCtrl extends GenericCtrl {
     }
 
 
+
     public function updateCertificate($files, $userId, $password){
         $return = [];
         try {
             __loadCMS("FileUpload");
             $user = $this->getObject($userId);
             $fileUpload = new FileUpload();
-            $extension = pathinfo($files['certificate']['name'], PATHINFO_EXTENSION);
-            $filename = $this->tripleDES->encryptWithoutFaseTwo(str_replace($extension, "", $files['certificate']['name'])) . $extension;
-            $status = $fileUpload->upload($_FILES['certificate']['tmp_name'], "certificates", $userId, $filename);
-            
+            $extension = substr($files['certificateFile']['name'], strrpos($files['certificateFile']['name'], '.') + 1); //pathinfo($files['certificateFile']['name'], PATHINFO_EXTENSION);
+            $filename = $this->tripleDES->encryptWithoutFaseTwo(str_replace($extension, "", $files['certificateFile']['name'])) . "." . $extension;
+            $status = $fileUpload->upload($_FILES['certificateFile']['tmp_name'], "certificates", $userId, $filename);
             $worked = openssl_pkcs12_read(file_get_contents(__DIR__.'/../../../uploads/certificates/' . $user->getId() . '/' . $filename), $data, $password);
             if ($worked) {
                 @file_put_contents(__DIR__.'/../../../uploads/certificates/' . $user->getId() . '/privatekey.pem', $data);
@@ -259,9 +259,9 @@ class UserCtrl extends GenericCtrl {
                 $keyData = openssl_pkey_get_details($publicKey);
                 file_put_contents(__DIR__.'/../../../uploads/certificates/' . $user->getId() . '/publickey.pem', $keyData['key']);
                 $certPriv = openssl_x509_parse(openssl_x509_read($data['cert']));
-                $expirationDate = date('Y-m-d', $certPriv['validFrom_time_t']);
+                $expirationDate = date('Y-m-d', $certPriv['validTo_time_t']);
                 if(date('Y-m-d') > $expirationDate) {
-                    $return = ["status" => false, "message" => "O certificado informado venceu em ." . convertDateSQLtoDateBR($expirationDate)];    
+                    $return = ["status" => false, "message" => "O certificado informado venceu em " . convertDateSQLtoDateBR($expirationDate)];    
                 } else {
                     $user->setCertificate($filename);
                     $user->setCertificateExpiration($expirationDate);

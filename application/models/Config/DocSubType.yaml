@@ -17,16 +17,6 @@ DocSubType:
       form: true 
       gridWidth: 350
       renderGrid: '<b>{{name}}</b>'
-#    annuallyReset:
-#      name: Resetar Contador 
-#      type: checkbox
-#      form: true
-#      grid: true
-#      search: false
-#      listFunction: getBoolean
-#      formGroup: Dados do Usuário
-#      obsform: Marque essa opção para reiniciar a numeração dos documentos nas mudanças de ano.
-#      renderGrid: '<span style="width: 100% !important" class="text-left">{{annuallyReset|getBoolean}}</span>'
     type:
       name: Tipo de Documento
       type: subselect
@@ -40,7 +30,18 @@ DocSubType:
       relationField: id
       labelField: name
       search: true
-      sizeGrid: col-md-6
+      sizeGrid: col-md-3
+    order:
+      name: Ordem
+      type: number
+      obsform: Informe a ordem de exibição
+      grid: true
+      form: true
+      required: true
+      detail: true
+      search: true
+      gridWidth: 50
+      min: 1
     createdAt:
       name: Cadastro
       type: date
@@ -57,4 +58,4 @@ DocSubType:
   showDeleteButton: true
   showDetailButton: true
   resultByPage: 50
-  orderBy: x.name
+  orderBy: x.order

@@ -3,10 +3,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <title><?php echo  $siteTitle;?></title>
 <meta content="CRONOS" name="description"/>
-<meta name="keywords" content="CRONOS">
+<meta name="keywords" content="DOM-FB">
 <meta name="robots" content="index, follow">
 <meta content="Sollos" name="author"/>
-<meta property="og:title" content="CRONOS | <?php echo  $siteTitle;?>">
+<meta property="og:title" content="DOM-FB | <?php echo  $siteTitle;?>">
 <meta property="og:type" content="website">
 <meta property="og:url" content="<?php echo base_url()?>">
 <meta name="theme-color" content="#086a88">
@@ -29,6 +29,7 @@
 
 <link href="<?php echo base_url('assets/site/css/select2.min.css?v='.CSS_PLUGINS_VERSION) ?>" rel="stylesheet" />
 <link href="<?php echo base_url('assets/site/css/select2-bootstrap4.min.css?v='.CSS_PLUGINS_VERSION) ?>" rel="stylesheet" />
+<link href="<?php echo base_url('assets/css/plugins/plugins.bundle.css') ?>" rel="stylesheet" />
 
 <script src="https://www.google.com/recaptcha/api.js" async defer></script>
 

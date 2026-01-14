@@ -114,6 +114,7 @@ if (isset($id)) {
                                                             <th>Título</th>
                                                             <th></th>
                                                             <th></th>
+                                                            <th></th>
                                                         </tr>
                                                     </thead>
                                                     <tbody>
@@ -121,10 +122,11 @@ if (isset($id)) {
                                                         foreach($documentsWaiting as $d){
                                                             echo "<tr id=\"document_" . $d->getId(). "\">";
                                                                 echo "<td><input name=\"document[]\" type=\"checkbox\" class=\"checkbox document\" value=\"" . $d->getId() . "\"/></td>";
-                                                                echo "<td>" . $d->getDepartment()->getName() . "</td>";
-                                                                echo "<td>" . $d->getType()->getName() . "</td>";
+                                                                echo "<td>" . $d->getDepartment()->getName() . "<br><em class=\"text-muted\">Autor: " . $d->getCreatedBy()->getPerson()->getName(). "<br>Criado em ". $d->getCreatedAt()->format("d/m/Y H:i")."</em></td>";
+                                                                echo "<td>" . $d->getType()->getName() . "<br><em class=\"text-muted\">" . ($d->getDepartment()->getPower() == "E" ? "Poder Executivo" : "Poder Legislativo"). "</em></td>";
                                                                 echo "<td>" . $d->getTitle() . "</td>";
                                                                 echo "<td><a href=\"javascript:;\" title=\"Rejeitar Documento\" title=\"Rejeitar Documento\" documentId=\"" . $d->getId() . "\" class=\"reject\"><i class=\"fas fa-ban text-danger\"></i></a></td>";
+                                                                echo "<td><a href=\"".base_url("admin/Document/Form/".$d->getId())."\" target=\"_blank\" title=\"Editar\" title=\"Editar\"><i class=\"fas fa-edit text-primary\"></i></a></td>";
                                                                 echo "<td><a href=\"".base_url("show-document/".$d->getHash())."\" target=\"_blank\" title=\"Visualizar\" title=\"Visualizar\"><i class=\"fas fa-file-pdf text-info\"></i></a></td>";
                                                             echo "</tr>";
                                                         }
@@ -132,10 +134,11 @@ if (isset($id)) {
                                                         foreach($relDocuments as $d){
                                                             echo "<tr id=\"document_" . $d->getId(). "\">";
                                                                 echo "<td><input name=\"document[]\" type=\"checkbox\" class=\"checkbox document\" value=\"" . $d->getId() . "\" checked/></td>";
-                                                                echo "<td>" . $d->getDepartment()->getName() . "</td>";
-                                                                echo "<td>" . $d->getType()->getName() . "</td>";
+                                                                echo "<td>" . $d->getDepartment()->getName() . "<br><em class=\"text-muted\">Autor: " . $d->getCreatedBy()->getPerson()->getName(). "<br>Criado em ". $d->getCreatedAt()->format("d/m/Y H:i")."</em></td>";
+                                                                echo "<td>" . $d->getType()->getName() . "<br><em class=\"text-muted\">" . ($d->getDepartment()->getPower() == "E" ? "Poder Executivo" : "Poder Legislativo"). "</em></td>";
                                                                 echo "<td>" . $d->getTitle() . "</td>";
                                                                 echo "<td><a href=\"javascript:;\" title=\"Rejeitar Documento\" title=\"Rejeitar Documento\" documentId=\"" . $d->getId() . "\" class=\"reject\"><i class=\"fas fa-ban text-danger\"></i></a></td>";
+                                                                echo "<td><a href=\"".base_url("admin/Document/Form/".$d->getId())."\" target=\"_blank\" title=\"Editar\" title=\"Editar\"><i class=\"fas fa-edit text-primary\"></i></a></td>";
                                                                 echo "<td><a href=\"".base_url("show-document/".$d->getHash())."\" target=\"_blank\" title=\"Visualizar\" title=\"Visualizar\"><i class=\"fas fa-file-pdf text-info\"></i></a></td>";
                                                             echo "</tr>";
                                                         }
@@ -248,6 +251,7 @@ if (isset($id)) {
 
                     $(".reject").on("click", function(){
                         var documentId = $(this).attr("documentId");
+                        var editionId = $("#_id").val();
                         Swal.fire({
                             title: "Atenção!",
                             html: "Você está prestes a rejeitar este documento.<br>" +
@@ -281,7 +285,7 @@ if (isset($id)) {
                                 $.ajax({
                                     url: appBaseUrl + 'ajax/remoteUtil',
                                     type: 'POST',
-                                    data: { _action: "rejectDocument", reason: reason, documentId: documentId },
+                                    data: { _action: "rejectDocument", reason: reason, documentId: documentId, editionId: editionId },
                                     dataType: 'json',
                                     success: function (response) {
                                         if(response.status){

@@ -463,8 +463,8 @@ class CMSFunctions {
 
      function getLevelProfile($level) {
         $levelsMap = [
-            'Administrator' => 'Administradores',
-            'Editor' => 'Editores',
+            'Administrator' => 'Administradores/Editores',
+            'Autor' => 'Autores',
         ];
     
         return isset($levelsMap[$level]) ? $levelsMap[$level] : 'Tipo Desconhecido';

@@ -127,7 +127,7 @@ $tab = $_GET['tab'] ?? "";
                                     <a class="navi-link py-4 nav-success nav-category <?php echo $tab == "certificates" ? "active" : "" ?>" data-toggle="tab" href="#tab_4">
                                         <span class="navi-icon mr-2">
                                             <span class="svg-icon">
-                                                <i class="fad fa-tags"></i>
+                                                <i class="fad fa-certificate"></i>
                                             </span>
                                         </span>
                                         <span class="navi-text font-size-lg">Certificado</span>
@@ -425,7 +425,27 @@ $tab = $_GET['tab'] ?? "";
                 </div>
                 
                 <div class="card card-custom tab-pane fade <?php echo $tab == "certificate" ? "active show" : "" ?>" id="tab_4" role="tabpanel">
-                    <div class="card-header py-3">
+                    <?php 
+                        if($user->getCertificateExpiration() != null){
+                            if($user->getCertificateExpiration() >= new DateTime()){
+                                echo '<div class="alert alert-success font-size-sm">';
+                                echo  '   Seu certificado digital é válido até <strong> ' . $user->getCertificateExpiration()->format("d/m/Y") . '</strong><br>';
+                                echo '   <em>Caso necessário, utilize o formulário abaixo para atualizá-lo.</em>';
+                                echo '</div>';
+                            } else {
+                                echo '<div class="alert alert-danger  font-size-sm">';
+                                echo  '   Seu certificado digital venceu em <strong> ' . $user->getCertificateExpiration()->format("d/m/Y") . '</strong><br>';
+                                echo '   <em>Utilize o formulário abaixo para atualizá-lo.</em>';
+                                echo '</div>';
+                            }  
+                        } else {
+                            echo '<div class="alert alert-warning  font-size-sm">';
+                            echo  '  Seu certificado digital não foi carregado.<br>';
+                            echo '   <em>Utilize o formulário abaixo para atualizá-lo.</em>';
+                            echo '</div>';
+                        }
+                    ?>
+                <div class="card-header py-3">
                         <div class="card-title align-items-start flex-column">
                             <h3 class="card-label font-weight-bolder text-dark">Certificado</h3>
                             <span class="text-muted font-weight-bold font-size-sm mt-1">Selecione o arquivo do certificado digital. </span>
@@ -439,8 +459,13 @@ $tab = $_GET['tab'] ?? "";
                                 <div class="col-md-12">
                                     <div class="form-group">
                                         <label for="certificate"><strong>Arquivo:</strong></label>
-                                        <input type="file" class="form-control" id="certificate" name="certificate"/>
-                                            <span class="form-text text-muted">Selecione o arquivo do certificado digital</span>
+                                        <input type="file" class="form-control" id="certificateFile" name="certificateFile"/>
+                                        <span class="form-text text-muted">Selecione o arquivo do certificado digital</span>
+                                    </div>
+                                         <div class="form-group">
+                                        <label for="password"><strong>Senha:</strong></label>
+                                        <input type="password" class="form-control" id="certificatePassword" name="certificatePassword"/>
+                                        <span class="form-text text-muted">Informe a senha do certificado digital.</span>
                                     </div>
                                 </div>
                             </div>

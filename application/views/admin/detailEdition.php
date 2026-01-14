@@ -227,8 +227,8 @@ if ($value instanceof $class) {
                                                 <?php 
                                                     foreach($documents as $d){
                                                         echo "<tr>";
-                                                            echo "<td>" . $d->getDepartment()->getName() . "</td>";
-                                                            echo "<td>" . $d->getType()->getName() . "</td>";
+                                                            echo "<td>" . $d->getDepartment()->getName() . "<br><em class=\"text-muted\">Autor: " . $d->getCreatedBy()->getPerson()->getName(). "<br>Criado em ". $d->getCreatedAt()->format("d/m/Y H:i")."</em></td>";
+                                                            echo "<td>" . $d->getType()->getName() . "<br><em class=\"text-muted\">" . ($d->getDepartment()->getPower() == "E" ? "Poder Executivo" : "Poder Legislativo"). "</em></td>";
                                                             echo "<td>" . $d->getTitle() . "</td>";
                                                             echo "<td><a href=\"".base_url("show-document/".$d->getHash())."\" target=\"_blank\" title=\"Visualizar\" title=\"Visualizar\"><i class=\"fas fa-file-pdf text-info\"></i></a></td>";
                                                         echo "</tr>";

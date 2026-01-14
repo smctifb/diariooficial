@@ -126,14 +126,21 @@ class CMSListHtmlRendering extends CMSFunctions {
 
     
     private function getStatusRenderHtml($status) {
-    
         $statusMap = [
             'A' => '<span class="label label-lg label-light-success label-inline font-weight-bold py-2"><i class="fad fa-check-circle text-success"></i>&nbsp;Ativo</span>',
             'I' => '<span class="label label-lg label-light-danger label-inline font-weight-bold py-2"><i class="fad fa-times-circle text-danger"></i>&nbsp;Inativo</span>',
             'R' => '<span class="label label-lg label-light-warning label-inline font-weight-bold py-2"><i class="fad fa-exclamation-circle text-warning"></i> &nbsp;Restrito</span>',
         ];
-    
         return isset($statusMap[$status]) ? $statusMap[$status] : '<span class="label label-lg label-light-primary label-inline font-weight-bold py-2"><i class="fad fa-exclamation-circle text-primary"></i> &nbsp;Desconhecido</span>';
+    }
+
+
+    private function getPower($p) {
+        $statusMap = [
+            'E' => 'Poder Executivo',
+            'L' => 'Poder Legislativo',
+        ];
+        return isset($statusMap[$p]) ? $statusMap[$p] : 'Desconhecido';
     }
 
 
@@ -240,7 +247,7 @@ class CMSListHtmlRendering extends CMSFunctions {
             Entity\Document::STATUS_WAITING_PUBLICATION => '<span class="label label-lg label-light-success label-inline font-weight-bold py-2"><i class="fad fa-calendar-day text-success"></i>&nbsp;Aguardando Publicação</span>',
             Entity\Document::STATUS_CANCELED  => '<span class="label label-lg label-light-danger label-inline font-weight-bold py-2"><i class="fad fa-times-circle text-danger"></i>&nbsp;Cancelado</span>',
             Entity\Document::STATUS_REJECTED  => '<span class="label label-lg label-light-danger label-inline font-weight-bold py-2"><i class="fad fa-times-circle text-danger"></i>&nbsp;Rejeitado</span>',
-            Entity\Document::STATUS_PUBLISHED  => '<span class="label label-lg label-light-success label-inline font-weight-bold py-2"><i class="fad fa-check-circle text-success"></i>&nbsp;Publicado</span>',
+            Entity\Document::STATUS_PUBLISHED  => '<span class="label label-lg label-success label-inline font-weight-bold py-2"><i class="fad fa-check-circle text-white"></i>&nbsp;Publicado</span>',
         ];
         return isset($statusMap[$status]) ? $statusMap[$status] : '<span class="label label-lg label-light-secondary label-inline font-weight-bold py-2"><i class="fad fa-question-circle text-secondary"></i>&nbsp;Desconhecido</span>';
     }
@@ -295,6 +302,16 @@ class CMSListHtmlRendering extends CMSFunctions {
     }
 
 
+    private function getPowerString($p) {
+        $return = "";
+        switch($p) {
+            case "L": $return = "Poder Legislativo"; break;
+            case "E": $return = "Poder Executivo"; break;
+        }
+        return $return;
+    }
+
+
 
     private function getNameInstitutionForGrade($grade) {
         if(is_object($grade)){
@@ -331,10 +348,9 @@ class CMSListHtmlRendering extends CMSFunctions {
         return $s;
     }
 
-    /*
-    private function formatMoney($amount) {
-        return formatMoney($amount);
-    }*/
 
+    private function getStringAccessLevel($s) {
+        return getStringAccessLevel($s);
+    }
 
 }

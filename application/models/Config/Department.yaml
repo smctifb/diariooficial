@@ -32,6 +32,17 @@ Department:
       required: true
       minlength: 4
       maxlength: 120
+    power:
+      name: Vínculo
+      type: select
+      placeholder: Selecione o vínculo
+      grid: true
+      detail: true
+      form: true
+      required: true
+      options: L=>Poder Legislativo, E=>Poder Executivo
+      search: true  
+      renderGrid: '<span style="width: 100% !important" class="text-left">{{power|getPower}}</span>'
     createdAt:
       name: Cadastro
       type: date
@@ -57,4 +68,4 @@ Department:
   showDeleteButton: true
   showDetailButton: true
   resultByPage: 50
-  orderBy: x.name ASC
+  orderBy: x.power,x.name

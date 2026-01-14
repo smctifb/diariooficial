@@ -52,23 +52,23 @@ class InputSubSelect implements Input {
 
                 if($fillOnStart) {
                     foreach ($values as $v) {
+                        $selected = '';
                         $valueProperty = $reflectionClass->getProperty(@$tags['relationField']);
                         $valueProperty->setAccessible(true);
-
-                        $labelProperty = $reflectionClass->getProperty(@$tags['labelField']);
-                        $labelProperty->setAccessible(true);
-                        $selected = '';
-                        
                         if ($value != null) {
                             $selected = ($valueProperty->getValue($value) == $valueProperty->getValue($v)) ? 'selected' : '';
                         }
-                        
-                        if ($labelProperty->getValue($v) instanceof DateTime) {
-                            $label = $labelProperty->getValue($v)->format('d/m/Y');
+                        if(array_key_exists('rendererLabelFunction', $tags)){
+                            $label = $tags['rendererLabelFunction']($v);
                         } else {
-                            $label = $labelProperty->getValue($v);
+                            $labelProperty = $reflectionClass->getProperty(@$tags['labelField']);
+                            $labelProperty->setAccessible(true);
+                            if ($labelProperty->getValue($v) instanceof DateTime) {
+                                $label = $labelProperty->getValue($v)->format('d/m/Y');
+                            } else {
+                                $label = $labelProperty->getValue($v);
+                            }
                         }
-                        
                         $this->input.='<option '.$selected.' value="'.$valueProperty->getValue($v).'">'. $label.'</option>';
                     }                    
                 } else {

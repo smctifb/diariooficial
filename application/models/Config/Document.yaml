@@ -23,7 +23,7 @@ Document:
       renderGrid: '<strong>{{title}}</strong>'
       sizeGrid: col-md-9
       formStyle: margin-right:10px
-      gridWidth: 200
+      gridWidth: 300
     department:
       name: Departamento/Orgão
       type: subselect
@@ -35,10 +35,12 @@ Document:
       required: true
       relation: Department
       relationField: id
-      labelField: name
+      labelField: power
       search: true
+      rendererLabelFunction: rendererLabelDepartment
       sizeGrid: col-md-9
       formStyle: margin-right:10px
+      renderGrid: '<em>{{department.power|getPowerString}}</em>'
     type:
       name: Tipo de Documento
       type: subselect
@@ -73,6 +75,7 @@ Document:
       labelField: name
       returnFields: name
       fillOnStart: false
+      order: position
     status:
       name: Status
       type: hidden
@@ -103,6 +106,17 @@ Document:
       auto: true
       saveFunction: getActualDate
       listFunction: convertDateSQLToDateBR
+    contentType:
+      name: Tipo de Conteúdo
+      type: select
+      detail: true
+      form: true
+      required: true
+      search: true
+      options: HTML=>Texto,FILE=>Arquivo
+      obsform: Selecione o tipo de conteúdo
+      sizeGrid: col-md-3
+      formStyle: margin-right:10px
     content:
       name: Conteúdo
       type: text
@@ -113,12 +127,24 @@ Document:
       required: true
       sizeGrid: col-md-9
       formStyle: margin-right:10px
+      showIf: value@contentType=HTML
+    file:
+      name: Arquivo
+      type: file
+      obsform: Selecione o arquivo no formato PDF
+      detail: true
+      form: true
+      required: true
+      sizeGrid: col-md-6
+      formStyle: margin-right:10px
+      showIf: value@contentType=FILE
   additionalSingleActions:
     - name: Visualizar PDF
       type: link
       value: show-document/
       icon: fad fa-eye
       color: default
+      target: _blank
       linkAttributes:
         - urlField: "document_id"
           valueField: "hash"
@@ -128,7 +154,9 @@ Document:
     permission01:
       localField: createdBy.id
       sessionVar: userId
-      level: Editor
+      level: Autor
+  uploads:
+    folder: documents
   controlClass: GenericCtrl
   listFile: listDefault
   formFile: formDefault

@@ -96,8 +96,8 @@ if (isset($id)) {
                                                     </label>
                                                     <select class="form-control form-control-solid select2 user-level" id="user-level" name="userLevel"  required>
                                                         <option value="">Selecione</option>
-                                                            <option value="<?php echo  Entity\User::LEVEL_ADMINISTRATOR ?>">Administrador</option>
-                                                            <option value="<?php echo  Entity\User::LEVEL_EDITOR ?>">Editor</option>
+                                                            <option value="<?php echo  Entity\User::LEVEL_ADMINISTRATOR ?>">Administrador/Editor</option>
+                                                            <option value="<?php echo  Entity\User::LEVEL_AUTOR ?>">Autor</option>
                                                     </select>
                                                     <span class="form-text text-muted">Selecione o nível do usuário</span>
                                                 </div>
@@ -237,7 +237,7 @@ if (isset($id)) {
                                                     <div class="checkbox-list">
                                                         <?php
                                                             foreach($departments as $d){
-                                                                echo "<label class=\"checkbox\"><input name=\"department[]\" type=\"checkbox\" value=\"" . $d->getId() . "\"/> <span></span> ". $d->getName(). "</label>";
+                                                                echo "<label class=\"checkbox\"><input name=\"department[]\" type=\"checkbox\" value=\"" . $d->getId() . "\"/> <span></span> ". $d->getName(). " |&nbsp;<em class=\"text-primary\">" . ($d->getPower() == "L" ? "Poder Legislativo" : "Poder Executivo") . "</em></label>";
                                                             }
                                                         ?>
                                                     </div>
@@ -366,7 +366,7 @@ if (isset($id)) {
                                                                 foreach($userDepartments as $ud){                                                        
                                                                     $isChecked = ($ud->getDepartment()->getId() == $d->getId() ? true : $isChecked);
                                                                 }
-                                                                echo "<label class=\"checkbox\"><input name=\"department[]\" type=\"checkbox\" value=\"" . $d->getId() . "\" " . ($isChecked ? "checked" : "") . "/> <span></span> ". $d->getName(). "</label>";
+                                                                echo "<label class=\"checkbox\"><input name=\"department[]\" type=\"checkbox\" value=\"" . $d->getId() . "\" " . ($isChecked ? "checked" : "") . "/> <span></span> ". $d->getName(). " |&nbsp;<em class=\"text-primary\">" . ($d->getPower() == "L" ? "Poder Legislativo" : "Poder Executivo") . "</em></label>";
                                                             }
                                                         ?>
                                                     </div>

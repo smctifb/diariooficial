@@ -66,10 +66,10 @@ class Document extends \Entity\Document implements \Doctrine\ORM\Proxy\Proxy
     public function __sleep()
     {
         if ($this->__isInitialized__) {
-            return ['__isInitialized__', '' . "\0" . 'Entity\\Document' . "\0" . 'id', '' . "\0" . 'Entity\\Document' . "\0" . 'title', '' . "\0" . 'Entity\\Document' . "\0" . 'code', '' . "\0" . 'Entity\\Document' . "\0" . 'content', '' . "\0" . 'Entity\\Document' . "\0" . 'createdAt', '' . "\0" . 'Entity\\Document' . "\0" . 'signedAt', '' . "\0" . 'Entity\\Document' . "\0" . 'publicationDate', '' . "\0" . 'Entity\\Document' . "\0" . 'file', '' . "\0" . 'Entity\\Document' . "\0" . 'views', '' . "\0" . 'Entity\\Document' . "\0" . 'status', '' . "\0" . 'Entity\\Document' . "\0" . 'signedBy', '' . "\0" . 'Entity\\Document' . "\0" . 'createdBy', '' . "\0" . 'Entity\\Document' . "\0" . 'type', '' . "\0" . 'Entity\\Document' . "\0" . 'subType', '' . "\0" . 'Entity\\Document' . "\0" . 'department', '' . "\0" . 'Entity\\Document' . "\0" . 'hash'];
+            return ['__isInitialized__', '' . "\0" . 'Entity\\Document' . "\0" . 'id', '' . "\0" . 'Entity\\Document' . "\0" . 'title', '' . "\0" . 'Entity\\Document' . "\0" . 'code', '' . "\0" . 'Entity\\Document' . "\0" . 'content', '' . "\0" . 'Entity\\Document' . "\0" . 'createdAt', '' . "\0" . 'Entity\\Document' . "\0" . 'signedAt', '' . "\0" . 'Entity\\Document' . "\0" . 'publicationDate', '' . "\0" . 'Entity\\Document' . "\0" . 'file', '' . "\0" . 'Entity\\Document' . "\0" . 'views', '' . "\0" . 'Entity\\Document' . "\0" . 'status', '' . "\0" . 'Entity\\Document' . "\0" . 'signedBy', '' . "\0" . 'Entity\\Document' . "\0" . 'createdBy', '' . "\0" . 'Entity\\Document' . "\0" . 'type', '' . "\0" . 'Entity\\Document' . "\0" . 'subType', '' . "\0" . 'Entity\\Document' . "\0" . 'department', '' . "\0" . 'Entity\\Document' . "\0" . 'hash', '' . "\0" . 'Entity\\Document' . "\0" . 'contentType'];
         }
 
-        return ['__isInitialized__', '' . "\0" . 'Entity\\Document' . "\0" . 'id', '' . "\0" . 'Entity\\Document' . "\0" . 'title', '' . "\0" . 'Entity\\Document' . "\0" . 'code', '' . "\0" . 'Entity\\Document' . "\0" . 'content', '' . "\0" . 'Entity\\Document' . "\0" . 'createdAt', '' . "\0" . 'Entity\\Document' . "\0" . 'signedAt', '' . "\0" . 'Entity\\Document' . "\0" . 'publicationDate', '' . "\0" . 'Entity\\Document' . "\0" . 'file', '' . "\0" . 'Entity\\Document' . "\0" . 'views', '' . "\0" . 'Entity\\Document' . "\0" . 'status', '' . "\0" . 'Entity\\Document' . "\0" . 'signedBy', '' . "\0" . 'Entity\\Document' . "\0" . 'createdBy', '' . "\0" . 'Entity\\Document' . "\0" . 'type', '' . "\0" . 'Entity\\Document' . "\0" . 'subType', '' . "\0" . 'Entity\\Document' . "\0" . 'department', '' . "\0" . 'Entity\\Document' . "\0" . 'hash'];
+        return ['__isInitialized__', '' . "\0" . 'Entity\\Document' . "\0" . 'id', '' . "\0" . 'Entity\\Document' . "\0" . 'title', '' . "\0" . 'Entity\\Document' . "\0" . 'code', '' . "\0" . 'Entity\\Document' . "\0" . 'content', '' . "\0" . 'Entity\\Document' . "\0" . 'createdAt', '' . "\0" . 'Entity\\Document' . "\0" . 'signedAt', '' . "\0" . 'Entity\\Document' . "\0" . 'publicationDate', '' . "\0" . 'Entity\\Document' . "\0" . 'file', '' . "\0" . 'Entity\\Document' . "\0" . 'views', '' . "\0" . 'Entity\\Document' . "\0" . 'status', '' . "\0" . 'Entity\\Document' . "\0" . 'signedBy', '' . "\0" . 'Entity\\Document' . "\0" . 'createdBy', '' . "\0" . 'Entity\\Document' . "\0" . 'type', '' . "\0" . 'Entity\\Document' . "\0" . 'subType', '' . "\0" . 'Entity\\Document' . "\0" . 'department', '' . "\0" . 'Entity\\Document' . "\0" . 'hash', '' . "\0" . 'Entity\\Document' . "\0" . 'contentType'];
     }
 
     /**
@@ -359,6 +359,28 @@ class Document extends \Entity\Document implements \Doctrine\ORM\Proxy\Proxy
     /**
      * {@inheritDoc}
      */
+    public function getContentType()
+    {
+
+        $this->__initializer__ && $this->__initializer__->__invoke($this, 'getContentType', []);
+
+        return parent::getContentType();
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function setContentType($contentType)
+    {
+
+        $this->__initializer__ && $this->__initializer__->__invoke($this, 'setContentType', [$contentType]);
+
+        return parent::setContentType($contentType);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
     public function getCreatedBy()
     {
 
@@ -508,6 +530,28 @@ class Document extends \Entity\Document implements \Doctrine\ORM\Proxy\Proxy
         $this->__initializer__ && $this->__initializer__->__invoke($this, 'setHash', [$hash]);
 
         return parent::setHash($hash);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function getFile()
+    {
+
+        $this->__initializer__ && $this->__initializer__->__invoke($this, 'getFile', []);
+
+        return parent::getFile();
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function setFile($file)
+    {
+
+        $this->__initializer__ && $this->__initializer__->__invoke($this, 'setFile', [$file]);
+
+        return parent::setFile($file);
     }
 
     /**

@@ -353,7 +353,7 @@ class Form extends CI_Controller
                             $model->setStatus(\Entity\Edition::STATUS_WAITING_PUBLICATION);
                         }
                         if(empty($model->getCode())){
-                            $model->setCode(generateRandomCode("D", $model->getId())); 
+                            $model->setCode(generateRandomCode("E", $model->getId())); 
                         }
                         $model = $dao->save($model);
                     }
@@ -365,9 +365,9 @@ class Form extends CI_Controller
                         $statusCtrl = new GenericCtrl("DocumentStatus");
                         $userCtrl = new GenericCtrl("User");
                         $newStatus = filter_input(INPUT_POST, 'status_new');
-                        $content = filter_input(INPUT_POST, 'content_new');
+                        $content = str_replace('\\chr_34\\', '"', filter_input(INPUT_POST, 'content_new'));
                         $user = $userCtrl->getObject($this->session->userId);
-                        if($model->getStatus() != $newStatus && $newStatus == Entity\Document::STATUS_WAITING_APPROVAL){
+                        if(($model->getStatus() != $newStatus && filter_input(INPUT_POST, 'status_old') != \Entity\Document::STATUS_WAITING_PUBLICATION) || $_id == '0'){
                             $documentStatus = new DocumentStatus();
                             $documentStatus->setUser($user);
                             $documentStatus->setDocument($model);
@@ -375,12 +375,16 @@ class Form extends CI_Controller
                             $documentStatus->setStatus($newStatus);
                             $statusCtrl->save($documentStatus);
                         }
-                        $model->setStatus($newStatus);
+                        if(filter_input(INPUT_POST, 'status_old') == \Entity\Document::STATUS_WAITING_PUBLICATION){
+                            $model->setStatus(\Entity\Document::STATUS_WAITING_PUBLICATION);
+                        } else {
+                            $model->setStatus($newStatus);
+                        }
                         $model->setContent($content);     
                          
                         if($_id == '0'){
                             $model->setCreatedBy($user);
-                        }
+                        } 
                         if(empty($model->getHash())){
                             $model->setHash($editionCtrl->createHashDocument($model));
                         }
@@ -388,6 +392,12 @@ class Form extends CI_Controller
                             $model->setCode(generateRandomCode("D", $model->getId())); 
                         }
                         $model = $dao->save($model);
+                        /*if($_id != '0' && ){
+                            $lastUnpublishedEdition = $editionCtrl->getLastUnpublishedEdition();
+                            if($lastUnpublishedEdition instanceof \Entity\Edition){
+                                $editionCtrl->removeDocumentFromEdition($lastUnpublishedEdition->getId(), $_id);
+                            }
+                        }*/
                     }
 
                     if ($_local == 'User') {
@@ -439,7 +449,7 @@ class Form extends CI_Controller
 
 
                         if($_id == 0){
-                            __loadCMS("Mail");
+                           /* __loadCMS("Mail");
                             __loadCMS("MailMessages");
                             $emailCtrl = new Mail();
                             $emailMsgCtrl = new MailMessages();
@@ -451,7 +461,7 @@ class Form extends CI_Controller
                             } catch (Exception $e) {
                                 $return['message'] = 'Dados salvos, mas não foi possível enviar o e-mail de boas vindas!';
                             }
-                            
+                            */
                         }
                     }
 
@@ -467,13 +477,16 @@ class Form extends CI_Controller
                     $typeNotification = ($_id == '0') ? 'Create' : 'Edit';
                     //$notificationCtrl->setInternalNotification($_local, $this->session->person->level, $typeNotification, $model->getId());
 
-                    if (isset($_redirect) && $_redirect != null) {
+                    if (isset($_redirect) && $_redirect != null && $_redirect != "false") {
                         $this->session->_redirect = $model->getId();
                         //redirect(base_url() . 'admin/' . $_redirect . "/Form", 'location');
-
                         $return['status'] = true;
                         $return['message'] = 'Dados salvos com sucesso !';
                         $return['redirect'] = base_url('admin/' . $_redirect . '/Form');
+                    } elseif (filter_input(INPUT_POST, '_no_redirect') == "true"){
+                        $return['status'] = true;
+                        $return['message'] = 'Dados salvos com sucesso !';
+                        $return['redirect'] = null;
                     } else {
                         if(isset($_redirectAll) && $_redirectAll != null) {
                             $return['status'] = true;

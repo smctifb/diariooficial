@@ -4,6 +4,7 @@ $(document).ready(function () {
     $(".postalCode").mask("00.000-000");
     $(".phone").mask("(00) 0000-00000");
     genericValidationForm($("#formProfile"));
+    validationCertificateForm();
 
     var formPassword = $('#formPassword');
     formPassword.validate({
@@ -154,9 +155,7 @@ function genericValidationForm(form){
             $(element).removeClass('is-invalid').addClass('is-valid');
         },
         submitHandler: function (form) {
-
-            createLoad('Carregando...');
-            
+            createLoad('Carregando...');       
             $.ajax({
                 url: $(form).attr('action'), 
                 type: 'POST',
@@ -164,18 +163,73 @@ function genericValidationForm(form){
                 dataType: 'json',
                 success: function (response) {
                     if(response.status == true){
-                        createAlert('Tudo Certo', response.message, 'success');
-                       
+                        createAlert('Tudo Certo', response.message, 'success');                 
                     }else{
                         createAlert('Lamento !',response.message, 'error');
-
                     }
-
                     if(response.isRedirect){
                         setTimeout(function() {
                             location.href = response.redirect;
                         }, 3000);
                     }  
+                },
+                error: function (err) {
+                    createAlert('Lamento !','Algo não saiu como esperado.', 'error');
+                }
+            }).always(function() {
+                $.unblockUI();
+            });
+
+        }
+    });
+}
+
+
+
+function validationCertificateForm(){
+    var form = $("#formCertificate");
+    form.validate({
+        errorElement: 'span',
+        focusInvalid: true,
+        errorClass: "invalid-feedback",
+        validClass: "valid-feedback",
+        rules: {
+            certificateFile: { required: true },
+            certificatePassword: { required: true }
+        },
+        errorPlacement: function (error, element) {
+            error.removeClass('valid-feedback');
+            error.addClass('invalid-feedback');
+            element.closest('.form-group').append(error);
+            element.closest('.form-control').addClass('is-invalid');
+        },
+        highlight: function (element, errorClass, validClass) {
+            $(element).closest('.form-control').removeClass('is-valid').addClass('is-invalid');
+        },
+        unhighlight: function (element) {
+            $(element).removeClass('is-invalid').addClass('is-valid');
+        },
+        submitHandler: function (form) {
+            createLoad('Carregando...');
+            var formInfo = $("#formCertificate");
+            var formData = new FormData(formInfo[0]);
+            $.ajax({
+                url: $(form).attr('action'), 
+                type: 'POST',
+                data: formData, 
+                dataType: 'json',
+                cache: false,
+                contentType: false,
+                processData: false,
+                success: function (response) {
+                    if(response.status == true){
+                        createAlert('Tudo Certo!', "Certificado atualizado com sucesso.", 'success');
+                        setTimeout(function() {
+                            location.href = appBaseUrl + "/admin/Profile/Profile";
+                        }, 3000);
+                    }else{
+                        createAlert('Atenção !', "Não foi possível carregar o arquivo >> " + response.message, 'error');
+                    }
                 },
                 error: function (err) {
                     createAlert('Lamento !','Algo não saiu como esperado.', 'error');

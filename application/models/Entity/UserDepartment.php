@@ -20,12 +20,13 @@ class UserDepartment {
     private $id;
 
 
-    /**
+    /*
+    *
      * @OneToOne(targetEntity="User")
-     * @JoinColumn(name="department_id", referencedColumnName="id")
-     */
+     * @JoinColumn(name="user_id", referencedColumnName="id")
+     
     private $user;
-
+*/
     /**
      * 
      * @Column(type="integer", name="user_id") 
@@ -51,7 +52,7 @@ class UserDepartment {
     }
 
 
-
+/*
     public function setUser($user){
         $this->user = $user;
     }
@@ -59,7 +60,7 @@ class UserDepartment {
     public function getUser() {
         return $this->user;
     }
-
+*/
  
     
 

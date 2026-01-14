@@ -45,7 +45,12 @@ class DocSubType implements \Model
      * @JoinColumn(name="type_id", referencedColumnName="id")
      */
     private $type;
-    
+
+    /**
+     * @Column(type="integer", name="position")
+     */
+    private $order;
+
 
     public function __toArray() {
         return [
@@ -53,6 +58,7 @@ class DocSubType implements \Model
             'name' => $this->name,
             'annuallyReset' => $this->annuallyReset,
             'startCounter' => $this->startCounter,
+            'order' => $this->order,
             'createdAt' => $this->createdAt->format('Y-m-d H:i:s'),
         ];
     }
@@ -152,6 +158,15 @@ class DocSubType implements \Model
      */
     public function setType( $type) {
         $this->type =  $type;
+    }
+
+
+    public function getOrder(){
+        return $this->order;
+    }
+
+    public function setOrder($order) {
+        $this->order = $order;
     }
 
 }

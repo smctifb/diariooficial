@@ -110,16 +110,28 @@ $(document).ready(function () {
     });
 
     var t;
-    t = KTUtil.isRTL() ? {
+   /* t = KTUtil.isRTL() ? {
         leftArrow: '<i class="la la-angle-right"></i>',
         rightArrow: '<i class="la la-angle-left"></i>'
     } : {
         leftArrow: '<i class="la la-angle-left"></i>',
         rightArrow: '<i class="la la-angle-right"></i>'
+    };*/
+
+    t = KTUtil.isRTL() ? {
+        leftArrow: '<i class="fas fa-arrow-circle-right"></i>',
+        rightArrow: '<i class="fas fa-arrow-circle-left"></i>'
+    } : {
+        leftArrow: '<i class="fas fa-arrow-circle-left"></i>',
+        rightArrow: '<i class="fas fa-arrow-circle-right"></i>'
     };
+
     $(".date-input").datepicker({
         rtl: KTUtil.isRTL(),
-        todayHighlight: !0,
+        todayHighlight: true,
+      //  todayBtn: "linked",
+        autoclose: true,
+        startDate: new Date(2025, 9, 1),
         language: 'pt-BR',
         orientation: "bottom left",
         templates: t,

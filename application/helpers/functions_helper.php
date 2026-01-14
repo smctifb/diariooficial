@@ -589,6 +589,16 @@ if (!function_exists('removeSeparators')) {
 }
 
 
+if (!function_exists('removeBasicSeparators')) {
+    function removeBasicSeparators($string) {
+        $string = str_replace(".", "", $string);
+        $string = str_replace(",", "", $string);
+        $string = str_replace("-", "", $string);
+        return $string;
+    }
+}
+
+
 
 if (!function_exists('clearInt')) {
     function clearInt($var) {
@@ -722,7 +732,9 @@ if (!function_exists('getStringAccessLevel')) {
     function getStringAccessLevel($level) {
         $n = "";
         switch ($level) {
-            case 'Administrator' : $n = "Administrador";
+            case 'Administrator' : $n = "Administrador/Editor";
+                break;
+            case 'Autor' : $n = "Autor";
                 break;
         }
         return $n;
@@ -1337,7 +1349,7 @@ if (!function_exists('numberToRoman')) {
 
 if (!function_exists('dateExtense')) {
     function dateExtense($date, $showDay = true) {
-        return ($showDay ? getExtenseDay($date->format("w")) . ", " : "") . $date->format("d") . " de ". getExtenseMonth($date->format("m")) . " " . $date->format("Y");
+        return ($showDay ? getExtenseDay($date->format("w")) . ", " : "") . ($date->format("d") == "01" ? "1º" : $date->format("d")). " de ". getExtenseMonth($date->format("m")) . " de " . $date->format("Y");
     }
 }
 
@@ -1361,8 +1373,20 @@ if (!function_exists('getDocumentStatus')) {
             Entity\Document::STATUS_WAITING_PUBLICATION => '<span class="label label-lg label-light-success label-inline font-weight-bold py-2"><i class="fad fa-calendar-day text-success"></i>&nbsp;Aguardando Publicação</span>',
             Entity\Document::STATUS_CANCELED  => '<span class="label label-lg label-light-danger label-inline font-weight-bold py-2"><i class="fad fa-times-circle text-danger"></i>&nbsp;Cancelado</span>',
             Entity\Document::STATUS_REJECTED  => '<span class="label label-lg label-light-danger label-inline font-weight-bold py-2"><i class="fad fa-times-circle text-danger"></i>&nbsp;Rejeitado</span>',
-            Entity\Document::STATUS_PUBLISHED  => '<span class="label label-lg label-light-success label-inline font-weight-bold py-2"><i class="fad fa-check-circle text-success"></i>&nbsp;Publicado</span>',
+            Entity\Document::STATUS_PUBLISHED  => '<span class="label label-lg label-light-success label-inline font-weight-bold py-2"><i class="fad fa-check-circle text-white"></i>&nbsp;Publicado</span>',
         ];
         return isset($statusMap[$status]) ? $statusMap[$status] : '<span class="label label-lg label-light-secondary label-inline font-weight-bold py-2"><i class="fad fa-question-circle text-secondary"></i>&nbsp;Desconhecido</span>';
     }
 }
+
+
+if (!function_exists('rendererLabelDepartment')) {
+    function rendererLabelDepartment(?\Entity\Department $object) {
+        $label = "";
+        if($object instanceof \Entity\Department){
+            $label = $object->getName() .  " (" . ($object->getPower() == "E" ? "Poder Executivo" : "Poder Legislativo") . ")";
+        }
+        return $label;
+    }
+}
+

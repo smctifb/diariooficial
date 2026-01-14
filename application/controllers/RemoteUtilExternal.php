@@ -24,7 +24,8 @@ class RemoteUtilExternal extends CI_Controller {
         'validatePublication',
         'getRelationData',
         'searchDocuments',
-        'searchEditions'
+        'searchEditions',
+        'getDepartments',
     );
 
 
@@ -71,6 +72,10 @@ class RemoteUtilExternal extends CI_Controller {
                             case 'searchEditions':
                                 $return = $this->searchEditions();
                             break;   
+
+                            case 'getDepartments':
+                                $return = $this->getDepartments();
+                            break;  
 
                             default:
                                 $security = true;
@@ -210,7 +215,7 @@ class RemoteUtilExternal extends CI_Controller {
         $array = [];
         $editionCtrl = new EditionCtrl();
         $result = $editionCtrl->searchDocuments(filter_input(INPUT_POST, 'department'), 
-                                                filter_input(INPUT_POST, 'type'), 
+                                                filter_input(INPUT_POST, 'power'), 
                                                 filter_input(INPUT_POST, 'title'),
                                                 filter_input(INPUT_POST, 'word'),
                                                 filter_input(INPUT_POST, 'dateIni'),
@@ -219,6 +224,7 @@ class RemoteUtilExternal extends CI_Controller {
         foreach($result as $d){
             $array[] = [
                             "department" => $d->getDepartment()->getName(),
+                            "power" => $d->getDepartment()->getPower(),
                             "type"  => $d->getType()->getName(),
                             "title" => $d->getTitle(),
                             "hash"  => $d->getHash(),
@@ -245,12 +251,28 @@ class RemoteUtilExternal extends CI_Controller {
                                                filter_input(INPUT_POST, 'page'));
         foreach($result as $e){
             $array[] = [
-                    "type"  => $e->getType() == \Entity\Edition::TYPE_ORDINARY ? "Ordinária" : "Extradordinária",
+                    "type"  => $e->getType() == \Entity\Edition::TYPE_ORDINARY ? "Ordinária" : "Extraordinária",
                     "title" => $e->getTitle(),
                     "hash"  => $e->getHash(),
                     "date"  => $e->getPublicationDate()->format("d/m/Y")
             ];
         }
         return ["status" => true, "results" => $array, "nextPage" => (filter_input(INPUT_POST, 'page') + 1),];
+    }
+
+        /**
+     * Pesquisa documentos publicados
+     * 
+     * @return object
+     */
+    private function getDepartments(){        
+        __loadCMS("GenericCtrl");
+        $array = [];
+        $departmentCtrl = new GenericCtrl("Department", false);
+        $result = $departmentCtrl->getObjectByField("power", filter_input(INPUT_POST, 'power'));
+        foreach($result as $d){
+            $array[] = ["id" => $d->getId(),"label"  => $d->getName()];
+        }
+        return ["status" => true, "results" => $array];
     }
 }

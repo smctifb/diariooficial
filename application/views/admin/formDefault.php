@@ -53,6 +53,7 @@ if (isset($id)) {
                 <input type="hidden" name="_action" value="form" />
                 <input type="hidden" name="_id" id="_id" value="<?php echo (isset($id) ? $id : '0') ?>" />
                 <input type="hidden" name="_lc" id="_lc" value="<?php echo $_local ?>" />
+                <input type="hidden" name="_userLevel" id="_userLevel" value="<?php echo $_SESSION['level'] ?>" />
                 <input type="hidden" name="_redirect" value="<?php echo $_redirect ?>" />
                 <input type="hidden" name="_timestamp" value="<?php echo $timestamp ?>" />
                 <input type="hidden" name="_base_url" id="_base_url" value="<?php echo base_url() ?>" />
@@ -125,6 +126,7 @@ if (isset($id)) {
                             $(element).removeClass('is-invalid').addClass('is-valid');
                         },
                         submitHandler: function (form) {
+                            console.log("SUBMIT");
                             createLoad('Carregando...');
                             var formData = new FormData(form);
                             $.ajax({
@@ -137,14 +139,18 @@ if (isset($id)) {
                                 success: function (response) {
                                     if(response.status == true){
                                         createAlertFormTop(response.message);
-                                        setTimeout(function() {
-                                            location.href = response.redirect;
-                                        },1000);
+                                        if(response.redirect != null && response.redirect != false) {
+                                            setTimeout(function() {
+                                                location.href = response.redirect;
+                                            },1000);
+                                        }
                                     }else{
-                                        setTimeout(function() {
-                                            createAlert('Lamento !',response.message, 'error');
-                                            location.href = response.redirect;
-                                        }, 2500);
+                                        if(response.redirect != null && response.redirect != false) {
+                                            setTimeout(function() {
+                                                createAlert('Lamento !',response.message, 'error');
+                                                location.href = response.redirect;
+                                            }, 2500);
+                                        }
                                     }                     
                                 },
                                 error: function (err) {

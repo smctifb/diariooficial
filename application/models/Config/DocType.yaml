@@ -17,6 +17,17 @@ DocType:
       form: true 
       gridWidth: 350
       renderGrid: '<b>{{name}}</b>'
+    order:
+      name: Ordem
+      type: number
+      obsform: Informe a ordem de exibição
+      grid: true
+      form: true
+      required: true
+      detail: true
+      search: true
+      gridWidth: 50
+      min: 1
     createdAt:
       name: Cadastro
       type: date
@@ -33,4 +44,4 @@ DocType:
   showDeleteButton: true
   showDetailButton: true
   resultByPage: 50
-  orderBy: x.name
+  orderBy: x.order

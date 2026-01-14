@@ -105,6 +105,25 @@ class EditionCtrl extends GenericCtrl {
 
 
     /**
+     * Retorna a ultima edição não publicada
+     * 
+     * @return \Entity\Edition|null
+     */
+    public function getLastUnpublishedEdition() {
+        $qb = $this->manager->createQueryBuilder(); 
+        $qb->select('e')
+            ->from("Entity\\Edition", 'e') 
+            ->where("e.status = :status")->setParameter('status', \Entity\Edition::STATUS_WAITING_PUBLICATION)
+            ->orderBy("e.id", "DESC")
+            ->setMaxResults(1);
+        $query = $qb->getQuery();
+        $results = $query->getResult();
+        return ($results != null && count($results) > 0 ? $results[0] : null);
+    }
+
+
+
+    /**
      * Retorna a lista de documentos a partir do id da edição
      * 
      * @param integer $editionId
@@ -112,10 +131,27 @@ class EditionCtrl extends GenericCtrl {
      */
     public function getDocumentsByEdition($editionId) {
         $documents = [];
-        $relDocumentCtrl = new GenericCtrl("EditionDocument", false);
-        $relDocuments = $relDocumentCtrl->getObjectByField("editionId", $editionId);
+        $qb = $this->manager->createQueryBuilder(); 
+        $qb->select('ed')
+            ->from("Entity\\EditionDocument", 'ed') 
+            ->innerJoin("ed.document", "d")
+            ->innerJoin("d.department", "dpt")
+            ->innerJoin("d.type", "t")
+            ->innerJoin("d.subType", "s")
+            ->where("ed.editionId = :editionId")->setParameter('editionId', $editionId)
+            ->orderBy("dpt.power", "ASC")
+            ->addOrderBy('t.order', 'ASC')
+            ->addOrderBy('s.order', 'ASC')
+            ->addOrderBy('d.title', 'ASC');
+
+        $query = $qb->getQuery();
+        $relDocuments = $query->getResult();
+        $temp = [];
         foreach($relDocuments as $r){
-            $documents[] = $r->getDocument();
+            if(!in_array($r->getDocument()->getId(), $temp)){
+                $temp[] = $r->getDocument()->getId();
+                $documents[] = $r->getDocument();
+            }
         }
         return $documents;
     }
@@ -248,13 +284,17 @@ class EditionCtrl extends GenericCtrl {
                                 $d->setSignedAt(date("Y-m-d H:i:s"));
                                 $d->setPublicationDate(date("Y-m-d H:i:s")); 
                                 $documentCtrl->save($d);
-
-                                $documentStatus = new \Entity\DocumentStatus();
-                                $documentStatus->setUser($user);
-                                $documentStatus->setDocument($d);
-                                $documentStatus->setCreatedAt(date("Y-m-d H:i:s"));
-                                $documentStatus->setStatus(\Entity\Document::STATUS_PUBLISHED);
-                                $documentStatusCtrl->save($documentStatus);
+                                try {
+                                    $documentStatus = new \Entity\DocumentStatus();
+                                    $documentStatus->setUser($user);
+                                    $documentStatus->setDocument($d);
+                                    $documentStatus->setCreatedAt(date("Y-m-d H:i:s"));
+                                    $documentStatus->setStatus(\Entity\Document::STATUS_PUBLISHED);
+                                    $documentStatusCtrl->save($documentStatus);
+                                } catch (Exception $e){
+                                  //  echo $e->getMessage();
+                                }
+                                
                             }
                         }
                     }
@@ -304,7 +344,7 @@ class EditionCtrl extends GenericCtrl {
      * @param Object $areas
      * @return array
      */
-    public function searchDocuments($departmentId, $typeId, $title, $word, $dateIni, $dateEnd, $page) {
+    public function searchDocuments($departmentId, $power, $title, $word, $dateIni, $dateEnd, $page) {
         $qb = $this->manager->createQueryBuilder(); 
         $qb->select('d')
             ->from("Entity\\Document", 'd') 
@@ -312,22 +352,25 @@ class EditionCtrl extends GenericCtrl {
             ->innerJoin("d.type", 't')
             ->where("d.status = :status")->setParameter('status', \Entity\Document::STATUS_PUBLISHED);
         if(!empty($departmentId)){
-           $qb->andWhere("dpt.id = " . $departmentId);//->setParameter('department', $departmentId);    
+           $qb->andWhere("dpt.id = " . $departmentId);
         }
         if(!empty($typeId)){
-           $qb->andWhere("t.id = :type")->setParameter('type', $typeId);
+        //   $qb->andWhere("t.id = " . $typeId);
         }
         if(!empty($title)){
-           $qb->andWhere("d.title LIKE '%".$title."%'");
+           $qb->andWhere("REPLACE(REPLACE(REPLACE(d.title, '.', ''), '-', ''), ',', '') LIKE '%".removeBasicSeparators($title)."%'");
+        }
+        if(!empty($power)){
+           $qb->andWhere("dpt.power = '".$power."'");
         }
         if(!empty($word)){
-           $qb->andWhere("(d.content LIKE '%".$word."%' OR d.title LIKE '%".$word."%')");
+           $qb->andWhere("(d.content LIKE '%".$word."%' OR d.content LIKE '%".htmlentities($word)."%' OR REPLACE(REPLACE(REPLACE(d.title, '.', ''), '-', ''), ',', '')  LIKE '%".removeBasicSeparators($word)."%')");
         }
         if(!empty($dateIni)){
-           $qb->andWhere("d.publicationDate >= :dateIni")->setParameter('dateIni', convertDateBRtoDateSQL($dateIni));
+           $qb->andWhere("d.publicationDate >= :dateIni")->setParameter('dateIni', convertDateBRtoDateSQL($dateIni)." 00:00:00");
         }
         if(!empty($dateEnd)){
-           $qb->andWhere("d.publicationDate <= :dateEnd")->setParameter('dateEnd', convertDateBRtoDateSQL($dateEnd));
+           $qb->andWhere("d.publicationDate <= :dateEnd")->setParameter('dateEnd', convertDateBRtoDateSQL($dateEnd)." 23:59:59");
         }
         $qb->orderBy("d.publicationDate", "DESC");
         $query = $qb->getQuery();
@@ -348,10 +391,10 @@ class EditionCtrl extends GenericCtrl {
             ->from("Entity\\Edition", 'e') 
             ->where("e.status = :status")->setParameter('status', \Entity\Edition::STATUS_PUBLISHED);
         if(!empty($dateIni) && $mode == "DATE"){
-           $qb->andWhere("e.publicationDate >= :dateIni")->setParameter('dateIni', convertDateBRtoDateSQL($dateIni));
+           $qb->andWhere("e.publicationDate >= :dateIni")->setParameter('dateIni', convertDateBRtoDateSQL($dateIni)." 00:00:00");
         }
         if(!empty($dateEnd) && $mode == "DATE"){
-           $qb->andWhere("e.publicationDate <= :dateEnd")->setParameter('dateEnd', convertDateBRtoDateSQL($dateEnd));
+           $qb->andWhere("e.publicationDate <= :dateEnd")->setParameter('dateEnd', convertDateBRtoDateSQL($dateEnd)." 23:59:59");
         }
         $qb->orderBy("e.publicationDate", "DESC");
         $query = $qb->getQuery();

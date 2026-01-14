@@ -21,6 +21,7 @@ class Site extends CI_Controller {
     }
 
 
+
     /**
      * Método de redirecionamento para tela inicial do HOTSITE
      */
@@ -57,7 +58,7 @@ class Site extends CI_Controller {
         $document = new \Entity\Document();
         $document->setStatus(\Entity\Document::STATUS_DRAFT);
         $document->setTitle($request->preview_title);
-        $document->setContent($request->preview_content);
+        $document->setContent(str_replace('\\chr_34\\', '"', $request->preview_content));
         $document->setType($subtype->getType());
         $document->setSubType($subtype);
         $document->setDepartment($departmentCtrl->getObject($request->preview_department));
@@ -81,16 +82,23 @@ class Site extends CI_Controller {
         __loadCMS("PDFGenerator");
         $documentCtrl = new GenericCtrl("Document");
         $pdfGenerator = new PDFGenerator();
-       // $editionCtrl = new EditionCtrl();
+        $editionCtrl = new EditionCtrl();
         $document = $documentCtrl->getObject($documentCtrl->tripleDES->decryptWithoutFaseTwo($hash));
-        if($document->getStatus() == \Entity\Document::STATUS_PUBLISHED){
+        if($document->getStatus() == \Entity\Document::STATUS_PUBLISHED || $document->getContentType() == \Entity\Document::CONTENT_TYPE_FILE){
             $document->addView();
             $documentCtrl->save($document);
             header("Content-type: application/pdf");
-            $this->load->view("../../uploads/documents/" . $document->getId() . "/" . $document->getHash().".pdf");
+            if($document->getContentType() == \Entity\Document::CONTENT_TYPE_FILE){
+                if($document->getStatus() == \Entity\Document::STATUS_PUBLISHED){
+                    redirect(base_url("uploads/documents/" . $document->getId() . "/" . $document->getHash().".pdf"));
+                } else {
+                    $this->load->view("../../uploads/documents/" . $document->getId() . "/" . $document->getFile());
+                }
+            } else {
+                $this->load->view("../../uploads/documents/" . $document->getId() . "/" .  $document->getHash().".pdf");
+            }
         } else {
-           // $edition = $editionCtrl->getLastDocumentEdition($document->getId());
-            $pdfGenerator->generateDocumentPDF($document);//, true, $edition);
+            $pdfGenerator->generateDocumentPDF($document);
         }
     }
 
@@ -110,8 +118,12 @@ class Site extends CI_Controller {
         if($edition->getStatus() == \Entity\Edition::STATUS_PUBLISHED){
             $edition->addView();
             $editionCtrl->save($edition);
-            header("Content-type: application/pdf");
-            $this->load->view("../../uploads/editions/" . $edition->getId() . "/signed_" . $edition->getHash().".pdf");
+            $this->load->helper('url');
+
+            redirect(base_url("uploads/editions/" . $edition->getId() . "/signed_" . $edition->getHash().".pdf"));
+        //    header("Content-type: application/pdf");
+
+        //    $this->load->view("../../uploads/editions/" . $edition->getId() . "/signed_" . $edition->getHash().".pdf");
         } else {
             __loadCMS("PDFGenerator");
             $documents = $editionCtrl->getDocumentsByEdition($edition->getId());

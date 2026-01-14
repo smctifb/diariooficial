@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="utf-8" />
-    <title>Recuperar Senha | CRONOS</title>
+    <title>Recuperar Senha | DOM-FB</title>
     <meta name="description" content="Página de Login" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700" />
@@ -39,9 +39,9 @@
                              <!--begin: Aside content-->
                             <div class="col-12 mt-md-20">
                                 <div class="flex-column-fluid d-flex flex-column justify-content-center">
-                                    <h3 class="text-center font-size-h1 mb-5 text-white">Bem-vindo ao CRONOS!</h3>
+                                    <h3 class="text-center font-size-h1 mb-5 text-white">Bem-vindo ao DOM-FB!</h3>
                                     <p class="text-center font-size-h5 text-white line-height-md opacity-90 ">
-                                    Repositório de utilitários e ferramentas de gestão e otimização de processos. 
+                                        Área de Gestão do Diário Oficial Eletrônico de Francisco Beltrão.
                                     </p>
                                 </div>
                                 <!--end: Aside content-->
@@ -67,7 +67,7 @@
             <div class="login-content flex-row-fluid d-flex flex-column p-10">
                 <div class="d-flex flex-column-fluid flex-center mt-md-30 mt-lg-0 ">
                     <div class="login-form">
-                        <form class="form " id="kt_pass_form" action="<?php echo base_url('forgot/send')?>">
+                        <form class="form " id="kt_pass_form" action="<?php echo base_url('recover-password/send')?>" method="POST>
                             <a href="#" class="d-flex justify-content-center align-items-center d-md-none mb-20">
                                 <img src="<?php echo base_url('assets/media/logo.png') ?>" class="max-h-50px " alt="">
                             </a>  
@@ -116,7 +116,6 @@
                                 </div>
                             </div>    
                         </form>
-
                     </div>
                 </div>
             </div>
@@ -190,5 +189,4 @@
     <script src="<?php echo base_url('assets/js/inputmask.js?v='.JS_PLUGINS_VERSION.'') ?>"></script>
     <script src="<?php echo base_url('assets/js/forgot.js?v='.JS_VERSION.'') ?>"></script>
 </body>
-
 </html>

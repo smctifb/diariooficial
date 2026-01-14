@@ -87,7 +87,7 @@ defined('EXIT__AUTO_MAX')      OR define('EXIT__AUTO_MAX', 125); // highest auto
 defined('MAIL_CONTACT') OR define('MAIL_CONTACT', 'tecnologiaeinovacao@franciscobeltrao.pr.gov.br');
 defined('MAIL_USERNAME') OR define('MAIL_USERNAME', 'tecnologiaeinovacao@franciscobeltrao.pr.gov.br');
 defined('MAIL_PASSWORD') OR define('MAIL_PASSWORD', 'Plan1357');
-defined('MAIL_HOST') OR define('MAIL_HOST', 'smtp.franciscobeltrao.pr.gov.br'); 
+defined('MAIL_HOST') OR define('MAIL_HOST', 'smtps.uhserver.com'); 
 
 //defined('MAIL_CONTACT') OR define('MAIL_CONTACT', 'contato@Sigarp.com.br');
 //defined('MAIL_USERNAME') OR define('MAIL_USERNAME', 'noreply@Sigarp.com.br');
@@ -98,20 +98,20 @@ defined('REDIS_USERNAME') OR define('REDIS_USERNAME', 'default');
 defined('REDIS_PASSWORD') OR define('REDIS_PASSWORD', 'BRBdet47626');
 defined('REDIS_HOST') OR define('REDIS_HOST', 'tcp://200.150.197.95:6379');
 
-//defined('DB_USERNAME') OR define('DB_USERNAME', 'root');
-//defined('DB_PASSWORD') OR define('DB_PASSWORD', '');
-//defined('DB_HOST') OR define('DB_HOST', '127.0.0.1');
-//defined('DB_NAME') OR define('DB_NAME', 'db_sigarp');
 
-//defined('DB_USERNAME') OR define('DB_USERNAME', 'cronos');
-//defined('DB_PASSWORD') OR define('DB_PASSWORD', 'crns458!fb');
-//defined('DB_HOST') OR define('DB_HOST', 'localhost');
-//defined('DB_NAME') OR define('DB_NAME', 'cronos');
+/*
+defined('DB_USERNAME') OR define('DB_USERNAME', 'root');
+defined('DB_PASSWORD') OR define('DB_PASSWORD', 'HPLevx26297');
+defined('DB_HOST') OR define('DB_HOST', '200.229.76.5');
+defined('DB_NAME') OR define('DB_NAME', 'diariooficial');
+*/
+
 
 defined('DB_USERNAME') OR define('DB_USERNAME', 'imaxis_diariof');
 defined('DB_PASSWORD') OR define('DB_PASSWORD', 'diariof_dtk398!');
 defined('DB_HOST') OR define('DB_HOST', 'server1.pureteserver.com');
 defined('DB_NAME') OR define('DB_NAME', 'imaxis_diariof');
+
 
 defined('HASHID_KEY') OR define('HASHID_KEY', 'K5f4L');
 defined('DB_DRIVER') OR define('DB_DRIVER', 'mysqli');

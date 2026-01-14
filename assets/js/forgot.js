@@ -75,23 +75,10 @@ $(document).ready(function () {
                 required: true,
                 minlength: 11 
             },
-            newPassword: {
+            email: {
                 required: true,
-                minlength: 6 // ou qualquer outro número que você deseja como o mínimo
-            },
-            confirmPassword: {
-                required: true,
-                minlength: 6, // deve ser o mesmo que o newPassword
-                equalTo: "#newPassword" // o seletor do campo que deve ser igual a este
-            },
-            messages: {
-                newPassword: {
-                    
-                },
-                confirmPassword: {
-                    equalTo: "As senhas informadas não são iguais."
-                }
-            },                  
+                minlength: 6
+            }                 
         },
         errorPlacement: function (error, element) {
             error.removeClass('valid-feedback');
@@ -105,17 +92,19 @@ $(document).ready(function () {
         unhighlight: function (element) {
             $(element).removeClass('is-invalid').addClass('is-valid');
         },
-
         submitHandler: function (form) {
             var formData = $(form).serialize();
             createLoad('Enviando...');
+            console.log(formData);
+            console.log($(form).attr('action'));
             $.ajax({
                 url: $(form).attr('action'),
                 type: 'POST',
                 dataType: "json",
                 data: formData,
+                async: false,
                 success: function (response) {
-                    $.unblockUI();
+                   /* $.unblockUI();
                     if(response.status){
                         createAlert('Tudo certo !', response.message, 'success');
                         if($("#_action").val() == 'recover'){
@@ -125,14 +114,14 @@ $(document).ready(function () {
                         }
                     }else{
                         createAlert('Lamento', response.message, 'error');
-                    }
+                    }*/
                 },
                 error: function () {
                     createAlert('Lamento', 'Algo deu errado na solicitação, tente novamente mais tarde.', 'error');
                     $.unblockUI();
                 }
             });
-            return false; 
+          //  return false; 
         }
     });
 

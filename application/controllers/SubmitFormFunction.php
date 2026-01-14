@@ -58,17 +58,8 @@ class SubmitFormFunction extends CI_Controller {
                                 case 'personData':
                                     $return = $this->handlePersonData();
                                     break;
-                                case 'representedAgentData':
-                                    $return = $this->handleRepresentedAgentData();
-                                    break;
                                 case 'changePassword':
                                     $return = $this->handleChangePassword();
-                                    break;
-                                case 'BlockEntity':
-                                    $return = $this->handleBlockEntity();
-                                    break;
-                                case 'UnblockEntity':
-                                    $return = $this->handleUnblockEntity();
                                     break;
                                 case 'ResendMailPasswordCreation':
                                     $return = $this->handleResendMailPasswordCreation();
@@ -339,7 +330,7 @@ class SubmitFormFunction extends CI_Controller {
         try {
             __loadCMS("UserCtrl");
             $userCtrl = new UserCtrl();
-            $return = $userCtrl->updateCertificate($_FILES, $_SESSION['userId']);
+            $return = $userCtrl->updateCertificate($_FILES, $_SESSION['userId'], filter_input(INPUT_POST, 'certificatePassword'));
         } catch (Exception $ex) {
             $return = ["status" => false, "message" => 'Erro: ' . $ex->getMessage()];
         }

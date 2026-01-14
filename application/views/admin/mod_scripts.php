@@ -12,7 +12,7 @@
 <script src="<?php echo base_url('assets/js/plugins/jstree.bundle.js?v='.JS_PLUGINS_VERSION.'') ?>"></script>
 <script src="<?php echo base_url('assets/js/plugins/bootstrap-datepicker.pt-BR.min.js?v='.JS_PLUGINS_VERSION.'') ?>"></script>
 <script src="<?php echo base_url('assets/js/plugins/select2-pt-BR.js?v='.JS_PLUGINS_VERSION.'') ?>"></script>
-<script src="<?php echo base_url('assets/js/plugins/ckeditor.js?v='.JS_PLUGINS_VERSION.'') ?>"></script>
+<!--<script src="<?php echo base_url('assets/js/plugins/ckeditor.js?v='.JS_PLUGINS_VERSION.'') ?>"></script>-->
 <script src="<?php echo base_url('assets/js/plugins/kjua-0.9.0.min.js?v='.JS_PLUGINS_VERSION.'') ?>"></script>
 <script src="<?php echo base_url('assets/js/inputmask.js?v='.JS_PLUGINS_VERSION.'') ?>"></script>
 <script src="<?php echo base_url('assets/js/componentsHtml.js?v='.JS_VERSION.'') ?>"></script>
@@ -20,3 +20,4 @@
 <script src="<?php echo base_url('assets/js/formFunctions.js?v='.JS_VERSION.'') ?>"></script>
 <script src="<?php echo base_url('assets/js/myApp.js?v='.JS_VERSION.'') ?>"></script>
 <script src="<?php echo base_url('assets/js/initFunctions.js?v='.JS_VERSION.'') ?>"></script>
+<script src="<?php echo base_url('assets/js/plugins/tinymce/tinymce.min.js?v='.JS_VERSION.'') ?>"></script> 

@@ -211,7 +211,7 @@ class CMSListDefault extends CMSApp{
      */
     private function getHTMLButtonCancel($local, $value) {
         $html = "";
-        if($local == "Document" && $value->getStatus() != "RN" && $value->getStatus() != "CN"){
+        if($local == "Document" && ($value->getStatus() == \Entity\Document::STATUS_PUBLISHED || $value->getStatus() == \Entity\Document::STATUS_WAITING_PUBLICATION)){
             $html.= '<button disabled="disabled" style="cursor: default; opacity: 0.5" class="btn btn-icon btn-light-danger btn-hover-danger btn-sm ml-2" title="Cancelar">';
         } else {
             $html.= '<a id="' . $value->getId() . '" class="btn btn-icon btn-light-danger btn-hover-danger btn-sm ml-2 btnCancel" title="Cancelar">';

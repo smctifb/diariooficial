@@ -66,10 +66,10 @@ class Department extends \Entity\Department implements \Doctrine\ORM\Proxy\Proxy
     public function __sleep()
     {
         if ($this->__isInitialized__) {
-            return ['__isInitialized__', '' . "\0" . 'Entity\\Department' . "\0" . 'id', '' . "\0" . 'Entity\\Department' . "\0" . 'name', '' . "\0" . 'Entity\\Department' . "\0" . 'description', '' . "\0" . 'Entity\\Department' . "\0" . 'createdAt', '' . "\0" . 'Entity\\Department' . "\0" . 'updatedAt'];
+            return ['__isInitialized__', '' . "\0" . 'Entity\\Department' . "\0" . 'id', '' . "\0" . 'Entity\\Department' . "\0" . 'name', '' . "\0" . 'Entity\\Department' . "\0" . 'description', '' . "\0" . 'Entity\\Department' . "\0" . 'createdAt', '' . "\0" . 'Entity\\Department' . "\0" . 'updatedAt', '' . "\0" . 'Entity\\Department' . "\0" . 'power'];
         }
 
-        return ['__isInitialized__', '' . "\0" . 'Entity\\Department' . "\0" . 'id', '' . "\0" . 'Entity\\Department' . "\0" . 'name', '' . "\0" . 'Entity\\Department' . "\0" . 'description', '' . "\0" . 'Entity\\Department' . "\0" . 'createdAt', '' . "\0" . 'Entity\\Department' . "\0" . 'updatedAt'];
+        return ['__isInitialized__', '' . "\0" . 'Entity\\Department' . "\0" . 'id', '' . "\0" . 'Entity\\Department' . "\0" . 'name', '' . "\0" . 'Entity\\Department' . "\0" . 'description', '' . "\0" . 'Entity\\Department' . "\0" . 'createdAt', '' . "\0" . 'Entity\\Department' . "\0" . 'updatedAt', '' . "\0" . 'Entity\\Department' . "\0" . 'power'];
     }
 
     /**
@@ -310,6 +310,28 @@ class Department extends \Entity\Department implements \Doctrine\ORM\Proxy\Proxy
         $this->__initializer__ && $this->__initializer__->__invoke($this, 'setUpdatedAt', [$updatedAt]);
 
         return parent::setUpdatedAt($updatedAt);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function getPower()
+    {
+
+        $this->__initializer__ && $this->__initializer__->__invoke($this, 'getPower', []);
+
+        return parent::getPower();
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function setPower($power)
+    {
+
+        $this->__initializer__ && $this->__initializer__->__invoke($this, 'setPower', [$power]);
+
+        return parent::setPower($power);
     }
 
 }

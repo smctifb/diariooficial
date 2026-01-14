@@ -66,10 +66,10 @@ class DocSubType extends \Entity\DocSubType implements \Doctrine\ORM\Proxy\Proxy
     public function __sleep()
     {
         if ($this->__isInitialized__) {
-            return ['__isInitialized__', '' . "\0" . 'Entity\\DocSubType' . "\0" . 'id', '' . "\0" . 'Entity\\DocSubType' . "\0" . 'name', '' . "\0" . 'Entity\\DocSubType' . "\0" . 'createdAt', '' . "\0" . 'Entity\\DocSubType' . "\0" . 'startCounter', '' . "\0" . 'Entity\\DocSubType' . "\0" . 'annuallyReset', '' . "\0" . 'Entity\\DocSubType' . "\0" . 'type'];
+            return ['__isInitialized__', '' . "\0" . 'Entity\\DocSubType' . "\0" . 'id', '' . "\0" . 'Entity\\DocSubType' . "\0" . 'name', '' . "\0" . 'Entity\\DocSubType' . "\0" . 'createdAt', '' . "\0" . 'Entity\\DocSubType' . "\0" . 'startCounter', '' . "\0" . 'Entity\\DocSubType' . "\0" . 'annuallyReset', '' . "\0" . 'Entity\\DocSubType' . "\0" . 'type', '' . "\0" . 'Entity\\DocSubType' . "\0" . 'order'];
         }
 
-        return ['__isInitialized__', '' . "\0" . 'Entity\\DocSubType' . "\0" . 'id', '' . "\0" . 'Entity\\DocSubType' . "\0" . 'name', '' . "\0" . 'Entity\\DocSubType' . "\0" . 'createdAt', '' . "\0" . 'Entity\\DocSubType' . "\0" . 'startCounter', '' . "\0" . 'Entity\\DocSubType' . "\0" . 'annuallyReset', '' . "\0" . 'Entity\\DocSubType' . "\0" . 'type'];
+        return ['__isInitialized__', '' . "\0" . 'Entity\\DocSubType' . "\0" . 'id', '' . "\0" . 'Entity\\DocSubType' . "\0" . 'name', '' . "\0" . 'Entity\\DocSubType' . "\0" . 'createdAt', '' . "\0" . 'Entity\\DocSubType' . "\0" . 'startCounter', '' . "\0" . 'Entity\\DocSubType' . "\0" . 'annuallyReset', '' . "\0" . 'Entity\\DocSubType' . "\0" . 'type', '' . "\0" . 'Entity\\DocSubType' . "\0" . 'order'];
     }
 
     /**
@@ -332,6 +332,28 @@ class DocSubType extends \Entity\DocSubType implements \Doctrine\ORM\Proxy\Proxy
         $this->__initializer__ && $this->__initializer__->__invoke($this, 'setType', [$type]);
 
         return parent::setType($type);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function getOrder()
+    {
+
+        $this->__initializer__ && $this->__initializer__->__invoke($this, 'getOrder', []);
+
+        return parent::getOrder();
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function setOrder($order)
+    {
+
+        $this->__initializer__ && $this->__initializer__->__invoke($this, 'setOrder', [$order]);
+
+        return parent::setOrder($order);
     }
 
 }

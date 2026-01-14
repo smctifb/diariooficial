@@ -111,11 +111,12 @@ Edition:
       value: show-edition/
       icon: fad fa-eye
       color: default
+      target: _blank
       linkAttributes:
         - urlField: "document_id"
           valueField: "hash"
           type: "singleElement"
-          target: _blank
+          target: "_blank"
   controlClass: GenericCtrl
   listFile: listDefault
   formFile: formEdition

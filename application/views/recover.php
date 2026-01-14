@@ -1,24 +1,21 @@
 <?php
     __loadCMS("TripleDES");
     $triplesDES = new TripleDES();
-
     if($mode != 'setPassword'){
         $pageTitle = 'Recuperar Senha | Sigarp';
         $pageDescription = 'Página de recuperação de senha';
         $titleMessage = 'Redefinir sua senha';
         $descriptionMessage = 'Crie uma nova senha para sua conta. Se você tiver problemas para redefinir sua senha, entre em contato com o suporte.';
         $passLabel = 'Nova Senha';
-        $passPlaceholder = 'Insira a nova senha.';
-                                    
+        $passPlaceholder = 'Insira a nova senha.';                       
     }else{
-        $pageTitle = 'Defina sua Senha | Sigarp';
+        $pageTitle = 'Defina sua Senha | DOM-FB';
         $pageDescription = 'Página de definição de senha';
         $titleMessage = 'Defina sua senha';
-        $descriptionMessage = 'Defina sua senha para acessar o Sigarp. Se você tiver problemas para definir sua senha, entre em contato com o suporte.';
+        $descriptionMessage = 'Defina sua senha para acessar o DOM-FB. Se você tiver problemas para definir sua senha, entre em contato com o suporte.';
         $passLabel = 'Senha';
         $passPlaceholder = 'Insira a nova';
-    }    
-         
+    }
 
 ?>
 

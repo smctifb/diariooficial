@@ -114,7 +114,7 @@ class User implements \Model {
 
 
     public const LEVEL_ADMINISTRATOR = "Administrator"; 
-    public const LEVEL_EDITOR        = "Editor";
+    public const LEVEL_AUTOR         = "Autor";
 
     
     public function __toArray() {

@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="utf-8" />
-    <title>Login | CRONOS</title>
+    <title>Login | DOM-FB</title>
     <meta name="description" content="Página de Login" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700" />
@@ -43,9 +43,9 @@
                              <!--begin: Aside content-->
                             <div class="col-12 mt-md-20">
                                 <div class="flex-column-fluid d-flex flex-column justify-content-center">
-                                    <h3 class="text-center font-size-h1 mb-5 text-white">Bem-vindo ao CRONOS!</h3>
+                                    <h3 class="text-center font-size-h1 mb-5 text-white">Bem-vindo ao DOM-FB!</h3>
                                     <p class="text-center font-size-h5 text-white line-height-md opacity-90 ">
-                                        Repositório de utilitários e ferramentas de gestão e otimização de processos.
+                                        Área de Gestão do Diário Oficial Eletrônico de Francisco Beltrão.
                                     </p>
                                 </div>
                                 <!--end: Aside content-->
@@ -83,8 +83,8 @@
                             <div class="text-center mb-10 mb-lg-20">
                                 <h3 class="font-size-h1 text-primary font-weight-bold mb-8 ">Login</h3>
                                 <p class="font-weight-bold opacity-90 ">
-                                    Acesso exclusivo para gestores cadastrados.<br>
-                                    Informe seu e-mail e senha cadastrados na plataforma e clique em "Entrar".
+                                    Acesso exclusivo para usuários cadastrados.<br>
+                                    Informe seu e-mail e senha cadastrados no sistema e clique em "Entrar".
                                 </p>
                             </div>
 
@@ -131,7 +131,7 @@
                                 <div class="col-lg-12">
                                     <div class="mt-2 justify-content-center text-center">
                                         <span class="font-weight-bold text-dark-50">Ainda não possui uma conta?</span>
-                                        <a href="<?php echo base_url("/contact")?>" class="font-weight-bold ml-2" id="kt_login_signup">Entre em contato!</a>
+                                        <a href="mailto:smcti@franciscobeltrao.pr.gov.br" class="font-weight-bold ml-2">Entre em contato!</a>
                                     </div>
                                 </div>
                             </div>

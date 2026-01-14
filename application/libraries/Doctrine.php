@@ -57,6 +57,8 @@ class Doctrine {
         // to createXMLMetadataConfiguration or createYAMLMetadataConfiguration.
         $config = Setup::createAnnotationMetadataConfiguration($metadata_paths, $dev_mode, $proxies_dir);
         $config->setAutoGenerateProxyClasses(true);
+        $config->addCustomStringFunction('REPLACE', 'DoctrineExtensions\Query\MySql\Replace');
+        
         $this->em = EntityManager::create($connection_options, $config);
 
         $loader = new ClassLoader($models_namespace, $models_path);

@@ -3,8 +3,8 @@
         <div class="container">
             <div class="d-none d-lg-flex align-items-center mr-3">
                 <a href="<?php echo base_url('admin/Init') ?>" class="grid-logo">
-                    <img alt="Logo" src="<?php echo base_url('assets/media/logo_single_mini.png') ?>" class="logo-single max-h-30px" />
-                    <img alt="Logo" src="<?php echo base_url('assets/media/logo_summed.png') ?>" class="logo-summed max-h-30px" />
+                    <img alt="Logo" src="<?php echo base_url('assets/media/logo_single_mini.png') ?>" class="logo-single max-h-30px mt-5" />
+                    <img alt="Logo" src="<?php echo base_url('assets/media/logo_summed.png') ?>" class="logo-summed max-h-30px mt-5" />
                 </a>
                 <?php echo $CMSMenu->getHtmlDesktopMenu(); ?>
             </div>
